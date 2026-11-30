@@ -45,16 +45,29 @@
   });
   function countUp(el, delay = 0) {
     if (reduce || !el._sp) return;
-    const live = $('.cu-live', el), sp = el._sp, dur = 1200;
-    setTimeout(() => { const start = performance.now();
-      (function step(n) { const q = easeOut(clamp((n - start) / dur)); live.textContent = paintCount(sp, q); if (q < 1) requestAnimationFrame(step); })(start);
+    const live = $('.cu-live', el), sp = el._sp, dur = 1200, tk = el._tk = (el._tk || 0) + 1;
+    setTimeout(() => { if (el._tk !== tk) return; const start = performance.now();
+      (function step(n) { if (el._tk !== tk) return; const q = easeOut(clamp((n - start) / dur)); live.textContent = paintCount(sp, q); if (q < 1) requestAnimationFrame(step); })(start);
     }, delay);
   }
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  function resetCount(el) { if (!el._sp) return; el._tk = (el._tk || 0) + 1; $('.cu-live', el).textContent = paintCount(el._sp, 0); }
+  /* Animações que se repetem (2026-11-30, pedido do Enzo): entrar na tela dispara, sair por completo rearma.
+     Dois observadores: um dispara com 15% visível, o outro só rearma quando o bloco saiu inteiro (o reset fica fora da vista). */
+  const ioIn = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || e.target.classList.contains('in')) return; e.target.classList.add('in');
     $$('[data-count]', e.target).forEach((c, i) => countUp(c, i * 120));
   }), { threshold: .15 });
-  $$('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  const ioOut = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) return; e.target.classList.remove('in');
+    $$('[data-count]', e.target).forEach(resetCount);
+  }), { threshold: 0 });
+  $$('.reveal').forEach(el => { if (reduce) el.classList.add('in'); else { ioIn.observe(el); ioOut.observe(el); } });
+
+  /* hero: a entrada (título, cartão, gráfico) toca de novo quando a hero volta à tela */
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) hero.classList.remove('play');
+    else if (!hero.classList.contains('play')) { void hero.offsetWidth; hero.classList.add('play'); }
+  }), { threshold: 0 }).observe(hero);
 
   /* ---------- #como: painel de vídeo SIMULADO. Um relógio (t, em segundos) guia a cena, a barra e a marcação do capítulo.
      Quando existir o vídeo real: trocar .vscreen por <video>, alimentar t com timeupdate e manter data-t0/data-t1 nos <li>. ---------- */
@@ -90,6 +103,8 @@
       userPaused = false; setPlaying(true);
     }));
     play.addEventListener('click', () => { userPaused = playing; setPlaying(!playing); });
+    // ao voltar à tela depois de ter saído por completo, a demonstração recomeça do início
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && t > 0) { t = 0; cur = -1; render(); } }), { threshold: 0 }).observe(vid);
     new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!userPaused) setPlaying(inView); }), { threshold: .5 }).observe(vid);
     document.addEventListener('visibilitychange', () => { if (document.hidden) setPlaying(false); else if (!userPaused && inView) setPlaying(true); });
     setPlaying(false); render();
@@ -113,12 +128,12 @@
   })();
 
   /* ---------- trilho de camadas (M13) ---------- */
-  const ruler = $('#ruler'), rulerZone = $('#rulerZone'), rulerFill = $('#rulerFill');
+  // só a barra de progresso (o nome da camada foi retirado a pedido do Enzo, 2026-11-30); data-zone segue servindo para o contraste claro/escuro
+  const ruler = $('#ruler'), rulerFill = $('#rulerFill');
   const zoned = $$('[data-zone]');
   function updateRuler() {
     const mid = innerHeight * .5; let cur = zoned[0];
     zoned.forEach(s => { if (s.getBoundingClientRect().top <= mid) cur = s; });
-    if (rulerZone.textContent !== cur.dataset.zone) rulerZone.textContent = cur.dataset.zone;
     ruler.classList.toggle('on-dark', cur.classList.contains('on-deep'));
     const max = document.documentElement.scrollHeight - innerHeight;
     rulerFill.style.height = (max > 0 ? clamp(scrollY / max) : 0) * 120 + 'px';

@@ -31,10 +31,9 @@
 
 /* ---------- trilho de camadas (M13): mostra em que camada da página você está ---------- */
 .ruler { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none; }
-.ruler-zone { writing-mode:vertical-rl; transform:rotate(180deg); font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-2); transition:opacity var(--t-base); }
 .ruler-track { width:3px; height:120px; background:var(--line); border-radius:2px; position:relative; overflow:hidden; }
 .ruler-track i { position:absolute; left:0; right:0; top:0; height:0; background:var(--fg); transition:height 120ms linear; }
-.ruler.on-dark .ruler-zone { color:var(--fg-on-deep-2); } .ruler.on-dark .ruler-track { background:var(--line-on-deep); } .ruler.on-dark .ruler-track i { background:var(--neon); }
+.ruler.on-dark .ruler-track { background:var(--line-on-deep); } .ruler.on-dark .ruler-track i { background:var(--neon); }
 
 
 .eyebrow { display:flex; align-items:center; gap:12px; color:var(--fg-2); }
@@ -501,7 +500,7 @@
 /* ---------- divisória hero → seção 2 (item 2): a seção sobe como uma folha de cantos redondos ---------- */
 .hero2 { padding-bottom:28px; }
 .hero2::before { -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 96%); mask-image:linear-gradient(to bottom,#000 60%,transparent 96%); }
-.s-como { --sec:var(--bg-como); margin-top:-28px; padding:60px 0 52px; border-radius:64px 64px 0 0; z-index:3; box-shadow:0 -12px 28px -16px rgba(1,61,49,.30); }
+.s-como { --sec:var(--bg-deep); margin-top:-28px; padding:60px 0 52px; border-radius:64px 64px 0 0; z-index:3; box-shadow:0 -12px 28px -16px rgba(1,61,49,.30); }
 [data-theme="dark"] .s-como { box-shadow:0 -12px 28px -14px rgba(0,0,0,.45); }
 
 /* ---------- #como: marcações dos capítulos à esquerda, painel de vídeo à direita ---------- */
@@ -688,3 +687,20 @@
   .mq-card { width:180px; height:104px; }
   .gc { padding:24px 20px; } .gc h3 { font-size:22px; }
 }
+
+/* ---------- alternância de fundos (2026-11-30): página (branco; verde no escuro) e verde-profundo (verde; preto no escuro), uma de cada vez.
+   Hero · #como (verde) · multa · abas (verde) · quiz · planos (verde) · clientes · recebe (verde) · conteúdos · rodapé ---------- */
+.on-deep .f-h49 { color:var(--fg-on-deep); }
+.s-como .como-lead { color:var(--fg-on-deep-2); }
+.s-como .chapters li { color:var(--fg-on-deep-2); }
+.s-como .ch-n { border-color:var(--line-on-deep); }
+.s-como .chapters li:hover { border-color:var(--line-on-deep); } .s-como .chapters li:hover .ch-n { border-color:var(--neon); }
+.s-como .chapters li.on, .s-como .chapters li.on:hover { border-color:var(--neon); background:var(--bg-deep-surface); color:var(--fg-on-deep); }
+.s-como .chapters li.on .ch-n { background:var(--neon); color:var(--green); border-color:var(--neon); }
+.s-como .chapters li.on .ch-bar { background:var(--line-on-deep); }
+.s-como .ch-bar::after { background:var(--neon); }
+.s-como .chapters li.done { color:var(--fg-on-deep); } .s-como .chapters li.done .ch-n { background:rgba(228,252,36,.18); border-color:transparent; }
+.s-como .ch-btn:focus-visible { outline-color:var(--neon); }
+.pl { color:var(--fg); }
+.f-planos.on-deep .plans-note { color:var(--fg-on-deep-2); } .f-planos.on-deep .plans-note a { color:var(--neon); }
+.f-planos.on-deep .pinfo { background:rgba(255,255,255,.1); color:var(--fg-on-deep); } .f-planos.on-deep .pinfo img { filter:brightness(0) invert(1); }

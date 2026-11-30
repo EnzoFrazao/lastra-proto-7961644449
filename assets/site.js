@@ -46,8 +46,10 @@
   /* divisores de estrato: CSS puro em [data-strata]::before (home.css); nada a injetar */
 
   /* emergir */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  $$('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  // repete ao rolar de novo (2026-11-30): entra com 12% visível; só rearma quando o bloco saiu por inteiro
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .12 });
+  const ioOut = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('in'); }), { threshold: 0 });
+  $$('.reveal').forEach(el => { if (reduce) el.classList.add('in'); else { io.observe(el); ioOut.observe(el); } });
 
   /* sumário lateral destaca a seção atual */
   const toc = $$('.toc a[href^="#"]');
