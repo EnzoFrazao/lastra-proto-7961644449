@@ -624,6 +624,10 @@
 .tpanels { display:grid; margin-top:40px; }
 .tpanel { grid-area:1/1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:56px; align-items:center; opacity:0; visibility:hidden; transition:opacity .25s var(--ease), visibility 0s .25s; }
 .tpanel.on { opacity:1; visibility:visible; transition:opacity .25s var(--ease); }
+/* container atrás do texto branco (pedido do Enzo, 2026-11-30) */
+.tp-copy { align-self:stretch; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:40px 40px 36px; border-radius:28px; border:1px solid var(--line-on-deep); background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,0) 65%), var(--bg-deep-surface); box-shadow:0 24px 50px -28px rgba(0,0,0,.55); }
+.tp-copy h3 { margin-top:18px; }
+.tp-copy .tp-tag { background:rgba(0,0,0,.28); }
 .tp-tag { display:inline-flex; padding:6px 14px; border-radius:999px; background:var(--bg-deep-surface); color:var(--neon); font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
 .tp-copy h3 { font-size:clamp(30px,3.4vw,44px); line-height:1.12; font-weight:500; letter-spacing:-.02em; margin-top:20px; color:var(--fg-on-deep); }
 .tp-copy p { font-size:18px; line-height:1.5; color:var(--fg-on-deep-2); margin-top:16px; max-width:46ch; }
@@ -671,6 +675,7 @@
   .gc-row { grid-template-columns:1fr; }
   .tpanel { grid-template-columns:1fr; gap:28px; }
   .tp-art { height:340px; }
+  .tp-copy { padding:28px 24px 26px; }
   .vscreen { aspect-ratio:auto; min-height:440px; }
   .fm-btn { font-size:18px; padding:18px 28px; }
   .f-multa, .f-clientes { padding-top:64px; }
