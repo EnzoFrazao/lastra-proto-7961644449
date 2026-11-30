@@ -68,6 +68,8 @@
     if (!e.isIntersecting) hero.classList.remove('play');
     else if (!hero.classList.contains('play')) { void hero.offsetWidth; hero.classList.add('play'); }
   }), { threshold: 0 }).observe(hero);
+  // a tela de carregamento cobre a hero: a entrada toca de novo quando ela começa a sumir
+  addEventListener('splash:done', () => { if (reduce) return; hero.classList.remove('play'); void hero.offsetWidth; hero.classList.add('play'); });
 
   /* ---------- #como: painel de vídeo SIMULADO. Um relógio (t, em segundos) guia a cena, a barra e a marcação do capítulo.
      Quando existir o vídeo real: trocar .vscreen por <video>, alimentar t com timeupdate e manter data-t0/data-t1 nos <li>. ---------- */

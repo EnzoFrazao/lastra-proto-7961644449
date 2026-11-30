@@ -9,9 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/splash.css">
 <script>try{var t=localStorage.getItem('lastra-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var q=location.search;if(/[?&]splash=1/.test(q)||(!/[?&]splash=0/.test(q)&&!sessionStorage.getItem('lastra-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('splash-on')}catch(e){}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/></symbol>
@@ -443,6 +446,7 @@
 <a class="wa" href="contato.html" aria-label="Falar pelo WhatsApp"><svg width="26" height="26"><use href="#i-wa"/></svg></a>
 
 <script src="assets/logo.js"></script>
+<script src="assets/splash.js"></script>
 <script src="home.js"></script>
 <script src="assets/chrome.js"></script>
 </body>

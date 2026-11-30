@@ -1,0 +1,23 @@
+/* Tela de carregamento (2026-11-30): as três peças do cubo voam e se encaixam, o cubo desliza e revela o wordmark; some sozinha em ~2,3 s.
+   Uma vez por sessão; pulável (clique ou tecla); não aparece com movimento reduzido. Só transform e opacity.
+   Referência de movimento: lastra-motion-logo-4x5-v2.mp4 (sem a frase "Gente segura, empresa sólida." e sem o ®, ver ESTADO.md).
+   Para ver de novo: home.html?splash=1 (força) · ?splash=0 (desliga). Para usar em outra página: ver assets/splash.js. */
+#splash { display: none; }
+html.splash-on { overflow: hidden; }
+html.splash-on #splash {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 10000; cursor: pointer; color: #fff;
+  background: radial-gradient(120% 55% at 50% 108%, rgba(214,255,196,.95), rgba(170,240,100,.75) 28%, rgba(46,125,98,.55) 55%, transparent 78%), var(--bg-deep);
+  transition: opacity .4s var(--ease), visibility 0s .4s;
+}
+html.splash-on #splash.out { opacity: 0; visibility: hidden; }
+#splash .sp-logo { width: min(560px, 72vw); height: auto; overflow: visible; }
+/* o cubo nasce no centro da tela e desliza para a esquerda quando o wordmark entra (371,7 = metade do wordmark em unidades do SVG) */
+#splash .sp-g { transform: translateX(371.7px); animation: sp-slide .5s var(--ease) .7s forwards; }
+#splash .sp-p { transform-box: fill-box; transform-origin: center; opacity: 0; animation: sp-in .55s var(--ease) forwards; }
+#splash .sp-p1 { --x: -60px; --y: 70px;  --r: -28deg; animation-delay: .05s; }
+#splash .sp-p2 { --x: 10px;  --y: -90px; --r: 20deg;  animation-delay: .12s; }
+#splash .sp-p3 { --x: 70px;  --y: 60px;  --r: 24deg;  animation-delay: .20s; }
+#splash .sp-w { opacity: 0; animation: sp-word .45s var(--ease) .8s forwards; }
+@keyframes sp-slide { to { transform: translateX(0); } }
+@keyframes sp-in { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes sp-word { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
