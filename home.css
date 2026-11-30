@@ -446,7 +446,7 @@
 .ft-bar-in { display:flex; gap:32px; align-items:center; justify-content:space-between; font-size:18px; max-width:1200px; margin:0 auto; padding-right:80px; padding-left:40px; box-sizing:border-box; }
 .ft-bar-in nav { display:flex; gap:50px; } .ft-bar-in a { text-decoration:none; color:#fff; } .ft-bar-in a:hover { text-decoration:underline; }
 .ft-bar .disc { text-align:center; font-size:12px; color:var(--fg-on-deep-2); margin-top:14px; }
-[data-theme="dark"] .ft-soc img, [data-theme="dark"] .bmeta img { filter:invert(1); }
+[data-theme="dark"] .ft:not(.on-deep) .ft-soc img, [data-theme="dark"] .bmeta img { filter:invert(1); }
 [data-theme="dark"] .aic img { filter:brightness(0) invert(1); }
 [data-theme="dark"] .pl-list img { filter:invert(1); }
 [data-theme="dark"] .pl { --tone:var(--bg-deep-surface); } [data-theme="dark"] .pl.t2 { --tone:radial-gradient(90% 70% at 100% 0%, rgba(228,252,36,.22), transparent 70%), var(--bg-deep-surface); border-color:var(--neon); } [data-theme="dark"] .pl.t3 { --tone:var(--bg-deep); }
@@ -704,3 +704,36 @@
 .pl { color:var(--fg); }
 .f-planos.on-deep .plans-note { color:var(--fg-on-deep-2); } .f-planos.on-deep .plans-note a { color:var(--neon); }
 .f-planos.on-deep .pinfo { background:rgba(255,255,255,.1); color:var(--fg-on-deep); } .f-planos.on-deep .pinfo img { filter:brightness(0) invert(1); }
+
+/* ---------- rodapé verde (2026-11-30): só quando a seção de cima é clara; site.js decide nas outras páginas ---------- */
+.ft.on-deep { background:var(--bg-deep); color:var(--fg-on-deep); border-top:0; }
+.ft.on-deep .ft-h, .ft.on-deep .ft-cols h4 { color:var(--fg-on-deep); }
+.ft.on-deep .ft-cols ul { color:var(--fg-on-deep-2); } .ft.on-deep .ft-cols a:hover { color:#fff; }
+.ft.on-deep .ft-soc img { filter:brightness(0) invert(1); }
+.ft.on-deep .ft-bar { background:rgba(0,0,0,.24); border-top:1px solid var(--line-on-deep); }
+
+/* ---------- "+" que leva a todos os conteúdos ---------- */
+.bl-more { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:44px; font-size:14px; color:var(--fg-2); }
+.bl-plus { width:56px; height:56px; border-radius:50%; border:1.5px solid var(--fg); color:var(--fg); display:grid; place-items:center; text-decoration:none; transition:background var(--t-base), color var(--t-base), border-color var(--t-base); }
+.bl-plus svg { transition:transform var(--t-base) var(--ease); }
+.bl-plus:hover, .bl-plus:focus-visible { background:var(--green); border-color:var(--green); color:var(--neon); }
+.bl-plus:hover svg, .bl-plus:focus-visible svg { transform:rotate(90deg); }
+[data-theme="dark"] .bl-plus:hover, [data-theme="dark"] .bl-plus:focus-visible { background:var(--neon); border-color:var(--neon); color:var(--green); }
+@media (prefers-reduced-motion:reduce) { .bl-plus svg { transition:none; transform:none !important; } }
+
+/* ---------- quiz: altura estável entre perguntas (a de 5 opções é a maior) ---------- */
+@media (min-width:521px) { .qz-opts { min-height:348px; } .quiz:not(.is-res) .qz-q { min-height:123px; } }
+
+/* ---------- abas Medir · Agir · Provar vitrificadas, igual à multa (.gc) ---------- */
+.s-solucao { position:relative; overflow:hidden;
+  background:radial-gradient(55% 50% at 4% 8%, rgba(46,125,98,.55), transparent 70%), radial-gradient(45% 45% at 98% 40%, rgba(228,252,36,.14), transparent 70%), radial-gradient(50% 40% at 6% 98%, rgba(46,125,98,.4), transparent 70%), var(--sec); }
+[data-theme="dark"] .s-solucao { background:radial-gradient(55% 50% at 4% 8%, rgba(46,125,98,.4), transparent 70%), radial-gradient(45% 45% at 98% 40%, rgba(228,252,36,.07), transparent 70%), var(--sec); }
+.tp-copy, .tp-art .slab { isolation:isolate; overflow:hidden; border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(150%); backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 32px 50px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.12); }
+.tp-copy { position:relative; background:linear-gradient(150deg, rgba(4,98,77,.97), rgba(1,61,49,.95) 58%, rgba(1,46,38,.98)); }
+.tp-art .slab { background:linear-gradient(150deg, rgba(238,255,76,.98), rgba(214,244,26,.96)); }
+.tp-copy::before, .tp-art .slab::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(120% 70% at 88% -12%, rgba(255,255,255,.42), transparent 55%), linear-gradient(112deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 26%, transparent 44%); }
+[data-theme="dark"] .tp-copy { background:linear-gradient(150deg, rgba(1,73,59,.96), rgba(19,19,19,.96)); border-color:rgba(255,255,255,.18); }
+[data-theme="dark"] .tp-art .slab { border-color:rgba(228,252,36,.55); }

@@ -142,11 +142,14 @@
 
   /* ---------- mini-enquadramento (S07/S08, exemplo do fluxo) ---------- */
   const Q = [
+    /* 2026-11-30: perguntas revisadas com base na NR-1 (item 1.8.4: só ME/EPP, grau 1–2, sem agente físico/químico/biológico, escapa do PGR completo) e na CIPA por porte.
+       "Outros" nunca bloqueia: segue o fluxo e o resultado diz que a Lastra estima. Índices usados em result(): ans[0] vínculo, ans[1] porte, ans[2] atividade, ans[3] ME/EPP. */
     { e: 'Pergunta 1 · Vínculo', q: 'A empresa tem pelo menos um empregado com carteira assinada (CLT)?', src: 'Fonte: NR-1, item 1.5 · MTE',
-      o: [['Sim, tenho empregados CLT', 'Pelo menos uma pessoa registrada'], ['Não, sou MEI sem empregados', 'Só o titular trabalha na empresa'], ['Não sei responder', 'A gente ajuda a descobrir no resultado']] },
-    { e: 'Pergunta 2 · Porte', q: 'Quantos empregados a empresa tem?', src: 'Fonte: NR-1 (MTE) · conferir redação', o: [['Até 9'], ['10 a 19'], ['20 a 49'], ['50 ou mais']] },
-    { e: 'Pergunta 3 · Atividade', q: 'Qual é a atividade principal?', src: 'Fonte: NR-4 e NR-1 (MTE) · conferir redação', o: [['Comércio ou serviços de escritório'], ['Alimentação, construção ou indústria'], ['Não sei']] },
-    { e: 'Pergunta 4 · Regime', q: 'A empresa é optante pelo Simples Nacional?', src: 'Fonte: NR-1 (MTE) · conferir redação', o: [['Sim'], ['Não'], ['Não sei']] }
+      o: [['Sim, tenho empregados CLT', 'Pelo menos uma pessoa registrada'], ['Não, sou MEI sem empregados', 'Só o titular trabalha na empresa'], ['Outros']] },
+    { e: 'Pergunta 2 · Porte', q: 'Quantos empregados a empresa tem?', src: 'Fonte: NR-5 (CIPA) e NR-1 (MTE) · conferir redação', o: [['Até 9'], ['10 a 19'], ['20 a 49'], ['50 a 99'], ['100 ou mais']] },
+    { e: 'Pergunta 3 · Atividade', q: 'Qual é a atividade principal?', src: 'Fonte: NR-4 e NR-1, item 1.8.4 (MTE) · conferir redação',
+      o: [['Comércio ou serviços de escritório', 'Sem contato com ruído, produtos químicos ou material biológico'], ['Saúde, alimentação, construção ou indústria', 'Há contato com esses agentes'], ['Outros']] },
+    { e: 'Pergunta 4 · Porte legal', q: 'A empresa é ME ou EPP (pequeno porte)?', src: 'Fonte: NR-1, item 1.8.4 (MTE) · conferir redação', o: [['Sim'], ['Não, é média ou grande'], ['Outros']] }
   ];
   const ans = []; let step = 0, sel = -1;
   const dQ = $('#dQ'), dOpts = $('#dOpts'), dStep = $('#dStep'), dBack = $('#dBack'), dNext = $('#dNext'), dNum = $('#dNum'), dSrc = $('#dSrc'), bars = $$('.diag-progress i'), diag = $('#diag');
@@ -163,7 +166,7 @@
     dOpts.innerHTML = '';
     cur.o.forEach((o, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'qo';
-      b.innerHTML = `<span class="qk">${'ABCD'[i]}</span><span class="qt"><b>${o[0]}</b>${o[1] ? `<span>${o[1]}</span>` : ''}</span><span class="qr"></span>`;
+      b.innerHTML = `<span class="qk">${'ABCDE'[i]}</span><span class="qt"><b>${o[0]}</b>${o[1] ? `<span>${o[1]}</span>` : ''}</span><span class="qr"></span>`;
       b.onclick = () => { sel = i; ans[step] = i; paintSel(); };
       dOpts.appendChild(b);
     });
@@ -180,10 +183,13 @@
       dQ.textContent = 'Sem empregado CLT, a NR-1 não se aplica diretamente.';
       dOpts.innerHTML = `<div class="qz-res"><p>Quando a empresa contratar, a regra passa a valer. Se há trabalho sem registro, vale conversar.</p><div class="qz-rbtns"><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
     } else {
-      const comercio = ans[2] === 0, pesado = ans[2] === 1;
-      const via = comercio ? 'AEP / DIR (grau de risco estimado 1–2)' : pesado ? 'PGR completo (grau de risco estimado 3–4)' : 'a Lastra estima o grau de risco pela atividade';
+      const me = ans[3], at = ans[2];
+      const pgr = me === 1 || at === 1;   // média/grande ou com contato com agentes: PGR completo
+      const aep = me === 0 && at === 0;   // ME/EPP sem exposição, atividade de baixo risco: AEP/DIR
+      const via = pgr ? 'PGR completo (grau de risco estimado 3–4)' : aep ? 'AEP / DIR (grau de risco estimado 1–2)' : 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa';
+      const cipa = ans[1] >= 2 ? '<p>Com 20 ou mais empregados, a CIPA e a Lei 14.457/2022 (regras de conduta, canal de denúncia) entram na conta.</p>' : '';
       dQ.textContent = 'A NR-1 vale para a sua empresa desde 26/05/2026.';
-      dOpts.innerHTML = `<div class="qz-res"><span class="qz-tag">Caminho provável: ${via}</span><p>O STF suspendeu as multas por enquanto; a obrigação continua. Atualizado em 15/11/2026.</p><p class="cap">Enquadramento estimado: o responsável técnico confirma. Regras reais vêm do motor versionado.</p><div class="qz-rbtns"><a class="qz-btn" href="contato.html">Falar com a Lastra</a><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
+      dOpts.innerHTML = `<div class="qz-res"><span class="qz-tag">Caminho provável: ${via}</span><p>O STF suspendeu as multas por enquanto; a obrigação continua. Atualizado em 15/11/2026.</p>${cipa}<p class="cap">Enquadramento estimado: o responsável técnico confirma. Regras reais vêm do motor versionado.</p><div class="qz-rbtns"><a class="qz-btn" href="contato.html">Falar com a Lastra</a><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
     }
     $('#dRe').onclick = () => { step = 0; ans.length = 0; renderQ(); };
   }

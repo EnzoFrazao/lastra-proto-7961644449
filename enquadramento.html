@@ -38,33 +38,35 @@
 <script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/chrome.js"></script>
 <script>
   const Q = [
-    { q: 'A empresa tem pelo menos um empregado com carteira assinada (CLT)?', o: ['Sim', 'Não'] },
-    { q: 'Quantos empregados a empresa tem?', o: ['Até 9', '10 a 19', '20 a 49', '50 ou mais'] },
-    { q: 'Qual é a atividade principal?', o: ['Comércio ou serviços de escritório', 'Alimentação, construção ou indústria', 'Não sei'] },
-    { q: 'A empresa é optante pelo Simples Nacional?', o: ['Sim', 'Não', 'Não sei'] }
+    // 2026-11-30: mesmas 4 perguntas da Home (NR-1 item 1.8.4 e CIPA por porte). "Outros" nunca bloqueia. Respostas guardadas por índice.
+    { q: 'A empresa tem pelo menos um empregado com carteira assinada (CLT)?', o: [['Sim, tenho empregados CLT'], ['Não, sou MEI sem empregados'], ['Outros']] },
+    { q: 'Quantos empregados a empresa tem?', o: [['Até 9'], ['10 a 19'], ['20 a 49'], ['50 a 99'], ['100 ou mais']] },
+    { q: 'Qual é a atividade principal?', o: [['Comércio ou serviços de escritório', 'Sem contato com ruído, produtos químicos ou material biológico'], ['Saúde, alimentação, construção ou indústria', 'Há contato com esses agentes'], ['Outros']] },
+    { q: 'A empresa é ME ou EPP (pequeno porte)?', o: [['Sim'], ['Não, é média ou grande'], ['Outros']] }
   ];
+  const kindOf = () => ans[0] === 1 ? 'mei' : (ans[3] === 1 || ans[2] === 1) ? 'pgr' : (ans[3] === 0 && ans[2] === 0) ? 'aep' : 'estima';
   const box = document.getElementById('box'); let step = 0; const ans = [];
   const prog = n => `<div class="draft" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
   function ask() {
     const c = Q[step];
-    box.innerHTML = `${prog(step)}<p class="qn">Pergunta ${step + 1} de 4</p><h2 class="qq">${c.q}</h2><div class="opts">${c.o.map(o => `<button class="opt" type="button">${o}</button>`).join('')}</div><div class="hintline"><span>${step ? '<a href="#" id="bk">← Voltar</a>' : '&nbsp;'}</span><span>${ic('lock', 's')} Nada é guardado nesta etapa</span></div>`;
-    [...box.querySelectorAll('.opt')].forEach(b => b.onclick = () => { ans[step] = b.textContent; step++; (ans[0] === 'Não' || step >= 4) ? result(ans[0] === 'Não' ? 'mei' : (ans[2] || '').startsWith('Alimentação') ? 'pgr' : 'aep') : ask(); });
+    box.innerHTML = `${prog(step)}<p class="qn">Pergunta ${step + 1} de 4</p><h2 class="qq">${c.q}</h2><div class="opts">${c.o.map(o => `<button class="opt" type="button">${o[0]}${o[1] ? `<span class="small muted" style="display:block;margin-top:2px">${o[1]}</span>` : ''}</button>`).join('')}</div><div class="hintline"><span>${step ? '<a href="#" id="bk">← Voltar</a>' : '&nbsp;'}</span><span>${ic('lock', 's')} Nada é guardado nesta etapa</span></div>`;
+    [...box.querySelectorAll('.opt')].forEach((b, i) => b.onclick = () => { ans[step] = i; step++; (ans[0] === 1 || step >= 4) ? result(kindOf()) : ask(); });
     const bk = box.querySelector('#bk'); if (bk) bk.onclick = e => { e.preventDefault(); step--; ask(); };
   }
   function line(pct) { return `<div class="lin" aria-hidden="true" style="--v:${pct - 14}%;--lim:${pct}%"><i></i><b></b></div>`; }
   function result(kind) {
-    const mei = kind === 'mei', pgr = kind === 'pgr';
-    const via = pgr ? 'PGR completo (grau de risco estimado 3–4)' : 'AEP e DIR (grau de risco estimado 1–2)';
+    const mei = kind === 'mei', pgr = kind === 'pgr', est = kind === 'estima';
+    const via = pgr ? 'PGR completo (grau de risco estimado 3–4)' : est ? 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa' : 'AEP e DIR (grau de risco estimado 1–2)';
     const share = `<div class="share"><span class="small muted">Compartilhar com o contador:</span><button class="btn btn-secondary btn-sm" id="cp">${ic('copy')} Copiar link</button><a class="btn btn-secondary btn-sm" href="#" onclick="event.preventDefault();window.toast&&0">${ic('wa')} WhatsApp</a><a class="btn btn-secondary btn-sm" href="#">${ic('mail')} E-mail</a></div>`;
     box.innerHTML = mei ? `${prog(3)}<p class="qn">Resultado</p><h2 class="qq">Sem empregado CLT, a NR-1 não se aplica diretamente.</h2><p style="font-size:17px;line-height:1.6;color:var(--fg-2)">Quando a empresa contratar o primeiro empregado, a regra passa a valer. Se há trabalho sem registro, vale conversar com um contador ou advogado.</p>
       <div class="blocks"><div class="blk"><h3>MEI sem empregados</h3><p>A NR-1 trata de empregadores com empregados regidos pela CLT.</p><p class="src">Fonte: NR-1 (MTE) · conferir redação 🔎</p></div><div class="blk"><h3>Se for contratar</h3><p>Antes do primeiro contrato, o enquadramento estimado já mostra o caminho. A Lastra explica sem compromisso.</p></div></div>${share}
       <div class="cta-row" style="margin-top:24px"><button class="btn btn-secondary" id="re">Refazer</button><a class="btn btn-primary" href="contato.html">Falar com a Lastra</a></div>`
     : `${prog(3)}<p class="qn">Resultado — <span class="chip warn sm">enquadramento estimado</span></p><h2 class="qq">A NR-1 vale para a sua empresa desde 26/05/2026.</h2>
-      <span class="chip ok" style="font-size:14px;padding:8px 14px">Caminho provável: ${via}</span>${line(pgr ? 70 : 38)}
-      <p class="small muted" style="margin-top:-12px">A marca vermelha é um limite de atenção ilustrativo — não é um cálculo da sua empresa.</p>
+      <span class="chip ok" style="font-size:14px;padding:8px 14px">Caminho provável: ${via}</span>${est ? '' : line(pgr ? 70 : 38)}
+      ${est ? '' : '<p class="small muted" style="margin-top:-12px">A marca vermelha é um limite de atenção ilustrativo — não é um cálculo da sua empresa.</p>'}
       <div class="blocks">
         <div class="blk"><h3>Riscos psicossociais</h3><p>Entram no gerenciamento de riscos: metas, jornada, autonomia, relações e clareza de função precisam ser identificados e tratados.</p><p class="src">Fonte: Portaria MTE 1.419/2024 · conferir 🔎</p></div>
-        <div class="blk"><h3>${pgr ? 'PGR completo' : 'AEP e DIR'}</h3><p>${pgr ? 'Pelo grau estimado, o caminho é o PGR com inventário e plano de ação assinados pelo responsável técnico.' : 'Pelo grau estimado, o caminho é a AEP. Se ela não achar riscos relevantes, a empresa registra a DIR no site do governo.'}</p><p class="src">Fonte: NR-1 e NR-4 (MTE) · grau confirmado pelo responsável técnico</p></div>
+        <div class="blk"><h3>${pgr ? 'PGR completo' : est ? 'Caminho a confirmar' : 'AEP e DIR'}</h3><p>${pgr ? 'Pelo grau estimado, o caminho é o PGR com inventário e plano de ação assinados pelo responsável técnico.' : est ? 'Com a resposta "Outros", o caminho depende da atividade e do grau de risco. A Lastra estima e o responsável técnico confirma com os dados da empresa.' : 'Pelo grau estimado, o caminho é a AEP. Se ela não achar riscos relevantes, a empresa registra a DIR no site do governo.'}</p><p class="src">Fonte: NR-1 e NR-4 (MTE) · grau confirmado pelo responsável técnico</p></div>
         <div class="blk"><h3>CIPA e prevenção ao assédio</h3><p>Se a empresa tem CIPA, ela passa a ter também ações de prevenção ao assédio (Lei 14.457/2022). Sem CIPA, indica-se um representante.</p><p class="src">Fonte: Lei 14.457/2022 · conferir aplicação por porte 🔎</p></div>
         <div class="blk alert"><h3>Multas e o STF</h3><p>O STF suspendeu a eficácia sancionatória por enquanto. A <b>obrigação continua</b> e os registros podem ser usados em ação trabalhista.</p><p class="src">ADPF 1316 · atualizado em 15/11/2026 · prazo a verificar 🔎</p></div>
       </div>
