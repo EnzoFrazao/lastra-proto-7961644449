@@ -79,115 +79,209 @@
   </div>
 </section>
 
-<!-- ============ 2 · TRÊS CAMADAS (Figma 2226:116) ============ -->
-<section class="f-sec" id="camadas" data-zone="Camada 1" style="--sec:var(--bg-page)">
-  <div class="wrap f-two">
-    <div class="mockp reveal" role="img" aria-label="Exemplo do portal do cliente: cartão do responsável técnico com o inventário revisado e pronto para assinatura, e lista de pendências do ciclo.">
-      <div class="mcard rt" aria-hidden="true">
-        <div class="mrow"><span class="mav">RT</span><div class="mnm"><b>Responsável técnico</b><span>SST · habilitado</span></div><span class="pill">Hoje</span></div>
-        <p class="mtxt">Inventário revisado e pronto para assinatura.</p>
-        <div class="mprog"><div><span>Ciclo 1 · Mês 2 de 6</span><b>33%</b></div><div class="mbar"><i></i></div></div>
-      </div>
-      <div class="mcard pend" aria-hidden="true">
-        <div class="mtabs"><span class="mtab on">Pendências · 3</span><span class="mtab">Documentos</span></div>
-        <div class="mline"><span class="mic neon"><img src="assets/figma/i-search.svg" alt=""></span><div class="mlt"><b>Pesquisa anônima</b><span>Adesão 78% · grupos ≥ 5</span></div><div class="mst"><span class="pill neon">Em curso</span>até 20/03</div></div>
-        <div class="mline"><span class="mic"><img src="assets/figma/i-lista.svg" alt=""></span><div class="mlt"><b>Inventário de riscos</b><span>Formato PGR</span></div><div class="mst"><span class="pill">Revisão</span>até 31/03</div></div>
-        <div class="mline"><span class="mic deep"><img src="assets/figma/i-doc.svg" alt=""></span><div class="mlt"><b>Plano de ação</b><span>12 medidas com prazo</span></div><div class="mst"><span class="pill line">Mês 3</span>abr 2026</div></div>
-      </div>
+<!-- ============ 2 · COMO FUNCIONA (antigas seções 2 e 3 fundidas em 2026-11-30): marcações dos capítulos + painel de vídeo.
+     O vídeo ainda não existe: o painel roda uma simulação em CSS/JS (home.js, bloco "como"). Quando houver vídeo, trocar .vscreen por <video> e guiar as marcações por timeupdate. ============ -->
+<section class="f-sec s-como" id="como" data-zone="Camada 1" aria-labelledby="comoH">
+  <div class="wrap como-grid">
+    <div class="como-head reveal">
+      <h2 class="f-h49" id="comoH">Papel não sustenta peso. Pedra sustenta.</h2>
+      <p class="como-lead">Documento de gaveta não protege ninguém. O que protege é o registro do que foi medido e feito, porque numa reclamação trabalhista alguém vai perguntar o que a empresa sabia e o que fez.</p>
     </div>
-    <div class="f-copy reveal" style="--d:90ms">
-      <h2 class="f-h49">Três camadas, uma sobre a outra.</h2>
-      <div class="iboxes">
-        <div class="ibox"><img src="assets/figma/ic-shield.svg" alt=""><div><h3>Medir com pesquisa anônima</h3><p>Questionário anônimo e inventário de riscos. Nenhum grupo com menos de 5 pessoas aparece no resultado.</p></div></div>
-        <div class="ibox"><img src="assets/figma/ic-plano.svg" alt=""><div><h3>Agir com plano de ação</h3><p>Medidas com responsável e prazo para cada risco, acompanhadas mês a mês no portal.</p></div></div>
-        <div class="ibox"><img src="assets/figma/ic-file.svg" alt=""><div><h3>Provar com trilha de evidências</h3><p>PGR ou AEP e relatório psicossocial assinados, com cada evidência guardada no portal.</p></div></div>
-      </div>
-      <a class="btn btn-light" href="servicos.html#como-funciona">Ver como funciona</a>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 3 · PAPEL NÃO SUSTENTA PESO (Figma 2226:218) ============ -->
-<section class="f-sec on-deep s-pedra" id="pedra" data-strata data-zone="Base" style="--sec:var(--bg-deep)">
-  <div class="wrap f-two f-deep">
-    <div class="f-copy reveal">
-      <span class="tagsec"><img src="assets/figma/dots.svg" alt="">A camada de baixo</span>
-      <h2 class="f-h49">Papel não sustenta peso. Pedra sustenta.</h2>
-      <p class="lt">Documento de gaveta não protege ninguém. O que protege é o registro do que foi medido e feito, porque numa reclamação trabalhista alguém vai perguntar o que a empresa sabia e o que fez.</p>
+    <div class="como-list reveal" style="--d:60ms">
+      <ol class="chapters" id="chapters" aria-label="Capítulos do vídeo">
+        <li class="on" data-t0="0" data-t1="6"><span class="ch-n">1</span><div class="ch-t"><b>O que é a Lastra</b><span>Agência de riscos psicossociais, com portal do cliente.</span></div><i class="ch-bar" aria-hidden="true"></i></li>
+        <li data-t0="6" data-t1="14"><span class="ch-n">2</span><div class="ch-t"><b>Como funciona</b><span>Medir, agir e provar, em ciclos de seis meses.</span></div><i class="ch-bar" aria-hidden="true"></i></li>
+        <li data-t0="14" data-t1="20"><span class="ch-n">3</span><div class="ch-t"><b>Quem assina</b><span>Responsável técnico de SST e psicólogo habilitados.</span></div><i class="ch-bar" aria-hidden="true"></i></li>
+        <li data-t0="20" data-t1="26"><span class="ch-n">4</span><div class="ch-t"><b>O que você recebe</b><span>Dossiê com cada evidência guardada no portal.</span></div><i class="ch-bar" aria-hidden="true"></i></li>
+        <li data-t0="26" data-t1="30"><span class="ch-n">5</span><div class="ch-t"><b>Próximo passo</b><span>Enquadramento grátis, em dois minutos.</span></div><i class="ch-bar" aria-hidden="true"></i></li>
+      </ol>
       <a class="btn btn-light" href="servicos.html">Conhecer o programa</a>
     </div>
-    <div class="dos-wrap reveal" style="--d:90ms">
-      <div class="dossie" role="img" aria-label="Exemplo do dossiê de evidências: enquadramento no mês 1, pesquisa anônima no mês 2 e assinatura do responsável técnico no mês 3, em andamento.">
-        <div class="dossie-head"><div><span class="dsq"><img src="assets/figma/i-doc-w.svg" alt=""></span>Dossiê de evidências</div><span class="pill">#NR1-2026</span></div>
-        <div class="tl">
-          <div class="tl-it"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>Enquadramento</b><span>Mês 1 · caminho PGR</span></div></div>
-          <div class="tl-it"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>Pesquisa anônima</b><span>Mês 2 · 78% de resposta</span></div></div>
-          <div class="tl-it"><div class="tl-rail"><span class="tl-dot off"></span></div><div class="tl-tx"><b>Assinatura do RT</b><span>Mês 3 · em andamento</span></div></div>
-        </div>
-      </div>
-      <div class="dos-stats"><div><b>5+</b><span>Piso de anonimato</span></div><i></i><div><b>6m</b><span>Meses por ciclo</span></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 4 · A MULTA FOI SUSPENSA (Figma 2226:238) + números ============ -->
-<section class="f-sec" id="problema" data-zone="Camada 1" style="--sec:var(--bg-page)">
-  <div class="wrap">
-    <h2 class="f-h61 reveal">A multa foi suspensa. A obrigação, não.</h2>
-    <div class="stf">
-      <p class="stf-lead reveal">Desde 26/05/2026 o risco psicossocial entra no gerenciamento de riscos da NR-1 (Portaria MTE 1.419/2024). A obrigação vale para toda empresa com empregado CLT.</p>
-      <div class="stf-cards">
-        <article class="sc off reveal">
-          <div class="sc-top"><span class="stag"><img src="assets/figma/dot-alert.svg" alt="">Suspenso pelo STF</span><span class="sref">ADPF 1316</span></div>
-          <div><h3>Multas e eficácia sancionatória</h3><p>O STF suspendeu a aplicação de multas ligadas ao risco psicossocial. A decisão foi prorrogada em 24/09/2026 por mais 90 dias.</p></div>
-          <div class="prazo"><div class="l"><span>Prazo da suspensão</span><b>55 de 90 dias</b></div><div class="pbar"><i></i></div><div class="pdates"><span><img src="assets/figma/i-cal.svg" alt="">Prorrogada em 24/09/2026</span><span><img src="assets/figma/i-cal.svg" alt="">Vence por volta de 23/12/2026</span></div></div>
-        </article>
-        <article class="sc on reveal" style="--d:90ms">
-          <div class="sc-top"><span class="stag"><img src="assets/figma/dot-neon.svg" alt="">Continua valendo</span><span class="sref">Portaria MTE 1.419/2024</span></div>
-          <div><h3>A obrigação de gerir riscos psicossociais</h3><p>A empresa segue obrigada a identificar, avaliar e controlar os riscos. E esses registros, ou a falta deles, pesam em ação trabalhista.</p></div>
-          <div class="checklist">
-            <div><span class="ck"><img src="assets/figma/i-check-n.svg" alt=""></span>Inventário de riscos no PGR ou na AEP</div>
-            <div><span class="ck"><img src="assets/figma/i-check-n.svg" alt=""></span>Plano de ação com responsáveis e prazos</div>
-            <div><span class="ck"><img src="assets/figma/i-check-n.svg" alt=""></span>Registros guardados, datados e assinados</div>
+    <div class="como-panel reveal" style="--d:90ms">
+      <figure class="player-card" id="vid">
+        <div class="vscreen" id="vscreen" role="img" aria-label="Vídeo em produção, exibido aqui como simulação: o que é a Lastra, como funciona, quem assina, o que você recebe e o próximo passo.">
+          <!-- 1 · O que é a Lastra -->
+          <div class="scene on" data-i="0" aria-hidden="true">
+            <span class="v-eyebrow vi" style="--k:0">A Lastra</span>
+            <p class="v-big vi" style="--k:1">Risco psicossocial se constrói aos poucos.</p>
+            <svg class="v-chart" viewBox="0 0 400 130" preserveAspectRatio="none">
+              <defs><linearGradient id="vFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--v-fill)"/><stop offset="1" stop-color="var(--v-fill)" stop-opacity="0"/></linearGradient></defs>
+              <path class="v-area" d="M6 122 C 44 104, 70 72, 110 78 S 164 114, 204 92 S 258 48, 300 54 S 346 26, 390 10 L390 130 L6 130 Z"/>
+              <path class="v-line" pathLength="1" d="M6 122 C 44 104, 70 72, 110 78 S 164 114, 204 92 S 258 48, 300 54 S 346 26, 390 10"/>
+              <circle class="v-dot" cx="390" cy="10" r="6"/>
+            </svg>
+            <p class="v-sub vi" style="--k:3">A Lastra mede e organiza esse risco de acordo com a NR-1.</p>
           </div>
-        </article>
-      </div>
-      <div class="sinais reveal"><span>Sinais de carga demais:</span><span class="tg">Metas impossíveis</span><span class="tg">Jornada sem fim</span><span class="tg">Chefia hostil</span><span class="tg">Zero autonomia</span><span class="tg">Assédio</span></div>
-      <div class="bar-cta reveal"><p>A obrigação continua valendo. Descubra em 2 minutos se a sua empresa é obrigada.</p><a class="btn" href="#enquadramento">Enquadramento grátis →</a></div>
-      <p class="src-line">Atualizado em 15/11/2026 · números marcados com * ainda serão verificados.</p>
-    </div>
-    <div class="stats4 reveal" style="margin-top:50px">
-      <div><b>26/05/26</b><span>Vigência da NR-1</span></div>
-      <div><b>546 mil</b><span>Benefícios INSS 2025*</span></div>
-      <div><b>2,65 mi</b><span>Empresas no Brasil*</span></div>
-      <div><b>90 dias</b><span>Prazo da suspensão no STF</span></div>
+          <!-- 2 · Como funciona -->
+          <div class="scene" data-i="1" aria-hidden="true">
+            <span class="v-eyebrow vi" style="--k:0">Como funciona</span>
+            <p class="v-mid vi" style="--k:0">Medir. Agir. Provar.</p>
+            <div class="vrow vi" style="--k:2"><span class="mic neon"><img src="assets/figma/i-search.svg" alt=""></span><div class="mlt"><b>Pesquisa anônima</b><span>Adesão 78% · grupos ≥ 5</span></div><span class="pill neon">Medir</span></div>
+            <div class="vrow vi" style="--k:3"><span class="mic"><img src="assets/figma/i-lista.svg" alt=""></span><div class="mlt"><b>Plano de ação</b><span>12 medidas com prazo</span></div><span class="pill">Agir</span></div>
+            <div class="vrow vi" style="--k:4"><span class="mic deep"><img src="assets/figma/i-doc.svg" alt=""></span><div class="mlt"><b>Dossiê assinado</b><span>PGR ou AEP e relatório psicossocial</span></div><span class="pill line">Provar</span></div>
+          </div>
+          <!-- 3 · Quem assina -->
+          <div class="scene" data-i="2" aria-hidden="true">
+            <span class="v-eyebrow vi" style="--k:0">Quem assina</span>
+            <div class="vsign vi" style="--k:1"><span class="aic"><img src="assets/figma/a-rt.svg" alt=""></span><div><b>Responsável técnico de SST</b><p>Assina o PGR ou a AEP e o inventário de riscos. Registrado no conselho de classe.</p><span>Nome e registro a preencher</span></div></div>
+            <div class="vsign vi" style="--k:3"><span class="aic"><img src="assets/figma/a-psi.svg" alt=""></span><div><b>Psicólogo · CRP-22/MA</b><p>Analisa os resultados agregados e assina o relatório psicossocial, com sigilo profissional.</p><span>Nome e registro a preencher</span></div></div>
+          </div>
+          <!-- 4 · O que você recebe -->
+          <div class="scene" data-i="3" aria-hidden="true">
+            <span class="v-eyebrow vi" style="--k:0">O que você recebe</span>
+            <div class="vdos vi" style="--k:1">
+              <div class="dossie-head"><div><span class="dsq"><img src="assets/figma/i-doc-w.svg" alt=""></span>Dossiê de evidências</div><span class="pill">#NR1-2026</span></div>
+              <div class="tl">
+                <div class="tl-it vt" style="--k:2"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>Enquadramento</b><span>Mês 1 · caminho PGR</span></div></div>
+                <div class="tl-it vt" style="--k:3"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>Pesquisa anônima</b><span>Mês 2 · 78% de resposta</span></div></div>
+                <div class="tl-it vt" style="--k:4"><div class="tl-rail"><span class="tl-dot off"></span></div><div class="tl-tx"><b>Assinatura do RT</b><span>Mês 3 · em andamento</span></div></div>
+              </div>
+            </div>
+            <div class="vstats vi" style="--k:5"><div><b>5+</b><span>Piso de anonimato</span></div><i></i><div><b>6m</b><span>Meses por ciclo</span></div></div>
+          </div>
+          <!-- 5 · Próximo passo -->
+          <div class="scene" data-i="4" aria-hidden="true">
+            <span class="v-eyebrow vi" style="--k:0">Próximo passo</span>
+            <p class="v-big vi" style="--k:1">Descubra em 2 minutos se a sua empresa é obrigada.</p>
+            <span class="v-btn vi" style="--k:2">Fazer enquadramento grátis</span>
+            <div class="v-checks vi" style="--k:3"><span>Leva 3 minutos</span><span>Sem cadastro</span><span>Resultado na hora, com base na NR-1</span></div>
+          </div>
+        </div>
+        <figcaption class="vctl">
+          <button type="button" class="vplay" id="vPlay" aria-pressed="true" aria-label="Pausar a demonstração"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.2-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg></button>
+          <div class="vtrack" aria-hidden="true"><i id="vFill"></i><b style="left:20%"></b><b style="left:46.67%"></b><b style="left:66.67%"></b><b style="left:86.67%"></b></div>
+          <span class="vtime" id="vTime" aria-hidden="true">0:00 / 0:30</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ 6 · MEDIR. AGIR. PROVAR. (Figma 2226:3709) ============ -->
+<!-- ============ 3 · A MULTA FOI SUSPENSA (refeita em 2026-11-30: cartões de vidro, mais enxuta) + números ============ -->
+<section class="f-sec f-multa" id="problema" data-zone="Camada 1" style="--sec:var(--bg-page)">
+  <div class="wrap n1120">
+    <h2 class="f-h61 reveal">A multa foi suspensa. A obrigação, não.</h2>
+    <i class="fm-rule" aria-hidden="true"></i>
+    <p class="fm-lead reveal">Desde 26/05/2026 o risco psicossocial entra no gerenciamento de riscos da NR-1 (Portaria MTE 1.419/2024).</p>
+
+    <div class="gc-row">
+      <article class="gc off reveal">
+        <div class="gc-top"><span class="gtag"><img src="assets/figma/dot-alert.svg" alt="">Suspenso pelo STF</span><span class="gref">ADPF 1316</span></div>
+        <h3>Multas e eficácia sancionatória</h3>
+        <ul class="gl">
+          <li><span class="gk"><svg width="12" height="12"><use href="#i-check"/></svg></span>Aplicação das multas suspensa.</li>
+          <li><span class="gk"><svg width="12" height="12"><use href="#i-check"/></svg></span>Prorrogada em 24/09/2026 por mais 90 dias.</li>
+        </ul>
+        <div class="gbox"><div class="gl2"><span>Prazo da suspensão</span><b>55 de 90 dias</b></div><div class="pbar"><i></i></div><p>Vence por volta de 23/12/2026</p></div>
+      </article>
+      <article class="gc on reveal" style="--d:90ms">
+        <div class="gc-top"><span class="gtag"><img src="assets/figma/dot-neon.svg" alt="">Continua valendo</span><span class="gref">Portaria MTE 1.419/2024</span></div>
+        <h3>A obrigação de gerir riscos psicossociais</h3>
+        <ul class="gl">
+          <li><span class="gk"><svg width="12" height="12"><use href="#i-check"/></svg></span>Empresa segue obrigada a identificar e controlar os riscos.</li>
+          <li><span class="gk"><svg width="12" height="12"><use href="#i-check"/></svg></span>Registros guardados, datados e assinados.</li>
+        </ul>
+        <div class="gbox"><div class="gl2"><span>Por que importa</span></div><p>Esses registros, ou a falta deles, pesam em ação trabalhista.</p></div>
+      </article>
+    </div>
+
+    <div class="fm-cta reveal"><a class="fm-btn" href="#enquadramento">Adequar minha empresa agora <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+    <div class="stats4 fm-stats reveal">
+      <div><b data-count>26/05/26</b><span>Vigência da NR-1</span></div>
+      <div><b data-count>546 mil</b><span>Benefícios INSS 2025*</span></div>
+      <div><b data-count>2,65 mi</b><span>Empresas no Brasil*</span></div>
+      <div><b data-count>90 dias</b><span>Prazo da suspensão no STF</span></div>
+    </div>
+    <p class="src-line">Atualizado em 15/11/2026 · números marcados com * ainda serão verificados.</p>
+  </div>
+</section>
+
+<!-- ============ 4 · MEDIR. AGIR. PROVAR. (abas, 2026-11-30): cada aba é uma palavra; imagens são composições de exemplo em HTML/CSS até haver ilustrações finais ============ -->
 <section class="f-sec on-deep s-solucao" id="solucao" data-zone="Camada 2" style="--sec:var(--bg-deep)">
   <div class="wrap n1120">
     <div class="f-head reveal">
       <h2 class="f-h61">Medir. Agir. Provar.</h2>
       <p class="lead20 on2">Um ciclo de seis meses, repetido duas vezes por ano, com responsável técnico e psicólogo habilitados. A empresa participa pouco e recebe tudo registrado.</p>
     </div>
-    <div class="mapa">
-      <div class="mtop reveal">
-        <div class="mbox1">
-          <img class="mi60" src="assets/figma/m-eg.svg" alt="">
-          <h3>Enquadramento grátis</h3>
-          <p>Quatro perguntas, dois minutos, sem cadastro. Cada resposta traz a fonte oficial.</p>
-          <a class="mlink" href="#enquadramento">Começar o enquadramento <img src="assets/figma/m-arrow.svg" alt=""></a>
-        </div>
-        <img class="mfoto" src="assets/figma/medir-foto.png" alt="Ilustração: pessoa de óculos examina documentos com uma lupa." width="350" height="406">
+
+    <div class="tabs reveal" id="tabs">
+      <div class="tablist" role="tablist" aria-label="Etapas do ciclo">
+        <button type="button" role="tab" class="tab on" id="tab-medir" aria-selected="true" aria-controls="pan-medir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Medir</button>
+        <button type="button" role="tab" class="tab" id="tab-agir" aria-selected="false" aria-controls="pan-agir" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Agir</button>
+        <button type="button" role="tab" class="tab" id="tab-provar" aria-selected="false" aria-controls="pan-provar" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Provar</button>
       </div>
-      <div class="mbot">
-        <article class="mbox reveal"><img class="mi42" src="assets/figma/m-medir.svg" alt=""><h3>Medir</h3><p>Pesquisa anônima e inventário. Resultados só em grupos de 5 ou mais.</p><a class="mlink" href="servicos.html#como-funciona">Como medimos <img src="assets/figma/m-arrow.svg" alt=""></a></article>
-        <article class="mbox reveal" style="--d:90ms"><img class="mi42" src="assets/figma/m-agir.svg" alt=""><h3>Agir</h3><p>Plano de ação com medidas, responsáveis e prazos.</p><a class="mlink" href="servicos.html#como-funciona">Como agimos <img src="assets/figma/m-arrow.svg" alt=""></a></article>
-        <article class="mbox reveal" style="--d:180ms"><img class="mi42" src="assets/figma/m-provar.svg" alt=""><h3>Provar</h3><p>PGR ou AEP e relatório psicossocial assinados, guardados no portal.</p><a class="mlink" href="servicos.html#como-funciona">Como provamos <img src="assets/figma/m-arrow.svg" alt=""></a></article>
+
+      <div class="tpanels">
+        <!-- MEDIR -->
+        <div class="tpanel on" role="tabpanel" id="pan-medir" aria-labelledby="tab-medir" tabindex="0">
+          <div class="tp-copy">
+            <span class="tp-tag">Etapa 1 de 3</span>
+            <h3>Pesquisa anônima e inventário</h3>
+            <p>Questionário anônimo e inventário de riscos. Resultados só em grupos de 5 ou mais.</p>
+            <a class="tp-link" href="servicos.html#como-funciona">Como medimos <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="tp-art" role="img" aria-label="Exemplo ilustrativo: cartão de pesquisa anônima com adesão de 78% e a regra de que grupos com menos de 5 respostas ficam ocultos.">
+            <div class="slab"></div>
+            <div class="ta-card ta-main" aria-hidden="true">
+              <div class="ta-head"><span class="mic neon"><img src="assets/figma/i-search.svg" alt=""></span><div class="mlt"><b>Pesquisa anônima</b><span>Adesão 78% · 39 de 50 respostas</span></div></div>
+              <div class="mbar"><i style="width:78%"></i></div>
+              <div class="ta-row"><span>Atendimento</span><b>14 respostas</b><span class="pill neon">Visível</span></div>
+              <div class="ta-row"><span>Financeiro (menos de 5)</span><b>3 respostas</b><span class="pill line">Oculto</span></div>
+            </div>
+            <div class="ta-chip" aria-hidden="true"><b>5+</b><span>Piso de anonimato</span></div>
+            <figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+        <!-- AGIR -->
+        <div class="tpanel" role="tabpanel" id="pan-agir" aria-labelledby="tab-agir" tabindex="0">
+          <div class="tp-copy">
+            <span class="tp-tag">Etapa 2 de 3</span>
+            <h3>Plano de ação com prazo</h3>
+            <p>Medidas com responsável e prazo para cada risco, acompanhadas mês a mês no portal.</p>
+            <a class="tp-link" href="servicos.html#como-funciona">Como agimos <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="tp-art" role="img" aria-label="Exemplo ilustrativo: plano de ação com 12 medidas, cada uma com responsável e prazo, e 4 delas concluídas.">
+            <div class="slab"></div>
+            <div class="ta-card ta-main" aria-hidden="true">
+              <div class="ta-head"><span class="mic"><img src="assets/figma/i-lista.svg" alt=""></span><div class="mlt"><b>Plano de ação</b><span>4 de 12 medidas concluídas</span></div></div>
+              <div class="mbar"><i style="width:33%"></i></div>
+              <div class="ta-row"><span>Revisar metas do trimestre</span><b>Gestão</b><span class="pill neon">Em curso</span></div>
+              <div class="ta-row"><span>Reorganizar escala</span><b>RH</b><span class="pill">até 30/04</span></div>
+              <div class="ta-row"><span>Treinar lideranças</span><b>RT</b><span class="pill line">até 31/05</span></div>
+            </div>
+            <div class="ta-chip" aria-hidden="true"><b>12</b><span>Medidas com prazo</span></div>
+            <figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+        <!-- PROVAR -->
+        <div class="tpanel" role="tabpanel" id="pan-provar" aria-labelledby="tab-provar" tabindex="0">
+          <div class="tp-copy">
+            <span class="tp-tag">Etapa 3 de 3</span>
+            <h3>Registro assinado</h3>
+            <p>PGR ou AEP e relatório psicossocial assinados, guardados no portal.</p>
+            <a class="tp-link" href="servicos.html#como-funciona">Como provamos <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="tp-art" role="img" aria-label="Exemplo ilustrativo: dossiê de evidências com enquadramento e pesquisa concluídos e a assinatura do responsável técnico em andamento.">
+            <div class="slab"></div>
+            <div class="ta-card ta-main" aria-hidden="true">
+              <div class="ta-head"><span class="mic deep"><img src="assets/figma/i-doc.svg" alt=""></span><div class="mlt"><b>Dossiê de evidências</b><span>#NR1-2026 · guardado no portal</span></div></div>
+              <div class="tl">
+                <div class="tl-it"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>PGR ou AEP assinado</b><span>Responsável técnico de SST</span></div></div>
+                <div class="tl-it"><div class="tl-rail"><span class="tl-dot"><img src="assets/figma/i-check-w.svg" alt=""></span><i class="tl-ln"></i></div><div class="tl-tx"><b>Relatório psicossocial</b><span>Psicólogo · CRP-22/MA</span></div></div>
+                <div class="tl-it"><div class="tl-rail"><span class="tl-dot off"></span></div><div class="tl-tx"><b>Evidências arquivadas</b><span>Datadas, no portal</span></div></div>
+              </div>
+            </div>
+            <div class="ta-chip" aria-hidden="true"><b>6m</b><span>Meses por ciclo</span></div>
+            <figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
+
+    <div class="tabs-cta reveal"><a class="btn btn-light" href="#enquadramento">Fazer enquadramento grátis</a></div>
   </div>
 </section>
 
@@ -248,19 +342,35 @@
   </div>
 </section>
 
-<!-- ============ 8 · QUEM ASSINA (Figma 2226:3823) ============ -->
-<section class="f-sec f-assina" id="prova" data-zone="Camada 3" style="--sec:var(--bg-page)">
+<!-- ============ 6 · CLIENTES (substitui "Quem assina o trabalho", 2026-11-30). Fileira contínua e plana de espaços reservados.
+     Decisão #8: sem cliente nem logo fictício. Trocar os cartões por logos reais, com autorização de cada cliente. ============ -->
+<section class="f-sec f-clientes" id="clientes" data-zone="Camada 3" style="--sec:var(--bg-page)" aria-labelledby="cliH">
   <div class="wrap n1120">
-    <h2 class="f-h61 reveal">Quem assina o trabalho</h2>
-    <div class="assina">
-      <article class="acard reveal">
-        <p>Assina o PGR ou a AEP e o inventário de riscos. Registrado no conselho de classe.</p>
-        <div class="apessoa"><span class="aic"><img src="assets/figma/a-rt.svg" alt=""></span><div><b>Responsável técnico de SST</b><span>Nome e registro a preencher</span></div></div>
-      </article>
-      <article class="acard reveal" style="--d:90ms">
-        <p>Analisa os resultados agregados e assina o relatório psicossocial, com sigilo profissional.</p>
-        <div class="apessoa"><span class="aic"><img src="assets/figma/a-psi.svg" alt=""></span><div><b>Psicólogo · CRP-22/MA</b><span>Nome e registro a preencher</span></div></div>
-      </article>
+    <h2 class="f-h61 reveal" id="cliH">Quem confia na Lastra</h2>
+    <p class="cli-lead reveal">Os logos dos primeiros clientes entram aqui, com autorização de cada um.</p>
+  </div>
+  <div class="marquee reveal" role="group" aria-label="Espaço reservado para logos de clientes">
+    <div class="mq-track">
+      <ul class="mq-group">
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card deep"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card neon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card deep"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card neon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+      </ul>
+      <ul class="mq-group" aria-hidden="true">
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card deep"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card neon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card deep"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+        <li class="mq-card neon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"><rect x="3" y="3" width="22" height="22" rx="6"/></svg><span>Seu logo aqui</span></li>
+      </ul>
     </div>
   </div>
 </section>

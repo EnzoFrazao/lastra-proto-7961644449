@@ -26,19 +26,86 @@
   /* cabeçalho compacto ao rolar (Figma: 146 px no topo) */
   (function () { const hd = document.querySelector('.site-header'); if (!hd) return; const f = () => hd.classList.toggle('compact', scrollY > 24); addEventListener('scroll', f, { passive: true }); f(); })();
   /* ---------- reveal + contadores ---------- */
-  function countUp(el) {
-    const txt = el.textContent.trim(), dec = txt.includes(',') ? txt.split(',')[1].length : 0;
-    const target = parseFloat(txt.replace(/\./g, '').replace(',', '.')); if (isNaN(target)) return;
-    const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    if (reduce) return;
-    const start = performance.now(), dur = 1200;
-    (function step(n) { const q = easeOut(clamp((n - start) / dur)); el.textContent = fmt(target * q); if (q < 1) requestAnimationFrame(step); else el.textContent = fmt(target); })(start);
+  /* Contadores [data-count]: o texto do HTML é o valor final ("26/05/26", "546 mil", "2,65 mi", "90 dias").
+     O valor final fica reservado (.cu-ghost) para o layout não pular e o animado (.cu-live) conta do zero ao aparecer. */
+  function parseCount(txt) {
+    let m = txt.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+    if (m) return { date: [+m[1], +m[2], +m[3]] };
+    m = txt.match(/^([\d.]+(?:,(\d+))?)(\s+.+)?$/);
+    return m ? { n: parseFloat(m[1].replace(/\./g, '').replace(',', '.')), dec: m[2] ? m[2].length : 0, suf: m[3] || '' } : null;
+  }
+  function paintCount(sp, q) {
+    if (sp.date) return sp.date.map(v => String(Math.round(v * q)).padStart(2, '0')).join('/');
+    return (sp.n * q).toLocaleString('pt-BR', { minimumFractionDigits: sp.dec, maximumFractionDigits: sp.dec }) + sp.suf;
+  }
+  $$('[data-count]').forEach(el => {
+    const final = el.textContent.trim(), sp = parseCount(final); if (!sp) return;
+    el._sp = sp; el.setAttribute('role', 'img'); el.setAttribute('aria-label', final);
+    el.innerHTML = `<span class="cu-ghost" aria-hidden="true">${final}</span><span class="cu-live" aria-hidden="true">${reduce ? final : paintCount(sp, 0)}</span>`;
+  });
+  function countUp(el, delay = 0) {
+    if (reduce || !el._sp) return;
+    const live = $('.cu-live', el), sp = el._sp, dur = 1200;
+    setTimeout(() => { const start = performance.now();
+      (function step(n) { const q = easeOut(clamp((n - start) / dur)); live.textContent = paintCount(sp, q); if (q < 1) requestAnimationFrame(step); })(start);
+    }, delay);
   }
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
-    $$('[data-count]', e.target).forEach(countUp);
+    $$('[data-count]', e.target).forEach((c, i) => countUp(c, i * 120));
   }), { threshold: .15 });
   $$('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  /* ---------- #como: painel de vídeo SIMULADO. Um relógio (t, em segundos) guia a cena, a barra e a marcação do capítulo.
+     Quando existir o vídeo real: trocar .vscreen por <video>, alimentar t com timeupdate e manter data-t0/data-t1 nos <li>. ---------- */
+  (function () {
+    const vid = $('#vid'); if (!vid) return;
+    const screen = $('#vscreen'), scenes = $$('.scene', screen), chs = $$('#chapters li'), play = $('#vPlay'), fill = $('#vFill'), time = $('#vTime');
+    const T = 30, END = 31; let t = 0, playing = false, last = 0, raf = 0, cur = 0, userPaused = reduce, inView = false;
+    function render() {
+      let i = chs.findIndex(li => t >= +li.dataset.t0 && t < +li.dataset.t1); if (i < 0) i = chs.length - 1;
+      if (i !== cur) {
+        cur = i;
+        scenes.forEach((s, k) => s.classList.toggle('on', k === i));
+        chs.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); k === i ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+      }
+      chs.forEach((li, k) => li.style.setProperty('--p', (k < i ? 100 : k === i ? seg(t, +li.dataset.t0, +li.dataset.t1) * 100 : 0).toFixed(1) + '%'));
+      fill.style.width = (clamp(t / T) * 100).toFixed(1) + '%';
+      time.textContent = '0:' + String(Math.min(T, Math.floor(t))).padStart(2, '0') + ' / 0:30';
+    }
+    function tick(now) {
+      if (!playing) return;
+      t += Math.min(.1, (now - last) / 1000); last = now;
+      if (t >= END) { t = 0; cur = -1; }
+      render(); raf = requestAnimationFrame(tick);
+    }
+    function setPlaying(v) {
+      playing = v; screen.classList.toggle('paused', !v);
+      play.setAttribute('aria-pressed', v); play.setAttribute('aria-label', v ? 'Pausar a demonstração' : 'Reproduzir a demonstração');
+      cancelAnimationFrame(raf); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    play.addEventListener('click', () => { userPaused = playing; setPlaying(!playing); });
+    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!userPaused) setPlaying(inView); }), { threshold: .5 }).observe(vid);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) setPlaying(false); else if (!userPaused && inView) setPlaying(true); });
+    setPlaying(false); render();
+  })();
+
+  /* ---------- abas Medir · Agir · Provar (padrão WAI-ARIA: setas, Home e End) ---------- */
+  (function () {
+    const tabs = $$('#tabs [role="tab"]'), pans = $$('#tabs [role="tabpanel"]'); if (!tabs.length) return;
+    function sel(i, focus) {
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('on', k === i); pans[k].classList.toggle('on', k === i); });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => sel(i));
+      b.addEventListener('keydown', e => {
+        const n = tabs.length; let j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % n; else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
+        if (j !== null) { e.preventDefault(); sel(j, true); }
+      });
+    });
+  })();
 
   /* ---------- trilho de camadas (M13) ---------- */
   const ruler = $('#ruler'), rulerZone = $('#rulerZone'), rulerFill = $('#rulerFill');

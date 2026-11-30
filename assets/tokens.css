@@ -7,6 +7,7 @@
   --green:#013D31; --neon:#E4FC24; --black:#131313;
   --bg-page:#FFFFFF; --bg-surface:#FAF8F9; --bg-surface-strong:#EDEDE8;   /* ◇ */
   --bg-deep:#013D31; --bg-deeper:#131313; --bg-deep-surface:#01493B; --bg-card:#FFFFFF;
+  --bg-como:#F1F6F3;                                                       /* ◇ fundo verde-névoa da seção que sobe sobre a hero (2026-11-30) */
   --strata-1:#FAF8F9; --strata-2:#EDEDE8; --strata-3:#DCDDD6;            /* ◇ estratos (fundos de seção) */
   --fg:#013D31; --fg-2:#3E6B60; --fg-on-deep:#FFFFFF; --fg-on-deep-2:#B7D3CB;
   --line:#D9DDD8; --line-on-deep:#2A6B5C;                                  /* ◇ */
@@ -21,6 +22,7 @@
 [data-theme="dark"] {
   --bg-page:#013D31; --bg-surface:#01493B; --bg-surface-strong:#025645;
   --bg-deep:#131313; --bg-deeper:#0B0B0B; --bg-deep-surface:#01251E; --bg-card:#01493B;   /* ◇ */
+  --bg-como:#01493B;                                                                      /* ◇ */
   --strata-1:#01372D; --strata-2:#013127; --strata-3:#012B23;
   --fg:#FFFFFF; --fg-2:#B7D3CB; --fg-on-deep:#FFFFFF; --fg-on-deep-2:#B7D3CB;
   --line:#1D6A5A; --line-on-deep:#2C3532;
