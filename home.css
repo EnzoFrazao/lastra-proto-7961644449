@@ -414,11 +414,34 @@
 /* o que você recebe (2226:3844) */
 .s-recebe { padding:80px 0; }
 .s-recebe .f-h61 { text-align:center; margin:0 auto; }
-.gal { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; margin-top:10px; }
-.gcard { height:138.5px; background:var(--bg-surface-strong); border:1px solid var(--line-on-deep); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; color:var(--fg); }
-.gtop { display:flex; align-items:center; justify-content:space-between; } .gtop img { width:40px; height:40px; } .gtop span { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--fg-2); }
-.gcard p { font-size:20px; line-height:1.35; font-weight:700; }
-.gcard.hi { background:var(--neon); border-color:var(--neon); color:var(--green); } .gcard.hi .gtop span { color:var(--green); }
+/* três lajes empilhadas (2026-11-30): Medir · Agir · Provar; o neon fica só no PGR ou AEP assinado */
+.rc-sub { text-align:center; font-size:17px; line-height:1.5; color:var(--fg-2); margin:18px auto 0; max-width:56ch; }
+.rc { display:flex; flex-direction:column; gap:14px; margin-top:44px; }
+.rc-laje { display:grid; grid-template-columns:260px minmax(0,1fr); border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--bg-surface); box-shadow:0 14px 30px -22px rgba(1,61,49,.35); }
+.rc-h { padding:26px; background:var(--bg-surface-strong); border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; gap:28px; }
+.rc-n { font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--fg-2); }
+.rc-h h3 { font-size:34px; line-height:1; font-weight:500; letter-spacing:-.02em; margin:6px 0 0; color:var(--fg); }
+.rc-h p { font-size:14px; line-height:1.45; color:var(--fg-2); }
+.rc-b { display:grid; }
+.rc-1 .rc-b { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.rc-2 .rc-b { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.rc-3 .rc-b { grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)); }
+.rc-it { padding:26px; display:flex; flex-direction:column; gap:14px; border-left:1px solid var(--line); }
+.rc-it:first-child { border-left:0; }
+.rc-it img { width:40px; height:40px; }
+.rc-it h4 { font-size:19px; line-height:1.25; font-weight:700; margin:0 0 4px; color:var(--fg); }
+.rc-it p { font-size:14px; line-height:1.45; color:var(--fg-2); }
+.rc-it.hi { background:var(--neon); border-color:transparent; } .rc-it.hi h4, .rc-it.hi p { color:var(--green); }
+@media (max-width:1180px) { .rc-laje { grid-template-columns:210px minmax(0,1fr); } .rc-h, .rc-it { padding:22px; } .rc-h h3 { font-size:30px; } }
+@media (max-width:900px) {
+  .rc { margin-top:32px; }
+  .rc-laje { grid-template-columns:1fr; }
+  .rc-h { border-right:0; border-bottom:1px solid var(--line); flex-direction:row; align-items:flex-end; justify-content:space-between; gap:14px; padding:20px; } .rc-h p { max-width:24ch; text-align:right; }
+  .rc-1 .rc-b, .rc-2 .rc-b, .rc-3 .rc-b { grid-template-columns:1fr; }
+  .rc-it { flex-direction:row; align-items:flex-start; gap:16px; padding:20px; border-left:0; border-top:1px solid var(--line); } .rc-it:first-child { border-top:0; }
+  .rc-it.hi { border-top-color:transparent; }
+}
+@media (max-width:520px) { .rc-h { flex-direction:column; align-items:flex-start; gap:10px; } .rc-h p { text-align:left; max-width:none; } .rc-h h3 { font-size:28px; } }
 
 /* conteúdos (2226:3881) */
 .f-blog { padding:80px 0; }
@@ -460,7 +483,6 @@
   .f-h61, .ft-h { font-size:clamp(36px,6vw,61px); }
   .stats4 { flex-wrap:wrap; gap:36px 30px; } .stats4 b { font-size:clamp(40px,7vw,61px); }
   .quiz { width:min(500px,100%); } .qz-copy { padding-top:0; max-width:none; width:100%; }
-  .gal { grid-template-columns:repeat(2,1fr); }
   .blog3 { grid-template-columns:1fr 1fr; }
   .ft-main { flex-direction:column; gap:56px; align-items:flex-start; padding:56px 40px; }
   .ft-cols { gap:60px; flex-wrap:wrap; }
@@ -479,8 +501,6 @@
   .f-planos { padding-top:56px; }
 }
 @media (max-width:520px) {
-  .gal { grid-template-columns:1fr; }
-  .gcard { height:auto; min-height:118px; gap:14px; }
   .stats4 > div { padding:0 8px; } .stats4 > div::before { width:120px; }
   .ft-main { padding:48px 20px; } .ft-bar { padding:24px 20px; }
   .qz-brand b { font-size:13px; } .qz-step b { font-size:24px; }
@@ -689,7 +709,12 @@
 }
 
 /* ---------- alternância de fundos (2026-11-30): página (branco; verde no escuro) e verde-profundo (verde; preto no escuro), uma de cada vez.
-   Hero · #como (verde) · multa · abas (verde) · quiz · planos (verde) · clientes · recebe (verde) · conteúdos · rodapé ---------- */
+   Hero · #como (verde) · multa · abas (verde) · quiz · planos (verde) · recebe (claro, lajes) · clientes (verde) · conteúdos · rodapé ---------- */
+/* clientes em fundo verde-profundo: cartões de espaço reservado legíveis sobre verde e sobre preto */
+.f-clientes.on-deep .cli-lead { color:var(--fg-on-deep-2); }
+.f-clientes.on-deep .mq-card { background:var(--bg-deep-surface); border-color:var(--line-on-deep); color:var(--fg-on-deep-2); }
+.f-clientes.on-deep .mq-card.deep { background:rgba(0,0,0,.28); border-color:var(--line-on-deep); color:var(--fg-on-deep-2); }
+.f-clientes.on-deep .mq-card.neon { background:var(--neon); border-color:var(--neon); color:var(--green); }
 .on-deep .f-h49 { color:var(--fg-on-deep); }
 .s-como .como-lead { color:var(--fg-on-deep-2); }
 .s-como .chapters li { color:var(--fg-on-deep-2); }
