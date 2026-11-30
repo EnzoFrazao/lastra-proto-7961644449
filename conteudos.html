@@ -7,46 +7,98 @@
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css">
 <script>try{var t=localStorage.getItem('lastra-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-  .art { display:flex; flex-direction:column; gap:10px; } .art .th { aspect-ratio:16/9; border-radius:var(--r-sm); background:var(--strata-2); display:grid; place-items:center; color:var(--fg-2); overflow:hidden; position:relative; } .art .th svg { width:100%; height:100%; }
-  .art h3 { font-size:19px; line-height:1.3; } .art .meta { font-size:12px; color:var(--fg-2); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .search { display:flex; gap:10px; align-items:center; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:12px 16px; background:var(--bg-card); min-width:260px; } .search input { border:0; outline:0; font:inherit; background:transparent; color:var(--fg); width:100%; }
-  .bar { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+  /* Lista de conteúdos (2026-11-30): sem hero; abas em segmento + busca + cartões com miniatura.
+     Referência de layout: Blog Listing Page (clevision, 21st.dev), só como inspiração; nenhum código copiado. */
+  .cx-sec { background:var(--bg-page); padding:48px 0 88px; }
+  .cx-bar { display:flex; justify-content:space-between; align-items:center; gap:16px 24px; flex-wrap:wrap; margin-bottom:28px; }
+  .cx-tabs { display:inline-flex; gap:4px; padding:4px; border-radius:14px; background:var(--bg-surface); max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .cx-tabs::-webkit-scrollbar { display:none; }
+  .cx-tab { flex:none; border:0; background:transparent; font:inherit; font-size:15px; font-weight:500; color:var(--fg-2); padding:9px 16px; border-radius:10px; cursor:pointer; white-space:nowrap; transition:background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+  .cx-tab:hover { color:var(--fg); }
+  .cx-tab[aria-selected="true"] { background:var(--bg-card); color:var(--fg); box-shadow:0 1px 3px rgba(1,61,49,.14), 0 1px 2px -1px rgba(1,61,49,.12); }
+  [data-theme="dark"] .cx-tab[aria-selected="true"] { background:var(--bg-deep-surface); box-shadow:0 0 0 1px var(--line); }
+  .cx-tab:focus-visible, .cx-search input:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  .cx-search { display:flex; align-items:center; gap:10px; width:min(100%,300px); padding:0 14px; height:44px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg-card); color:var(--fg-2); }
+  .cx-search:focus-within { border-color:var(--fg); }
+  .cx-search input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:15px; color:var(--fg); }
+  .cx-search input:focus-visible { outline:0; }
+  .cx-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .cx { display:flex; flex-direction:column; gap:16px; padding:14px 14px 18px; background:var(--bg-card); border:1px solid var(--line); border-radius:22px; color:inherit; text-decoration:none; transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease); }
+  .cx:hover { transform:translateY(-4px); box-shadow:0 18px 40px -22px rgba(1,61,49,.35); }
+  .cx:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+  .cx-th { aspect-ratio:16/10; border-radius:14px; overflow:hidden; background:var(--strata-2); }
+  .cx-th svg { display:block; width:100%; height:100%; transition:transform .5s var(--ease); }
+  .cx:hover .cx-th svg { transform:scale(1.05); }
+  .cx-body { display:flex; flex-direction:column; gap:12px; padding:0 6px; flex:1; }
+  .cx-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--fg-2); }
+  .cx-meta span { display:inline-flex; align-items:center; gap:7px; }
+  .cx-meta svg { width:16px; height:16px; flex:none; }
+  .cx h3 { font-size:20px; line-height:1.28; font-weight:500; letter-spacing:-.01em; }
+  .cx p { font-size:14px; line-height:1.5; color:var(--fg-2); }
+  .cx-foot { margin-top:auto; padding-top:6px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; font-weight:500; }
+  .cx-go { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; flex:none; transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+  .cx-go svg { width:15px; height:15px; }
+  .cx:hover .cx-go { background:var(--action-bg); color:var(--action-fg); border-color:var(--action-bg); }
+  .chip.start { background:var(--neon); color:var(--green); border-color:transparent; }
+  .cx-empty { grid-column:1 / -1; text-align:center; color:var(--fg-2); padding:48px 0; }
+  .cx-note { margin-top:36px; font-size:14px; color:var(--fg-2); }
+  @media (max-width:1100px) { .cx-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:700px) { .cx-sec { padding:28px 0 64px; } .cx-grid { grid-template-columns:minmax(0,1fr); gap:16px; } .cx-search { width:100%; } }
+  @media (prefers-reduced-motion:reduce) { .cx, .cx-th svg { transition:none; } .cx:hover { transform:none; } .cx:hover .cx-th svg { transform:none; } }
 </style>
 </head>
 <body data-page="conteudos">
 <main id="conteudo">
-<section class="phero center"><div class="wrap">
-  <h1 class="h1">Guias claros sobre NR-1 e riscos psicossociais.</h1>
-  <p class="lead">Textos curtos, com fonte oficial e data de atualização. Sem juridiquês e sem venda de medo.</p>
-</div></section>
-
-<section class="sec tight" data-strata style="--sec:var(--bg-page)"><div class="wrap">
-  <div class="g2" style="margin-bottom:48px">
-    <a class="cardx art" href="nr1.html"><p class="label">Comece por aqui</p><h3 class="h3">NR-1 explicada, sem juridiquês</h3><p class="muted small">O que mudou, quem precisa cumprir, o que o STF suspendeu e o que continua valendo — com fonte e data.</p></a>
-    <a class="cardx art" href="faq.html"><p class="label">Tire suas dúvidas</p><h3 class="h3">Dúvidas frequentes</h3><p class="muted small">Prazos, anonimato da pesquisa, preço, quem assina e o que a Lastra não faz.</p></a>
+<section class="cx-sec" aria-label="Conteúdos"><div class="wrap">
+  <div class="cx-bar">
+    <div class="cx-tabs" id="f" role="tablist" aria-label="Filtrar por tema">
+      <button class="cx-tab" role="tab" aria-selected="true" data-t="" tabindex="0">Todos</button>
+      <button class="cx-tab" role="tab" aria-selected="false" data-t="norma" tabindex="-1">A norma</button>
+      <button class="cx-tab" role="tab" aria-selected="false" data-t="como" tabindex="-1">Como fazer</button>
+      <button class="cx-tab" role="tab" aria-selected="false" data-t="pessoas" tabindex="-1">Pessoas e trabalho</button>
+      <button class="cx-tab" role="tab" aria-selected="false" data-t="legal" tabindex="-1">Direito e prazos</button>
+    </div>
+    <label class="cx-search"><i data-i="search" class="s"></i><input type="search" placeholder="Buscar guia" aria-label="Buscar guia"></label>
   </div>
-  <div class="bar"><div class="pills" id="f" role="group" aria-label="Filtrar por tema"><button class="p" aria-pressed="true" data-t="">Todos</button><button class="p" aria-pressed="false" data-t="norma">A norma</button><button class="p" aria-pressed="false" data-t="como">Como fazer</button><button class="p" aria-pressed="false" data-t="pessoas">Pessoas e trabalho</button><button class="p" aria-pressed="false" data-t="legal">Direito e prazos</button></div>
-    <label class="search"><i data-i="search" class="s"></i><input type="search" placeholder="Buscar guia" aria-label="Buscar guia"></label></div>
-  <div class="g3 mt-s" id="grid"></div>
-  <p class="small muted" style="margin-top:32px">Mostrando exemplos. Os textos reais serão revisados pelo responsável técnico e pelo psicólogo parceiro antes de publicar.</p>
-  <div class="bar-cta" style="margin-top:56px"><p>Descubra seu caminho em dois minutos.</p><a class="btn btn-light" href="enquadramento.html">Fazer enquadramento <i data-i="arrow" class="arrow"></i></a></div>
+  <div class="cx-grid" id="grid" role="tabpanel" aria-live="polite"></div>
+  <p class="cx-note">Mostrando exemplos. Os textos reais serão revisados pelo responsável técnico e pelo psicólogo parceiro antes de publicar.</p>
+  <div class="bar-cta" style="margin-top:48px"><p>Descubra seu caminho em dois minutos.</p><a class="btn btn-light" href="enquadramento.html">Fazer enquadramento <i data-i="arrow" class="arrow"></i></a></div>
 </div></section>
 </main>
 <script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/chrome.js"></script>
 <script>
+  // [tema, título, resumo, tempo, data, link, destaque]
+  // As duas primeiras são as portas de entrada para NR-1 e Dúvidas frequentes (antes ficavam em cartões acima da lista).
   const A = [
-    ['norma', 'O que mudou na NR-1 em 2026', 'A Portaria 1.419/2024 e o que passou a valer em 26/05/2026.', '5 min', '15/11/2026'],
-    ['como', 'PGR, AEP ou DIR: como saber o meu caminho', 'O grau de risco da atividade define quase tudo.', '4 min', '15/11/2026'],
-    ['pessoas', 'Seis fatores que pesam no trabalho', 'Demanda, autonomia, apoio, relações, clareza e mudanças.', '6 min', '10/11/2026'],
-    ['legal', 'Multa suspensa: e agora?', 'O que o STF suspendeu e o que continua obrigatório.', '4 min', '15/11/2026'],
-    ['como', 'Como funciona uma pesquisa anônima de verdade', 'Por que n ≥ 5 e por que não dá para saber quem respondeu.', '5 min', '08/11/2026'],
-    ['pessoas', 'Metas, jornada e adoecimento: onde a conta fecha', 'Um olhar prático para o dono de pequena empresa.', '7 min', '05/11/2026']
+    ['norma', 'NR-1 explicada, sem juridiquês', 'O que mudou, quem precisa cumprir, o que o STF suspendeu e o que continua valendo, com fonte e data.', 'Guia completo', '15/11/2026', 'nr1.html', true],
+    ['como', 'Dúvidas frequentes', 'Prazos, anonimato da pesquisa, preço, quem assina e o que a Lastra não faz.', 'Perguntas e respostas', '15/11/2026', 'faq.html', true],
+    ['norma', 'O que mudou na NR-1 em 2026', 'A Portaria 1.419/2024 e o que passou a valer em 26/05/2026.', '5 min de leitura', '15/11/2026', 'artigo.html'],
+    ['como', 'PGR, AEP ou DIR: como saber o meu caminho', 'O grau de risco da atividade define quase tudo.', '4 min de leitura', '15/11/2026', 'artigo.html'],
+    ['pessoas', 'Seis fatores que pesam no trabalho', 'Demanda, autonomia, apoio, relações, clareza e mudanças.', '6 min de leitura', '10/11/2026', 'artigo.html'],
+    ['legal', 'Multa suspensa: e agora?', 'O que o STF suspendeu e o que continua obrigatório.', '4 min de leitura', '15/11/2026', 'artigo.html'],
+    ['como', 'Como funciona uma pesquisa anônima de verdade', 'Por que n ≥ 5 e por que não dá para saber quem respondeu.', '5 min de leitura', '08/11/2026', 'artigo.html'],
+    ['pessoas', 'Metas, jornada e adoecimento: onde a conta fecha', 'Um olhar prático para o dono de pequena empresa.', '7 min de leitura', '05/11/2026', 'artigo.html']
   ];
-  const th = i => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--strata-2)"/><rect y="132" width="320" height="48" fill="var(--strata-3)"/><rect y="130" width="320" height="3" fill="var(--fg)"/><rect x="${60 - i * 4}" y="108" width="${200 + i * 8}" height="22" fill="var(--bg-deep)"/><rect x="${84 + i * 3}" y="84" width="${152 - i * 5}" height="22" fill="var(--bg-deep-surface)"/><rect x="${112 + i * 2}" y="60" width="${96 - i * 2}" height="22" fill="var(--neon)" stroke="var(--green)" stroke-width="1.5"/></svg>`;
-  const grid = document.getElementById('grid'); let tema = '', q = '';
-  function render() { grid.innerHTML = A.filter(a => (!tema || a[0] === tema) && (!q || (a[1] + a[2]).toLowerCase().includes(q))).map((a, i) => `<a class="cardx art" href="artigo.html"><div class="th">${th(i)}</div><div class="meta"><span class="chip sm">${{ norma: 'A norma', como: 'Como fazer', pessoas: 'Pessoas e trabalho', legal: 'Direito e prazos' }[a[0]]}</span><span>${a[3]} de leitura</span><span>Atualizado em ${a[4]}</span></div><h3>${a[1]}</h3><p class="muted small">${a[2]}</p></a>`).join('') || '<p class="muted">Nenhum guia encontrado.</p>'; }
-  document.querySelectorAll('#f .p').forEach(b => b.onclick = () => { tema = b.dataset.t; document.querySelectorAll('#f .p').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
-  document.querySelector('.search input').oninput = e => { q = e.target.value.toLowerCase(); render(); }; render();
+  const NOME = { norma: 'A norma', como: 'Como fazer', pessoas: 'Pessoas e trabalho', legal: 'Direito e prazos' };
+  const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>';
+  const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const th = i => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="var(--strata-2)"/><rect y="148" width="320" height="52" fill="var(--strata-3)"/><rect y="146" width="320" height="3" fill="var(--fg)"/><rect x="${60 - i * 4}" y="122" width="${200 + i * 8}" height="24" fill="var(--bg-deep)"/><rect x="${84 + i * 3}" y="96" width="${152 - i * 5}" height="24" fill="var(--bg-deep-surface)"/><rect x="${112 + i * 2}" y="70" width="${96 - i * 2}" height="24" fill="var(--neon)" stroke="var(--green)" stroke-width="1.5"/></svg>`;
+  const grid = document.getElementById('grid'), tabs = [...document.querySelectorAll('#f .cx-tab')]; let tema = '', q = '';
+  function render() {
+    const list = A.filter(a => (!tema || a[0] === tema) && (!q || (a[1] + ' ' + a[2]).toLowerCase().includes(q)));
+    grid.innerHTML = list.map(a => {
+      const i = A.indexOf(a);
+      const chip = a[6] ? '<span class="chip sm start">Comece por aqui</span>' : `<span class="chip sm">${NOME[a[0]]}</span>`;
+      return `<a class="cx" href="${a[5]}"><div class="cx-th">${th(i)}</div><div class="cx-body"><div class="cx-meta"><span>${CAL}Atualizado em ${a[4]}</span>${chip}</div><h3>${a[1]}</h3><p>${a[2]}</p><div class="cx-foot"><span>${a[3]}</span><span class="cx-go">${GO}</span></div></div></a>`;
+    }).join('') || '<p class="cx-empty">Nenhum guia encontrado.</p>';
+  }
+  function pick(b, focus) { tema = b.dataset.t; tabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; }); if (focus) b.focus(); render(); }
+  tabs.forEach((b, n) => {
+    b.onclick = () => pick(b);
+    b.onkeydown = e => { const k = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); pick(tabs[(k + tabs.length) % tabs.length], true); };
+  });
+  document.querySelector('.cx-search input').oninput = e => { q = e.target.value.toLowerCase().trim(); render(); };
+  render();
 </script>
 </body>
 </html>

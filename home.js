@@ -84,6 +84,11 @@
       play.setAttribute('aria-pressed', v); play.setAttribute('aria-label', v ? 'Pausar a demonstração' : 'Reproduzir a demonstração');
       cancelAnimationFrame(raf); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }
+    // marcações clicáveis: vão ao começo do trecho e tocam (Enter e espaço no botão também disparam o click)
+    chs.forEach(li => li.querySelector('.ch-btn').addEventListener('click', () => {
+      t = +li.dataset.t0; cur = -1; scenes.forEach(s => s.classList.remove('on')); void screen.offsetWidth; render();
+      userPaused = false; setPlaying(true);
+    }));
     play.addEventListener('click', () => { userPaused = playing; setPlaying(!playing); });
     new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!userPaused) setPlaying(inView); }), { threshold: .5 }).observe(vid);
     document.addEventListener('visibilitychange', () => { if (document.hidden) setPlaying(false); else if (!userPaused && inView) setPlaying(true); });
