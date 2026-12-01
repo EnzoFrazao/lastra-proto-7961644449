@@ -36,14 +36,15 @@
 .hobj .hshadow { fill:rgba(1,61,49,.24); filter:blur(10px); } [data-theme="dark"] .hobj .hshadow { fill:rgba(0,0,0,.5); }
 
 /* Serviços: três lajes empilhadas que se abrem e se fecham; cada uma tem a sua marca na face de cima */
-.hobj-stack { container-type:inline-size;
-  --s0ta:#1F7F63; --s0tb:#0F5A46; --s0la:#0F5A46; --s0lb:#0A4234; --s0ra:#0B4535; --s0rb:#06302A;
-  --s1ta:#43997A; --s1tb:#2A7459; --s1la:#2A7459; --s1lb:#1B5844; --s1ra:#20604B; --s1rb:#133F32;
-  --s2ta:#F4FF63; --s2tb:#E0F81C; --s2la:#D3E91A; --s2lb:#A9BE10; --s2ra:#B9CE14; --s2rb:#8A9C0B; }
-[data-theme="dark"] .hobj-stack { --s0ta:#2A8F72; --s0tb:#1A6F57; --s0la:#1A6F57; --s0lb:#10503F; --s0ra:#145A47; --s0rb:#0B3F32; }
-.sl .ft { fill:url(#sv-t0); } .sl .fl { fill:url(#sv-l0); } .sl .fr { fill:url(#sv-r0); }
-.sl.s1 .ft { fill:url(#sv-t1); } .sl.s1 .fl { fill:url(#sv-l1); } .sl.s1 .fr { fill:url(#sv-r1); }
-.sl.s2 .ft { fill:url(#sv-t2); } .sl.s2 .fl { fill:url(#sv-l2); } .sl.s2 .fr { fill:url(#sv-r2); }
+.hobj-stack { container-type:inline-size; }
+/* cores sólidas (valem mesmo que o degradê de brilho não carregue); o brilho é um polígono por cima da face de cima */
+.sl .ft { fill:#1A6F57; } .sl .fl { fill:#0D4D3C; } .sl .fr { fill:#08382E; }
+.sl.s1 .ft { fill:#357F63; } .sl.s1 .fl { fill:#236650; } .sl.s1 .fr { fill:#174A3B; }
+.sl.s2 .ft { fill:#EAFB30; } .sl.s2 .fl { fill:#BDD115; } .sl.s2 .fr { fill:#9AAE0D; }
+[data-theme="dark"] .sl .ft { fill:#23826A; } [data-theme="dark"] .sl .fl { fill:#145C4A; } [data-theme="dark"] .sl .fr { fill:#0D4538; }
+[data-theme="dark"] .sl.s1 .ft { fill:#3F8F72; } [data-theme="dark"] .sl.s1 .fl { fill:#2A7059; } [data-theme="dark"] .sl.s1 .fr { fill:#1D5543; }
+[data-theme="dark"] .sl.s2 .ft { fill:#EAFB30; } [data-theme="dark"] .sl.s2 .fl { fill:#BDD115; } [data-theme="dark"] .sl.s2 .fr { fill:#9AAE0D; }
+.sl .gl { fill:url(#sv-gloss); pointer-events:none; }
 .sl .ft, .sl .fl, .sl .fr { stroke:rgba(255,255,255,.22); stroke-width:1; }
 .sl.s2 .ft, .sl.s2 .fl, .sl.s2 .fr { stroke:rgba(1,61,49,.5); }
 .sl .hl { fill:none; stroke:rgba(255,255,255,.7); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
