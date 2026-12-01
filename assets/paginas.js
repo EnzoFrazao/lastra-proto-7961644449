@@ -74,6 +74,17 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 
+  /* ---------- Conteúdos: "Comece por aqui" sobe e cobre o cabeçalho ----------
+     O cabeçalho é sticky (CSS); aqui só medimos quanto dele já foi coberto e passamos em --cp (0 a 1). Sem JS, ou com movimento reduzido, nada muda. */
+  (function () {
+    const head = $('.cx-head'), sheet = $('.s-comece'), wrap = head && $('.wrap', head);
+    if (!wrap || !sheet || reduce) return;
+    let tick = false;
+    const upd = () => { tick = false; const h = head.getBoundingClientRect(), top = sheet.getBoundingClientRect().top; wrap.style.setProperty('--cp', clamp((h.bottom - top) / h.height).toFixed(3)); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd); upd();
+  })();
+
   /* ---------- stepper dos meses (Serviços) ---------- */
   (function () {
     const root = $('#stp'); if (!root) return;
