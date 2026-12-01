@@ -74,3 +74,19 @@ body:has(.cookie) .wa { bottom:150px; }
   .phero { padding:48px 0 72px; } .sec.tight { padding:64px 0 72px; } .split { gap:32px; } .cta-band .cta-row { justify-content:flex-start; } .g2, .g3, .g4 { gap:16px; }
   .cardx { padding:24px; } .prose { font-size:16px; }
 }
+
+/* ===== conteúdos longos (2026-12-01): notas de fonte, lista de fontes, leia também ===== */
+.prose sup.fn { font-size:.7em; line-height:0; margin-left:2px; font-weight:600; } .prose sup.fn a { text-decoration:none; color:var(--fg-2); padding:0 1px; border-radius:3px; } .prose sup.fn a:hover { color:var(--fg); background:var(--bg-surface); text-decoration:underline; }
+.qa sup.fn a { text-decoration:none; color:var(--fg-2); }
+.fontes { list-style:none; padding:0; counter-reset:f; display:grid; gap:14px; margin:16px 0 28px; } .prose .fontes { padding-left:0; }
+.fontes li { counter-increment:f; position:relative; padding-left:38px; font-size:15px; line-height:1.5; scroll-margin-top:96px; overflow-wrap:anywhere; }
+.fontes li::before { content:counter(f); position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--bg-surface); border:1px solid var(--line); font-size:12px; font-weight:600; display:grid; place-items:center; }
+.fontes li:target { background:var(--bg-surface); border-radius:8px; outline:2px solid var(--line); outline-offset:6px; }
+.fontes .src-d { display:block; color:var(--fg-2); font-size:13px; margin-top:2px; }
+.rel { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:14px; }
+.rel-i { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:18px 20px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--bg-card); text-decoration:none; color:var(--fg); transition:transform var(--t-base) var(--ease), border-color var(--t-base) var(--ease); }
+.rel-i:hover { transform:translateY(-2px); border-color:var(--fg-2); } .rel-i b { font-size:16px; line-height:1.35; font-weight:600; }
+.prose h3 { scroll-margin-top:96px; } .prose .callout ul { margin:8px 0 0; }
+@media (prefers-reduced-motion:reduce) { .rel-i { transition:none; } .rel-i:hover { transform:none; } }
+.callout li b, .callout p b { display:inline; margin:0; }
+.doc-grid > * { min-width:0; } .prose .scroll-x { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; } @media (max-width:760px){ .prose table.cmp { min-width:560px; } }

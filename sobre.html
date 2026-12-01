@@ -3,71 +3,166 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Sobre (S02) · protótipo</title>
+<meta name="description" content="Protótipo visual da página Sobre da Lastra: gente de São Luís assentando a camada de baixo da sua empresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/paginas.css">
 <script>try{var t=localStorage.getItem('lastra-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<style>.foto { min-height:clamp(240px,32vw,420px); display:grid; place-content:center; justify-items:center; gap:10px; text-align:center; padding:32px; border:2px dashed var(--line); border-radius:var(--r-lg); background:var(--strata-1); color:var(--fg-2); } .foto p { max-width:46ch; }</style>
 </head>
 <body data-page="sobre">
 <main id="conteudo">
-<section class="phero center"><div class="wrap">
-  <h1 class="h1">Gente de São Luís assentando a camada de baixo da sua empresa.</h1>
-  <p class="lead">Somos uma agência de gestão de risco psicossocial para pequenas empresas. Ajudamos o dono a cumprir a NR-1 com pesquisa anônima, inventário no formato do PGR e trilha de evidências, assinados por quem responde tecnicamente, e um portal para acompanhar tudo.</p>
-</div></section>
 
-<section class="sec tight" style="--sec:var(--bg-page);padding-top:8px"><div class="wrap">
-  <div class="foto reveal" role="img" aria-label="Espaço reservado para a foto da equipe da Lastra"><span class="label">Espaço reservado</span><p>Foto da equipe em São Luís, quando existir. Nenhuma imagem de banco será usada como se fosse a equipe.</p></div>
-</div></section>
+<!-- ============ 1 · HERO COMPACTO (claro): cartão de vidro com o cubo da marca e a assinatura ============ -->
+<section class="hero2 phero2 play" id="hero" data-hero data-zone="Superfície" aria-label="Apresentação">
+  <div class="wrap h-grid">
+    <div class="h-copy">
+      <h1 data-mark="camada de baixo">Gente de São Luís assentando a camada de baixo da sua empresa.</h1>
+      <p class="lead">Somos uma agência de gestão de risco psicossocial para pequenas empresas. Ajudamos o dono a cumprir a NR-1 com pesquisa anônima, inventário no formato do PGR e trilha de evidências, assinados por quem responde tecnicamente, e um portal para acompanhar tudo.</p>
+      <div class="h-ctas">
+        <a class="btn btn-light" href="contato.html">Falar com a Lastra</a>
+        <a class="btn btn-secondary" href="servicos.html">Ver o programa</a>
+      </div>
+    </div>
+    <div class="h3d" id="h3d" aria-hidden="true">
+      <div class="h-slabs"><i class="hslab b"></i><i class="hslab a"></i><i class="hfloor"></i></div>
+      <div class="hcard-wrap"><div class="hcard-float"><div class="hcard" id="hcard">
+        <div class="hglass">
+          <span class="logo" data-logo="simbolo" style="position:absolute;left:8%;top:10%;height:clamp(44px,5.4vw,72px);color:var(--green)"></span>
+          <p class="hcap">Inteligência em riscos do trabalho.</p>
+        </div>
+        <svg class="houtline" viewBox="0 0 460 320" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="457" height="317" rx="32" pathLength="1"/></svg>
+      </div></div></div>
+    </div>
+  </div>
+</section>
 
-<section class="sec tight" data-strata style="--sec:var(--bg-page)"><div class="wrap split">
-  <div>
-    <p class="eyebrow-s reveal"><i></i>O nome</p>
-    <h2 class="h2 reveal">Lastra é a pedra lisa que se assenta no chão.</h2>
-    <p class="lead reveal">É a laje: a peça plana de pedra que forma um pavimento. Não é a parede, o telhado ou a fachada — é a camada de baixo, a que recebe a carga de tudo que vem depois e a única que ninguém olha.</p>
-    <ul class="ticks reveal" style="margin-top:20px">
-      <li><b>É a primeira camada.</b> Nada do que vem depois fica de pé sem ela.</li>
-      <li><b>É plana.</b> Nenhum recorte com menos de cinco respostas aparece, nem para a empresa, nem para nós.</li>
-      <li><b>Recebe o registro.</b> A trilha de evidências torna o documento verificável meses depois.</li>
-      <li><b>Sustenta peso.</b> Papel não sustenta peso. Pedra sustenta.</li>
-    </ul>
-    <p class="lead reveal" style="margin-top:20px">E a palavra também é verbo: lastrar é acrescentar firmeza. A Lastra lastra a sua empresa.</p>
+<!-- ============ 2 · NOSSA HISTÓRIA (verde): linha do tempo vertical. Marcos documentados + marcos da equipe "a escrever" (nada inventado) ============ -->
+<section class="f-sec on-deep s-historia" id="historia" data-zone="Camada 1" style="--sec:var(--bg-deep)" aria-labelledby="hisH">
+  <div class="wrap n1120">
+    <div class="vt-wrap">
+      <div class="vt-side reveal">
+        <h2 class="f-h61" id="hisH">Nossa história.</h2>
+        <p class="q">O mercado leu como prorrogação. Nós lemos como aviso.</p>
+        <p class="lead20 on2">A Lastra nasce de uma leitura simples: a multa pode ser suspensa, a obrigação continua.</p>
+      </div>
+      <div class="vt" id="vt">
+        <i class="vt-fill" aria-hidden="true"></i>
+        <article class="vt-item">
+          <span class="vt-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="vt-date">26/05/2026</span>
+          <h3>O risco psicossocial entra na NR-1</h3>
+          <p>A Portaria MTE 1.419/2024 passa a valer: identificar e controlar riscos psicossociais vira obrigação de gerenciamento de riscos.</p>
+        </article>
+        <article class="vt-item">
+          <span class="vt-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="vt-date">25/06/2026</span>
+          <h3>O STF suspende as multas</h3>
+          <p>O ministro André Mendonça suspende por 90 dias a aplicação das multas (ADPF 1316) e o Plenário referenda. Em 24/09/2026 a suspensão é prorrogada por mais 90 dias. A norma e a obrigação seguem valendo.</p>
+        </article>
+        <article class="vt-item">
+          <span class="vt-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="vt-date">A leitura</span>
+          <h3>Prorrogação ou aviso?</h3>
+          <p>O mercado leu a suspensão como mais prazo. Nós lemos como aviso: o que pesa na Justiça do Trabalho é o que a empresa sabia e o que fez a respeito.</p>
+        </article>
+        <article class="vt-item tbd">
+          <span class="vt-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="vt-date">Como começou</span>
+          <h3>A origem da Lastra</h3>
+          <p>A escrever: a história de quem fundou, em São Luís.</p>
+          <span class="pill">a escrever</span>
+        </article>
+        <article class="vt-item tbd">
+          <span class="vt-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="vt-date">Hoje</span>
+          <h3>Os primeiros parceiros e clientes</h3>
+          <p>A escrever: quando houver fatos para contar.</p>
+          <span class="pill">a escrever</span>
+        </article>
+      </div>
+    </div>
   </div>
-  <div class="cardx static reveal" style="align-items:center;text-align:center;padding:48px"><span class="logo" data-logo="simbolo" style="height:128px"></span><p class="small muted" style="max-width:32ch">Inteligência em riscos do trabalho.</p></div>
-</div></section>
+</section>
 
-<section class="sec tight" data-strata style="--sec:var(--strata-1)"><div class="wrap">
-  <div class="sec-h reveal"><h2 class="h1">Nossos compromissos</h2></div>
-  <div class="g3 mt">
-    <article class="cardx reveal"><span class="ico"><i data-i="lock"></i></span><h3 class="h4">Anonimato de verdade</h3><p class="muted">Não guardamos quem respondeu a pesquisa. Grupos com menos de 5 pessoas nunca aparecem. A empresa não consegue descobrir, nós também não.</p></article>
-    <article class="cardx reveal" style="--d:80ms"><span class="ico"><i data-i="book"></i></span><h3 class="h4">Honestidade normativa</h3><p class="muted">Dizemos o que a norma exige e o que o STF suspendeu, com fonte e data. Nada de "a fiscalização já começou" para vender medo.</p></article>
-    <article class="cardx reveal" style="--d:160ms"><span class="ico"><i data-i="sig"></i></span><h3 class="h4">Assinado por habilitado</h3><p class="muted">Responsável técnico e psicólogo assinam no escopo deles. A Lastra entrega insumo técnico e organização, não emite laudo.</p></article>
+<!-- ============ 3 · O NOME EM 4 LAJES (claro): cada razão do nome vira uma laje; a quarta em neon ============ -->
+<section class="f-sec s-nome" id="nome" data-zone="Camada 2" style="--sec:var(--bg-page)" aria-labelledby="nomeH">
+  <div class="wrap n1120">
+    <div class="f-head reveal">
+      <p class="eyebrow-s pg-eyebrow"><i></i>O nome</p>
+      <h2 class="f-h61" id="nomeH">Lastra é a pedra lisa que se assenta no chão.</h2>
+      <p class="lead20">É a laje: a peça plana de pedra que forma um pavimento. Não é a parede, o telhado ou a fachada. É a camada de baixo, a que recebe a carga de tudo que vem depois e a única que ninguém olha.</p>
+    </div>
+    <div class="rc">
+      <div class="rc-laje reveal"><div class="rc-h"><div><span class="rc-n">01</span><h3>Primeira</h3></div><p>A camada de baixo.</p></div><div class="rc-b"><div class="rc-it"><div><h4>É a primeira camada.</h4><p>Nada do que vem depois fica de pé sem ela.</p></div></div></div></div>
+      <div class="rc-laje reveal" style="--d:70ms"><div class="rc-h"><div><span class="rc-n">02</span><h3>Plana</h3></div><p>Sem recortes pequenos.</p></div><div class="rc-b"><div class="rc-it"><div><h4>É plana.</h4><p>Nenhum recorte com menos de cinco respostas aparece, nem para a empresa, nem para nós.</p></div></div></div></div>
+      <div class="rc-laje reveal" style="--d:140ms"><div class="rc-h"><div><span class="rc-n">03</span><h3>Recebe</h3></div><p>O registro, com data.</p></div><div class="rc-b"><div class="rc-it"><div><h4>Recebe o registro.</h4><p>A trilha de evidências torna o documento verificável meses depois.</p></div></div></div></div>
+      <div class="rc-laje reveal" style="--d:210ms"><div class="rc-h"><div><span class="rc-n">04</span><h3>Sustenta</h3></div><p>Peso de verdade.</p></div><div class="rc-b"><div class="rc-it hi"><div><h4>Sustenta peso.</h4><p>Papel não sustenta peso. Pedra sustenta.</p></div></div></div></div>
+    </div>
+    <p class="lead20 nome-fecho reveal" style="text-align:center;margin-inline:auto">E a palavra também é verbo: <b>lastrar</b> é acrescentar firmeza. A Lastra lastra a sua empresa.</p>
   </div>
-</div></section>
+</section>
 
-<section class="sec tight" id="por-que" data-strata style="--sec:var(--bg-page);scroll-margin-top:88px"><div class="wrap">
-  <p class="eyebrow-s reveal"><i></i>Por que a Lastra</p><h2 class="h2 reveal">Cumprir a norma é o mínimo. Três benefícios práticos.</h2>
-  <div class="g3 mt">
-    <article class="cardx reveal"><span class="ico"><i data-i="shield"></i></span><h3 class="h4">Uma trilha defensável</h3><p class="muted">Documento com data, assinatura técnica e plano de ação registra o que a empresa sabia e o que fez a respeito. Não prometemos isenção de multa: prometemos trilha defensável.</p></article>
-    <article class="cardx reveal" style="--d:80ms"><span class="ico"><i data-i="users"></i></span><h3 class="h4">Risco mapeado, plano com prazo</h3><p class="muted">Saber onde o trabalho pesa dá ao dono algo concreto para melhorar. Não prometemos saúde mental melhor em seis meses: prometemos risco mapeado e plano com prazo.</p></article>
-    <article class="cardx reveal" style="--d:160ms"><span class="ico"><i data-i="check"></i></span><h3 class="h4">Um caminho claro</h3><p class="muted">Você sabe qual é o seu caminho (PGR, AEP ou DIR), o que fazer em cada mês e quando, com preço anual e portal para acompanhar.</p></article>
+<!-- ============ 4 · COMPROMISSOS (verde): três cartões ============ -->
+<section class="f-sec on-deep s-compromissos" id="por-que" data-zone="Camada 3" style="--sec:var(--bg-deep);scroll-margin-top:88px" aria-labelledby="comH">
+  <div class="wrap n1120">
+    <div class="f-head reveal">
+      <h2 class="f-h61" id="comH">Nossos compromissos.</h2>
+      <p class="lead20 on2">Três regras que não mudam, nem para fechar contrato.</p>
+    </div>
+    <div class="pg-cards3">
+      <article class="gcd reveal">
+        <span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></span>
+        <h3>Anonimato de verdade</h3>
+        <p>Não guardamos quem respondeu a pesquisa. Grupos com menos de 5 pessoas nunca aparecem. A empresa não consegue descobrir, nós também não.</p>
+      </article>
+      <article class="gcd reveal" style="--d:80ms">
+        <span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h6"/></svg></span>
+        <h3>Honestidade normativa</h3>
+        <p>Dizemos o que a norma exige e o que o STF suspendeu, com fonte e data. Nada de "a fiscalização já começou" para vender medo.</p>
+      </article>
+      <article class="gcd reveal" style="--d:160ms">
+        <span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <h3>Assinado por habilitado</h3>
+        <p>Responsável técnico e psicólogo assinam no escopo deles. A Lastra entrega insumo técnico e organização, não emite laudo.</p>
+      </article>
+    </div>
   </div>
-  <div class="prose reveal" style="margin-top:56px">
-    <h2>Uma obrigação nova e uma pergunta simples</h2>
-    <p>Em 26 de maio de 2026, risco psicossocial virou obrigação legal para toda empresa brasileira com empregado registrado. Depois, o Supremo suspendeu a parte que cobra multa — e manteve o resto: a norma, a obrigação e o uso dela na Justiça do Trabalho. 🔎</p>
-    <p>A multa é o menor dos problemas. O que não foi suspenso é a reclamação trabalhista, onde vai pesar uma pergunta simples — <i>o que a empresa sabia e o que fez a respeito?</i> Por isso assentamos a camada embaixo do documento: pesquisa anônima, inventário no formato do PGR e trilha de evidências. Quem assina é o responsável técnico habilitado.</p>
-  </div>
-</div></section>
+</section>
 
-<section class="sec tight on-deep" data-strata style="--sec:var(--bg-deep)"><div class="wrap">
-  <div class="sec-h reveal"><h2 class="h1">Quem assina</h2><p class="lead">Parceiros habilitados, no Maranhão.</p></div>
-  <div class="g2 mt">
-    <div class="cardx static reveal"><div class="partner"><span class="avatar-s">RT</span><div><h3 class="h4">Responsável técnico de SST</h3><p class="small">Profissional com registro no conselho. Assina o PGR ou a AEP e o inventário de riscos.</p><p class="caption on-deep-2" style="margin-top:8px">[Nome e registro do parceiro — a preencher quando confirmado]</p></div></div></div>
-    <div class="cardx static reveal" style="--d:80ms"><div class="partner"><span class="avatar-s">PS</span><div><h3 class="h4">Psicólogo · CRP-22/MA</h3><p class="small">Analisa os resultados agregados e assina o relatório psicossocial, respeitando o sigilo profissional.</p><p class="caption on-deep-2" style="margin-top:8px">[Nome e registro do parceiro — a preencher quando confirmado]</p></div></div></div>
+<!-- ============ 5 · QUEM ESTÁ POR TRÁS (claro): foto da equipe (a definir) com o nome de cada um embaixo + quem assina ============ -->
+<section class="f-sec s-equipe" id="equipe" data-zone="Base" style="--sec:var(--bg-page)" aria-labelledby="eqH">
+  <div class="wrap n1120">
+    <h2 class="f-h61 reveal" id="eqH" style="text-align:center">Quem está por trás.</h2>
+    <div class="team-photo reveal" role="img" aria-label="Espaço reservado para a foto dos três sócios da Lastra"><span class="label">Espaço reservado</span><p>Foto real dos três sócios, em São Luís, quando existir. Nenhuma imagem de banco será usada como se fosse a equipe.</p></div>
+    <div class="team-names reveal">
+      <div><b>Enzo Frazão</b><span>Sócio · função a confirmar</span></div>
+      <div><b>Matheus Lira</b><span>Sócio · função a confirmar</span></div>
+      <div><b>Felipe Fecury</b><span>Sócio · função a confirmar</span></div>
+    </div>
+
+    <div class="sign-sec">
+      <div class="f-head reveal"><h3 class="f-h61" style="font-size:clamp(30px,3.6vw,46px)">Quem assina.</h3><p class="lead20">Parceiros habilitados, no Maranhão.</p></div>
+      <div class="sign-grid2">
+        <div class="sign-card reveal"><span class="avatar-s">RT</span><div><h3>Responsável técnico de SST</h3><p>Profissional com registro no conselho. Assina o PGR ou a AEP e o inventário de riscos.</p><span class="caption">[Nome e registro do parceiro — a preencher quando confirmado]</span></div></div>
+        <div class="sign-card reveal" style="--d:80ms"><span class="avatar-s">PS</span><div><h3>Psicólogo · CRP-22/MA</h3><p>Analisa os resultados agregados e assina o relatório psicossocial, respeitando o sigilo profissional.</p><span class="caption">[Nome e registro do parceiro — a preencher quando confirmado]</span></div></div>
+      </div>
+      <p class="pg-note reveal">Hoje assumimos parceiros da Lastra; o cliente pode usar o responsável técnico dele, se tiver.</p>
+    </div>
   </div>
-  <p class="small on-deep-2 reveal" style="margin-top:28px;text-align:center">Quem assina é decisão em aberto (nº 3): hoje assumimos parceiros da Lastra; o cliente pode usar o responsável técnico dele, se tiver.</p>
-  <div class="bar-cta reveal" style="margin-top:48px;background:var(--bg-deep-surface)"><p>Vamos conversar sobre a sua empresa?</p><a class="btn btn-light" href="contato.html">Falar com a Lastra <i data-i="arrow" class="arrow"></i></a></div>
-</div></section>
+</section>
+
+<!-- ============ 6 · FECHAMENTO (verde): botões neon; como é o último bloco e é verde, o rodapé fica branco ============ -->
+<section class="f-sec on-deep pg-close" id="conversa" data-zone="Base" style="--sec:var(--bg-deep)" aria-labelledby="fecH">
+  <div class="wrap n1120">
+    <h2 class="f-h61 reveal" id="fecH">Vamos conversar sobre a sua empresa?</h2>
+    <p class="lead20 reveal">Sem compromisso e sem venda de medo. A gente explica qual é o seu caminho.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-light" href="contato.html">Falar com a Lastra</a>
+      <a class="btn btn-secondary" href="enquadramento.html">Fazer enquadramento</a>
+    </div>
+  </div>
+</section>
 </main>
-<script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/chrome.js"></script>
+<script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/paginas.js"></script><script src="assets/chrome.js"></script>
 </body>
 </html>

@@ -3,67 +3,305 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Serviços: Programa Lastra NR-1 (S04) · protótipo</title>
+<meta name="description" content="Protótipo visual da página Serviços da Lastra: um programa para medir, agir e provar, em ciclos de seis meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/paginas.css">
 <script>try{var t=localStorage.getItem('lastra-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-page="servicos">
 <main id="conteudo">
-<section class="phero center"><div class="wrap">
-  <h1 class="h1">Um programa para medir, agir e provar.</h1>
-  <p class="lead">Contrato anual com dois ciclos de seis meses. Em cada ciclo, a empresa mede os riscos, age sobre eles e prova o que fez, tudo acompanhado no portal.</p>
-  <div class="cta-row"><a class="btn btn-primary" href="solicitar.html">Pedir proposta <i data-i="arrow" class="arrow"></i></a><a class="btn btn-secondary" href="#como-funciona">Ver como funciona</a></div>
-</div></section>
 
-<section class="sec tight" style="--sec:var(--bg-page);padding-top:24px"><div class="wrap">
-  <div class="g3">
-    <article class="cardx reveal"><span class="ico"><i data-i="file"></i></span><h3 class="h4">PGR ou AEP com inventário</h3><p class="muted">Inventário de riscos e plano, assinados pelo responsável técnico. O caminho (PGR, AEP ou DIR) sai do enquadramento.</p></article>
-    <article class="cardx reveal" style="--d:70ms"><span class="ico"><i data-i="chart"></i></span><h3 class="h4">Relatório psicossocial</h3><p class="muted">Pesquisa anônima, entrevistas e análise da organização do trabalho. Só dados agregados, assinado pelo psicólogo.</p></article>
-    <article class="cardx reveal" style="--d:140ms"><span class="ico"><i data-i="list"></i></span><h3 class="h4">Plano de ação acompanhado</h3><p class="muted">Medidas com responsável, prazo e prova. Nos meses 4 e 5 a empresa executa e a Lastra valida.</p></article>
+<!-- ============ 1 · HERO COMPACTO (claro): mesma composição da home em escala menor; o cartão de vidro mostra o ciclo de 6 meses ============ -->
+<section class="hero2 phero2 play" id="hero" data-hero data-zone="Superfície" aria-label="Apresentação">
+  <div class="wrap h-grid">
+    <div class="h-copy">
+      <h1 data-mark="e provar.">Um programa para medir, agir e provar.</h1>
+      <p class="lead">Contrato anual com dois ciclos de seis meses. Em cada ciclo, a empresa mede os riscos, age sobre eles e prova o que fez, tudo acompanhado no portal.</p>
+      <div class="h-ctas">
+        <a class="btn btn-light" href="solicitar.html">Pedir proposta</a>
+        <a class="btn btn-secondary" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <div class="h-checks">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Contrato anual</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Dois ciclos de seis meses</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Portal para acompanhar</span>
+      </div>
+    </div>
+    <div class="h3d" id="h3d" aria-hidden="true">
+      <div class="h-slabs"><i class="hslab b"></i><i class="hslab a"></i><i class="hfloor"></i></div>
+      <div class="hcard-wrap"><div class="hcard-float"><div class="hcard" id="hcard">
+        <div class="hglass cyc">
+          <div class="cyc-top"><span class="mic neon"><img src="assets/figma/i-cal.svg" alt=""></span><div class="mlt"><b>Programa Lastra NR-1</b><span>Ciclo 1 · 6 meses</span></div><span class="pill neon">Mês 3</span></div>
+          <svg class="cyc-svg" viewBox="0 0 400 96">
+            <path class="cyc-base" d="M30 44H370"/>
+            <path class="cyc-line" pathLength="1" d="M30 44H370"/>
+            <circle class="cn" style="--k:0" cx="30" cy="44" r="9"/><circle class="cn" style="--k:1" cx="98" cy="44" r="9"/><circle class="cn" style="--k:2" cx="166" cy="44" r="9"/>
+            <circle class="cn off" style="--k:3" cx="234" cy="44" r="8"/><circle class="cn off" style="--k:4" cx="302" cy="44" r="8"/><circle class="cn end" style="--k:5" cx="370" cy="44" r="9"/>
+            <text class="cl top" style="--k:2" x="166" y="16">Assinados</text><text class="cl top" style="--k:5" x="364" y="16">Dossiê</text>
+            <text class="cl" style="--k:0" x="30" y="78">M1</text><text class="cl" style="--k:1" x="98" y="78">M2</text><text class="cl" style="--k:2" x="166" y="78">M3</text><text class="cl" style="--k:3" x="234" y="78">M4</text><text class="cl" style="--k:4" x="302" y="78">M5</text><text class="cl" style="--k:5" x="370" y="78">M6</text>
+          </svg>
+          <div class="cyc-chips"><span class="pill neon">Medir</span><span class="pill">Agir</span><span class="pill line">Provar</span></div>
+        </div>
+        <svg class="houtline" viewBox="0 0 460 320" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="457" height="317" rx="32" pathLength="1"/></svg>
+      </div></div></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec tight" data-strata style="--sec:var(--strata-1)"><div class="wrap">
-  <div class="sec-h reveal"><h2 class="h1">Escopo claro, sem surpresa.</h2><p class="lead">O que entra no contrato e o que fica com outros profissionais, sem letra miúda.</p></div>
-  <div class="g2 mt">
-    <article class="cardx static reveal"><h3 class="h4">Incluído no programa</h3><ul class="ticks"><li>Enquadramento e plano de trabalho</li><li>Pesquisa anônima e devolutiva coletiva</li><li>Inventário de riscos e PGR ou AEP assinado</li><li>Relatório psicossocial assinado pelo psicólogo</li><li>Plano de ação acompanhado por 6 meses</li></ul></article>
-    <article class="cardx static reveal" style="--d:80ms"><h3 class="h4">Fora do escopo</h3><ul class="crosses"><li>NR-15 e NR-16 (insalubridade e periculosidade)</li><li>LTCAT e PCMSO</li><li>Atendimento clínico ou laudo individual</li><li>Parecer jurídico, contratado direto pelo cliente</li></ul><p class="small muted">Quando algo sair do escopo, a Lastra avisa no portal e indica o caminho. A Lastra não promove nem indica advogado.</p></article>
-  </div>
-  <div class="stats4 mt-l">
-    <div class="reveal"><b>2x</b><span>Ciclos por ano</span></div>
-    <div class="reveal" style="--d:70ms"><b>6m</b><span>Meses por ciclo</span></div>
-    <div class="reveal" style="--d:140ms"><b>5+</b><span>Piso de anonimato</span></div>
-    <div class="reveal" style="--d:210ms"><b>12x</b><span>Parcelas no cartão ◇</span></div>
-  </div>
-  <div class="bar-cta reveal" style="margin-top:56px"><p>Receba uma proposta para o tamanho da sua empresa. Contrato anual, à vista ou em até 12x.</p><a class="btn btn-light" href="solicitar.html">Pedir proposta <i data-i="arrow" class="arrow"></i></a></div>
-</div></section>
+<!-- ============ 2 · O PROGRAMA (verde): três lajes, cada uma com uma tela-exemplo (recriadas do Figma Serviço 2226:4153) ============ -->
+<section class="f-sec on-deep s-prog" id="programa" data-zone="Camada 1" style="--sec:var(--bg-deep)" aria-labelledby="progH">
+  <div class="wrap n1120">
+    <div class="f-head reveal">
+      <h2 class="f-h61" id="progH">Três etapas, três entregas.</h2>
+      <p class="lead20 on2">Cada etapa termina em algo que você pode ver, assinar e guardar.</p>
+    </div>
+    <div class="rc pg-lajes">
+      <div class="rc-laje rc-1 reveal" id="medir">
+        <div class="rc-h"><div><span class="rc-n">01</span><h3>Medir</h3></div><p>Ouvir a equipe sem expor ninguém.</p></div>
+        <div class="rc-b">
+          <div class="rc-list">
+            <div class="rc-it"><img src="assets/figma/r1.svg" alt=""><div><h4>Pesquisa anônima</h4><p>Questionário, entrevistas e grupos. Ninguém é identificado.</p></div></div>
+            <div class="rc-it"><img src="assets/figma/r3.svg" alt=""><div><h4>Relatório psicossocial</h4><p>Só em grupos de 5 ou mais, assinado pelo psicólogo.</p></div></div>
+          </div>
+          <div class="rc-tx">
+            <figure class="tx" role="img" aria-label="Exemplo ilustrativo: três setores com o número de respostas. Produção com 9 e Administrativo com 6 aparecem; Vendas, com 3, fica oculto porque tem menos de 5 respostas." style="margin:0">
+              <div class="tx-h"><b>Pesquisa anônima</b><span>Adesão 78%</span></div>
+              <div class="dr"><div class="dr-h"><b>Produção</b><span>9 respostas · exibido</span></div><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+              <div class="dr"><div class="dr-h"><b>Administrativo</b><span>6 respostas · exibido</span></div><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="dr hid"><div class="dr-h"><b>Vendas</b><span>3 respostas · oculto</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <p class="tx-cap">Grupos com menos de 5 respostas nunca aparecem no relatório. Exemplo ilustrativo.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
 
-<section class="sec tight" id="como-funciona" data-strata style="--sec:var(--bg-page);scroll-margin-top:88px"><div class="wrap">
-  <p class="eyebrow-s reveal"><i></i>Como funciona</p><h2 class="h2 reveal">Três passos para começar. Seis meses por ciclo.</h2>
-  <ol class="flow mt-s">
-    <li class="reveal"><span class="step-n">1</span><div><h3 class="h4">Contato ou enquadramento</h3><p>Você faz o enquadramento grátis ou chama a gente no WhatsApp. Sem cadastro, sem compromisso.</p></div></li>
-    <li class="reveal"><span class="step-n">2</span><div><h3 class="h4">Enquadramento e proposta</h3><p>Entendemos porte, atividade e grau de risco, e dizemos qual é o caminho (PGR, AEP ou DIR). Você recebe a proposta.</p></div></li>
-    <li class="reveal"><span class="step-n">3</span><div><h3 class="h4">Contrato anual e acesso ao portal</h3><p>Assinado o contrato, a empresa recebe o convite do portal e o programa começa.</p></div></li>
-  </ol>
-  <div class="scroll-x" style="margin-top:56px"><table class="cmp reveal" style="min-width:760px;background:var(--bg-card)"><thead><tr><th>Mês</th><th>A Lastra faz</th><th>A empresa faz</th><th>Você recebe</th></tr></thead><tbody>
-    <tr><td>1</td><td>Levantamento de perigos, enquadramento e consulta aos trabalhadores</td><td>Confirma os dados e responde o levantamento</td><td>Enquadramento explicado</td></tr>
-    <tr><td>2</td><td>Pesquisa anônima, entrevistas e grupos, inventário</td><td>Divulga a pesquisa e libera horário</td><td>Acompanhamento da adesão</td></tr>
-    <tr><td>3</td><td>Entrega do PGR ou AEP, relatório e plano; devolutiva coletiva (resultado à direção e depois aos trabalhadores, só dados agregados)</td><td>Dá ciência e agenda a devolutiva</td><td>Documentos assinados</td></tr>
-    <tr><td>4–5</td><td>Acompanha e valida as medidas</td><td>Executa e anexa a prova</td><td>Lembretes e validação</td></tr>
-    <tr><td>6</td><td>Revisão e avaliação de eficácia</td><td>Responde a reavaliação e decide a renovação</td><td>Comparação entre ciclos e dossiê fechado</td></tr></tbody></table></div>
-  <p class="small muted reveal" style="margin-top:14px">Este é o ciclo-base. Empresas de perfil PGR (grau de risco 3 ou 4) podem ter mais itens nos meses 2 e 3. Não sabe qual é o seu? O <a href="enquadramento.html">enquadramento grátis</a> estima e o responsável técnico confirma.</p>
-</div></section>
+      <div class="rc-laje rc-2 reveal" id="agir" style="--d:80ms">
+        <div class="rc-h"><div><span class="rc-n">02</span><h3>Agir</h3></div><p>Transformar o resultado em medidas.</p></div>
+        <div class="rc-b">
+          <div class="rc-list">
+            <div class="rc-it"><img src="assets/figma/r2.svg" alt=""><div><h4>Devolutiva coletiva</h4><p>Resultado lido com a direção e depois com os trabalhadores, só dados agregados.</p></div></div>
+            <div class="rc-it"><img src="assets/figma/r5.svg" alt=""><div><h4>Plano de ação</h4><p>Medidas com responsável, prazo e prova.</p></div></div>
+            <div class="rc-it"><img src="assets/figma/r6.svg" alt=""><div><h4>Acompanhamento por 6 meses</h4><p>Nos meses 4 e 5 a empresa executa e a Lastra valida.</p></div></div>
+          </div>
+          <div class="rc-tx">
+            <figure class="tx" role="img" aria-label="Exemplo ilustrativo: gráfico de medidas validadas por mês no ciclo 1, crescendo do mês 1 ao mês 6." style="margin:0">
+              <div class="tx-h"><b>Medidas validadas por mês</b><span>Ciclo 1 · 2026</span></div>
+              <div class="bars">
+                <div class="b1" style="--k:0"><i style="--k:0"></i>M1</div><div class="b2"><i style="--k:1"></i>M2</div><div class="b3"><i style="--k:2"></i>M3</div><div class="b4"><i style="--k:3"></i>M4</div><div class="b5"><i style="--k:4"></i>M5</div><div class="b6"><i style="--k:5"></i>M6</div>
+              </div>
+              <p class="tx-cap">Cada barra é o total de medidas com prova anexada e validada. Exemplo ilustrativo.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
 
-<section class="sec tight on-deep" data-strata style="--sec:var(--bg-deep)"><div class="wrap">
-  <div class="sec-h reveal"><h2 class="h1">Uma equipe, cada um no seu escopo.</h2></div>
-  <div class="g3 mt">
-    <article class="cardx static reveal"><h3 class="h4">Lastra</h3><p>Organiza o programa, conduz a pesquisa, monta o inventário e o plano, e mantém o portal.</p></article>
-    <article class="cardx static reveal" style="--d:70ms"><h3 class="h4">Responsável técnico</h3><p>Assina o PGR ou a AEP e o inventário de riscos.</p></article>
-    <article class="cardx static reveal" style="--d:140ms"><h3 class="h4">Psicólogo (CRP-22/MA)</h3><p>Analisa os resultados e assina o relatório psicossocial.</p></article>
+      <div class="rc-laje rc-3 reveal" id="provar" style="--d:160ms">
+        <div class="rc-h"><div><span class="rc-n">03</span><h3>Provar</h3></div><p>Ter o que mostrar quando pedirem.</p></div>
+        <div class="rc-b">
+          <div class="rc-list">
+            <div class="rc-it hi"><img src="assets/figma/r4.svg" alt=""><div><h4>PGR ou AEP com inventário</h4><p>Assinado pelo responsável técnico. O caminho (PGR, AEP ou DIR) sai do enquadramento.</p></div></div>
+            <div class="rc-it"><img src="assets/figma/r7.svg" alt=""><div><h4>Dossiê verificável</h4><p>Cada evidência com data, guardada no portal.</p></div></div>
+          </div>
+          <div class="rc-tx">
+            <figure class="tx" role="img" aria-label="Exemplo ilustrativo: inventário de riscos com três fatores, o nível de cada um e o prazo da medida, assinado pelo responsável técnico." style="margin:0">
+              <div class="tx-h"><b>Inventário de riscos</b><span class="pill neon">Assinado</span></div>
+              <div class="tt">
+                <div class="tt-r hd"><span>Fator de risco</span><span>Nível</span><span>Prazo</span></div>
+                <div class="tt-r"><b>Demandas e prazos</b><span class="lv hi">Alto</span><span>30 dias</span></div>
+                <div class="tt-r"><b>Autonomia e controle</b><span class="lv">Médio</span><span>60 dias</span></div>
+                <div class="tt-r"><b>Apoio da liderança</b><span class="lv">Médio</span><span>60 dias</span></div>
+              </div>
+              <p class="tx-sign">Assinado pelo responsável técnico de SST. Exemplo ilustrativo.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="small on-deep-2 reveal" style="margin-top:32px;text-align:center">No portal você acompanha a etapa, as pendências, os documentos assinados e a prova guardada. <a href="portal-dashboard.html">Ver o portal (exemplo)</a></p>
-</div></section>
+</section>
+
+<!-- ============ 3 · COMO FUNCIONA (claro): três passos para começar + stepper dos meses (avança sozinho; clique pausa) ============ -->
+<section class="f-sec s-como2" id="como-funciona" data-zone="Camada 2" style="--sec:var(--bg-page);scroll-margin-top:88px" aria-labelledby="comoH">
+  <div class="wrap n1120">
+    <div class="f-head reveal">
+      <p class="eyebrow-s pg-eyebrow"><i></i>Como funciona</p>
+      <h2 class="f-h61" id="comoH">Três passos para começar. Seis meses por ciclo.</h2>
+    </div>
+    <div class="steps3">
+      <article class="cardx static reveal"><span class="step-n">1</span><h3 class="h4">Contato ou enquadramento</h3><p>Você faz o enquadramento grátis ou chama a gente no WhatsApp. Sem cadastro, sem compromisso.</p></article>
+      <article class="cardx static reveal" style="--d:70ms"><span class="step-n">2</span><h3 class="h4">Enquadramento e proposta</h3><p>Entendemos porte, atividade e grau de risco, e dizemos qual é o caminho (PGR, AEP ou DIR). Você recebe a proposta.</p></article>
+      <article class="cardx static reveal" style="--d:140ms"><span class="step-n">3</span><h3 class="h4">Contrato anual e acesso ao portal</h3><p>Assinado o contrato, a empresa recebe o convite do portal e o programa começa.</p></article>
+    </div>
+
+    <div class="stp-wrap reveal">
+      <h3 class="stp-title">O que acontece em cada mês</h3>
+      <div class="stp" id="stp">
+        <ol class="stp-rail" role="tablist" aria-label="Meses do ciclo">
+          <li role="presentation" class="on"><i class="fl"></i><button type="button" role="tab" class="stp-node" id="m1" aria-selected="true" aria-controls="p1"><span class="stp-dot"><b>1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="stp-lbl"><b>Mês 1</b><span>Enquadramento</span></span></button></li>
+          <li role="presentation"><i class="fl"></i><button type="button" role="tab" class="stp-node" id="m2" aria-selected="false" aria-controls="p2" tabindex="-1"><span class="stp-dot"><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="stp-lbl"><b>Mês 2</b><span>Pesquisa e inventário</span></span></button></li>
+          <li role="presentation"><i class="fl"></i><button type="button" role="tab" class="stp-node" id="m3" aria-selected="false" aria-controls="p3" tabindex="-1"><span class="stp-dot"><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="stp-lbl"><b>Mês 3</b><span>Entrega e devolutiva</span></span></button></li>
+          <li role="presentation"><i class="fl"></i><button type="button" role="tab" class="stp-node" id="m4" aria-selected="false" aria-controls="p4" tabindex="-1"><span class="stp-dot"><b>4–5</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="stp-lbl"><b>Meses 4 e 5</b><span>Execução</span></span></button></li>
+          <li role="presentation"><i class="fl"></i><button type="button" role="tab" class="stp-node" id="m5" aria-selected="false" aria-controls="p5" tabindex="-1"><span class="stp-dot"><b>6</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="stp-lbl"><b>Mês 6</b><span>Revisão e renovação</span></span></button></li>
+        </ol>
+
+        <div class="stp-panels">
+          <div class="stp-panel on" role="tabpanel" id="p1" aria-labelledby="m1" tabindex="0">
+            <div class="stp-col"><span class="k">A Lastra faz</span><p>Levantamento de perigos, enquadramento e consulta aos trabalhadores.</p></div>
+            <div class="stp-col"><span class="k">A empresa faz</span><p>Confirma os dados e responde o levantamento.</p></div>
+            <div class="stp-col hi"><span class="k">Você recebe</span><p>Enquadramento explicado.</p></div>
+          </div>
+          <div class="stp-panel" role="tabpanel" id="p2" aria-labelledby="m2" tabindex="0">
+            <div class="stp-col"><span class="k">A Lastra faz</span><p>Pesquisa anônima, entrevistas e grupos, e o inventário de riscos.</p></div>
+            <div class="stp-col"><span class="k">A empresa faz</span><p>Divulga a pesquisa e libera horário.</p></div>
+            <div class="stp-col hi"><span class="k">Você recebe</span><p>Acompanhamento da adesão.</p></div>
+          </div>
+          <div class="stp-panel" role="tabpanel" id="p3" aria-labelledby="m3" tabindex="0">
+            <div class="stp-col"><span class="k">A Lastra faz</span><p>Entrega do PGR ou AEP, do relatório e do plano. Devolutiva coletiva: resultado à direção e depois aos trabalhadores, só dados agregados.</p></div>
+            <div class="stp-col"><span class="k">A empresa faz</span><p>Dá ciência e agenda a devolutiva.</p></div>
+            <div class="stp-col hi"><span class="k">Você recebe</span><p>Documentos assinados.</p></div>
+          </div>
+          <div class="stp-panel" role="tabpanel" id="p4" aria-labelledby="m4" tabindex="0">
+            <div class="stp-col"><span class="k">A Lastra faz</span><p>Acompanha e valida as medidas.</p></div>
+            <div class="stp-col"><span class="k">A empresa faz</span><p>Executa e anexa a prova.</p></div>
+            <div class="stp-col hi"><span class="k">Você recebe</span><p>Lembretes e validação.</p></div>
+          </div>
+          <div class="stp-panel" role="tabpanel" id="p5" aria-labelledby="m5" tabindex="0">
+            <div class="stp-col"><span class="k">A Lastra faz</span><p>Revisão e avaliação de eficácia.</p></div>
+            <div class="stp-col"><span class="k">A empresa faz</span><p>Responde a reavaliação e decide a renovação.</p></div>
+            <div class="stp-col hi"><span class="k">Você recebe</span><p>Comparação entre ciclos e dossiê fechado.</p></div>
+          </div>
+        </div>
+
+        <div class="stp-ctl">
+          <button type="button" class="stp-btn" id="stpPrev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="stp-btn" id="stpPlay" aria-pressed="true" aria-label="Pausar o avanço automático"><svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.2-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg></button>
+          <span class="stp-pos" id="stpPos" aria-live="off">Passo 1 de 5</span>
+          <button type="button" class="stp-btn" id="stpNext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <p class="pg-note">Este é o ciclo-base. Empresas de perfil PGR (grau de risco 3 ou 4) podem ter mais itens nos meses 2 e 3. Não sabe qual é o seu? O <a href="enquadramento.html">enquadramento grátis</a> estima e o responsável técnico confirma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · DENTRO E FORA DO ESCOPO (verde): dois cartões lado a lado; o "fora" diz quem resolve. Conteúdo do "quem resolve" a confirmar com o RT e o psicólogo ============ -->
+<section class="f-sec on-deep s-escopo" id="escopo" data-zone="Camada 2" style="--sec:var(--bg-deep)" aria-labelledby="escH">
+  <div class="wrap n1120">
+    <div class="f-head reveal">
+      <h2 class="f-h61" id="escH">Escopo claro, sem surpresa.</h2>
+      <p class="lead20 on2">O que entra no contrato e o que fica com outros profissionais, sem letra miúda.</p>
+    </div>
+    <div class="cmp2">
+      <article class="cmp2-card in reveal">
+        <div class="cmp2-top"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#013D31" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>Dentro do programa</h3><p>O que a Lastra entrega em cada ciclo</p></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Enquadramento e plano de trabalho</b></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Pesquisa anônima e devolutiva coletiva</b></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Inventário de riscos e PGR ou AEP assinado</b></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Relatório psicossocial assinado pelo psicólogo</b></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Plano de ação acompanhado por 6 meses</b></div></div>
+        <div class="cmp2-row"><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Portal para a empresa e para o contador</b></div></div>
+      </article>
+      <article class="cmp2-card out reveal" style="--d:90ms">
+        <div class="cmp2-top"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h3>Fora do programa</h3><p>Indicamos o caminho quando aparecer</p></div></div>
+        <div class="cmp2-row"><span class="pg-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>Insalubridade e periculosidade (NR-15 e NR-16)</b><span class="who">engenheiro de segurança ou médico do trabalho</span></div></div>
+        <div class="cmp2-row"><span class="pg-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>LTCAT e PCMSO</b><span class="who">médico do trabalho e engenheiro de segurança</span></div></div>
+        <div class="cmp2-row"><span class="pg-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>Atendimento clínico ou laudo individual</b><span class="who">psicólogo ou médico da rede do trabalhador</span></div></div>
+        <div class="cmp2-row"><span class="pg-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>Parecer jurídico</b><span class="who">advogado de escolha da empresa. A Lastra não promove nem indica advogado</span></div></div>
+        <p class="cmp2-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span>Quando algo sair do escopo, a Lastra avisa no portal e indica o caminho.</span></p>
+      </article>
+    </div>
+    <div class="stats4 reveal">
+      <div><b data-count>2x</b><span>Ciclos por ano</span></div>
+      <div><b data-count>6m</b><span>Meses por ciclo</span></div>
+      <div><b data-count>5+</b><span>Piso de anonimato</span></div>
+      <div><b data-count>12x</b><span>Parcelas no cartão</span></div>
+    </div>
+    <p class="pg-note reveal">Contrato anual, à vista ou em até 12x. Faixas de preço provisórias, a confirmar.</p>
+  </div>
+</section>
+
+<!-- ============ 5 · QUEM FAZ O QUÊ (claro): bento de quatro blocos ============ -->
+<section class="f-sec s-quem" id="equipe" data-zone="Camada 3" style="--sec:var(--bg-page)" aria-labelledby="eqH">
+  <div class="wrap n1120">
+    <h2 class="f-h61 reveal" id="eqH">Uma equipe, cada um no seu escopo.</h2>
+    <div class="bento">
+      <article class="bn bn-7 tall lastra reveal">
+        <div>
+          <div class="bn-top"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span></div>
+          <h3 style="margin-top:20px">Lastra</h3>
+          <p style="margin-top:10px">Organiza o programa de ponta a ponta e mantém o portal.</p>
+        </div>
+        <ul class="tk">
+          <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Conduz a pesquisa anônima</li>
+          <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Monta o inventário e o plano de ação</li>
+          <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Guarda cada evidência, com data, no portal</li>
+        </ul>
+      </article>
+      <article class="bn bn-5 reveal" style="--d:70ms">
+        <div class="bn-top"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="pill neon">Assina</span></div>
+        <h3>Responsável técnico de SST</h3>
+        <p>Assina o PGR ou a AEP e o inventário de riscos. A empresa também pode indicar o RT que já tem.</p>
+      </article>
+      <article class="bn bn-5 reveal" style="--d:140ms">
+        <div class="bn-top"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="pill neon">Assina</span></div>
+        <h3>Psicólogo · CRP-22/MA</h3>
+        <p>Analisa os resultados agregados e assina o relatório psicossocial, com sigilo profissional.</p>
+      </article>
+      <article class="bn bn-12 reveal" style="--d:210ms">
+        <div class="bn-in">
+          <div>
+            <div class="bn-top"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16M8 9h.01M8 13h.01M8 17h.01M16 12h.01M16 16h.01"/></svg></span></div>
+            <h3 style="margin-top:16px">A empresa</h3>
+            <p style="margin-top:8px">Participa pouco e recebe tudo registrado.</p>
+          </div>
+          <ul class="tk">
+            <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Confirma os dados e divulga a pesquisa</li>
+            <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Dá ciência dos documentos e agenda a devolutiva</li>
+            <li><span class="pg-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Executa as medidas e anexa a prova</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · O PORTAL (verde): mesma composição das abas da home (cartão de texto + laje neon com cartão branco) ============ -->
+<section class="f-sec on-deep s-portal" id="portal" data-zone="Camada 3" style="--sec:var(--bg-deep)" aria-labelledby="portH">
+  <div class="wrap n1120">
+    <div class="pg-portal">
+      <div class="tp-copy reveal">
+        <span class="tp-tag">No portal</span>
+        <h3 id="portH">Acompanhe cada etapa sem pedir relatório</h3>
+        <p>No portal você acompanha a etapa, as pendências, os documentos assinados e a prova guardada.</p>
+        <a class="tp-link" href="portal-dashboard.html">Ver o portal (exemplo) <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="tp-art reveal" style="--d:90ms" role="img" aria-label="Exemplo ilustrativo: lista de pendências do portal, com três itens abertos, cada um com responsável e prazo.">
+        <div class="slab"></div>
+        <div class="ta-card ta-main" aria-hidden="true">
+          <div class="ta-head"><span class="mic neon"><img src="assets/figma/i-lista.svg" alt=""></span><div class="mlt"><b>Pendências</b><span>3 abertas · ciclo 1</span></div></div>
+          <div class="ta-row"><span>Anexar prova da escala</span><b>RH</b><span class="pill">até 30/04</span></div>
+          <div class="ta-row"><span>Dar ciência da devolutiva</span><b>Direção</b><span class="pill neon">Mês 3</span></div>
+          <div class="ta-row"><span>Validar plano de ação</span><b>Lastra</b><span class="pill line">Mês 4</span></div>
+        </div>
+        <div class="ta-chip" aria-hidden="true"><b>#NR1</b><span>Dossiê no portal</span></div>
+        <figcaption>Exemplo ilustrativo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · FECHAMENTO (claro): usa o fundo esfumaçado de .f-multa; o rodapé fica verde ============ -->
+<section class="f-sec f-multa pg-end" id="proposta" data-zone="Base" style="--sec:var(--bg-page)">
+  <div class="wrap n1120">
+    <h2 class="f-h61 reveal">Receba uma proposta para o tamanho da sua empresa.</h2>
+    <i class="fm-rule" aria-hidden="true"></i>
+    <p class="fm-lead reveal">Contrato anual, à vista ou em até 12x.</p>
+    <div class="fm-cta reveal"><a class="fm-btn" href="solicitar.html">Pedir proposta <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <p class="pg-note reveal"><a href="planos.html">Ver planos e contratação</a> · Faixas de preço provisórias, a confirmar.</p>
+  </div>
+</section>
 </main>
-<script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/chrome.js"></script>
+<script src="assets/icons.js"></script><script src="assets/site.js"></script><script src="assets/logo.js"></script><script src="assets/paginas.js"></script><script src="assets/chrome.js"></script>
 </body>
 </html>
