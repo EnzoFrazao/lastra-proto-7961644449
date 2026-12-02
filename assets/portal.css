@@ -120,3 +120,96 @@ main { grid-template-columns:minmax(0,1fr); min-width:0; }
 .chip, .badge, .btn, .tabs [role=tab], .seg button, .tag { white-space:nowrap; }
 table.t td .chip { vertical-align:middle; }
 .stack > .btn { align-self:start; }
+
+/* =====================================================================
+   Auditoria da área do cliente — 2026-12-02 (só portal: body[data-shell=portal]; o painel interno não muda)
+   ===================================================================== */
+
+/* contraste de controles (WCAG 1.4.11, 3:1): --line (#D9DDD8) dá 1,37:1 sobre branco; borda de campo, chip de filtro, botão de ícone e trilho do interruptor passam a --control-line (3,2:1) */
+body[data-shell=portal] { --control-line:#7A958D; }
+body[data-shell=portal] .field input, body[data-shell=portal] .field select, body[data-shell=portal] .field textarea, body[data-shell=portal] .inp { border-color:var(--control-line); }
+body[data-shell=portal] .field input:focus, body[data-shell=portal] .field select:focus, body[data-shell=portal] .field textarea:focus { border-color:var(--fg); }
+body[data-shell=portal] .field.err input, body[data-shell=portal] .field.err select, body[data-shell=portal] .field.err textarea { border-color:var(--alert); }
+body[data-shell=portal] .field.ok input { border-color:var(--ok); }
+body[data-shell=portal] .pillrow button { border-color:var(--control-line); }
+body[data-shell=portal] .pillrow button[aria-pressed=true] { border-color:var(--fg); }
+body[data-shell=portal] .iconbtn, body[data-shell=portal] .user { border-color:var(--control-line); }
+body[data-shell=portal] .sw i { background:var(--control-line); }
+body[data-shell=portal] .sw input:checked + i { background:var(--fg); }
+body[data-shell=portal] .pillrow button, body[data-shell=portal] .seg button { display:inline-flex; align-items:center; gap:6px; }
+
+/* movimento: sem pulso infinito nem entrada animada das barras (o portal é ferramenta de trabalho; gaveta, toast e esqueleto continuam por serem feedback) */
+body[data-shell=portal] .step.now .node { animation:none; }
+body[data-shell=portal] .bar i, body[data-shell=portal] .meter i { animation:none; }
+
+/* fechado = escondido (Tab não entra no que está fora da tela) */
+body[data-shell=portal] .drawer:not(.on) { visibility:hidden; transition:transform 240ms var(--ease), visibility 0s linear 240ms; }
+body[data-shell=portal] .drawer.on { visibility:visible; }
+body[data-shell=portal] .modal:not(.on) { visibility:hidden; transition:opacity var(--t-base), transform var(--t-base) var(--ease), visibility 0s linear var(--t-base); }
+body[data-shell=portal] .modal.on { visibility:visible; }
+
+/* novos componentes */
+button.link { background:none; border:0; padding:0; font:inherit; font-weight:600; color:var(--fg); text-align:left; text-decoration:underline; text-decoration-color:var(--control-line); text-underline-offset:3px; cursor:pointer; min-height:32px; display:inline-flex; align-items:center; }
+button.link:hover { text-decoration-color:var(--fg); }
+.proto-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:10px 14px; border:1.5px dashed var(--control-line); border-radius:var(--r-md); background:var(--bg-page); }
+.proto-bar .state-cap { margin:0; }
+.proto-bar .seg { flex-wrap:wrap; max-width:100%; }
+body[data-shell=portal] .cols > *, body[data-shell=portal] .stack > *, body[data-shell=portal] .card { min-width:0; }
+body[data-shell=portal] .banner { flex-wrap:wrap; }
+.who { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--fg-2); line-height:1.35; }
+.who svg { width:14px; height:14px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.kpi-3, .kpi-4 { display:grid; gap:16px; }
+.kpi-3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .kpi-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.g-dossie { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:24px; align-items:start; }
+.cal-list { display:none; }
+.cal-list .ci { display:grid; grid-template-columns:56px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); align-items:start; }
+.cal-list .ci:first-child { border-top:0; padding-top:0; }
+.cal-list .d { font-size:22px; font-weight:700; line-height:1; text-align:center; font-variant-numeric:tabular-nums; } .cal-list .d small { display:block; font-size:11px; font-weight:600; color:var(--fg-2); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+.cal-list .ci b { font-size:14px; display:block; line-height:1.35; } .cal-list .ci span { font-size:12px; color:var(--fg-2); }
+.cal-list .ci.hoje .d { background:var(--fg); color:var(--bg-page); border-radius:var(--r-sm); padding:6px 0; } .cal-list .ci.hoje .d small { color:var(--bg-page); }
+
+@media (max-width:1100px) {
+  /* alvos de toque de 44 px */
+  body[data-shell=portal] .btn-sm, body[data-shell=portal] .seg button, body[data-shell=portal] .pillrow button, body[data-shell=portal] .nav a, body[data-shell=portal] .tabs [role=tab], body[data-shell=portal] button.link, body[data-shell=portal] .usermenu a, body[data-shell=portal] .pop a, body[data-shell=portal] .side-help { min-height:44px; }
+  body[data-shell=portal] .card h2 a, body[data-shell=portal] .inline.small > a, body[data-shell=portal] a.muted-s { display:inline-flex; align-items:center; min-height:44px; }
+  body[data-shell=portal] .iconbtn { width:44px; height:44px; }
+  body[data-shell=portal] .iconbtn i { top:11px; right:12px; }
+  body[data-shell=portal] .ck[role=checkbox]::before { content:""; position:absolute; inset:-12px; }
+  body[data-shell=portal] .sw input { inset:-10px -2px; width:auto; height:auto; }
+  body[data-shell=portal] .check { min-height:44px; align-items:center; }
+  /* menu lateral fechado não recebe foco */
+  body[data-shell=portal] .side:not(.open) { visibility:hidden; transition:transform 240ms var(--ease), visibility 0s linear 240ms; }
+  body[data-shell=portal] .side.open { visibility:visible; }
+  /* etapas compactas: linha rolável em vez de lista vertical de ~300 px */
+  body[data-shell=portal] .steps { display:flex; gap:0; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x proximity; scrollbar-width:thin; }
+  body[data-shell=portal] .step { flex:0 0 124px; padding:30px 12px 0 0; scroll-snap-align:start; }
+  body[data-shell=portal] .step::before { left:0; right:0; top:11px; bottom:auto; width:auto; height:3px; }
+  body[data-shell=portal] .step .node { top:0; }
+  .kpi-3, .kpi-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .g-dossie { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:720px) {
+  .kpi-3, .kpi-4 { grid-template-columns:minmax(0,1fr); }
+  body[data-shell=portal] .cal { display:none; }
+  .cal-list { display:grid; }
+  /* tabelas viram cartões (cada <td data-l="Rótulo">) */
+  .t-cards thead { display:none; }
+  .t-cards, .t-cards tbody, .t-cards tr { display:block; width:100%; }
+  .t-cards tr { border:1px solid var(--line); border-radius:var(--r-md); padding:10px 14px; margin-bottom:10px; background:var(--bg-card); }
+  .t-cards td, table.t.t-cards td { display:grid; grid-template-columns:104px minmax(0,1fr); gap:8px; padding:6px 0 !important; border:0 !important; align-items:start; }
+  .t-cards td::before { content:attr(data-l); font-size:12px; font-weight:600; color:var(--fg-2); line-height:1.5; }
+  .t-cards td:not([data-l])::before { content:none; }
+  .t-cards td:not([data-l]) { display:block; }
+  body[data-shell=portal] .heat { min-width:460px; }
+  body[data-shell=portal] .heat .hr { grid-template-columns:110px repeat(6,minmax(0,1fr)); }
+}
+
+/* linha fora do estado simulado (chave "só no protótipo") */
+body[data-shell=portal] [data-off] { display:none !important; }
+
+/* acréscimos da verificação: alvo de 44 px em chip-link, busca e resumo de pergunta */
+body[data-shell=portal] details.q summary { min-height:44px; }
+@media (max-width:1100px) {
+  body[data-shell=portal] a.chip, body[data-shell=portal] .toolbar .inp { min-height:44px; }
+  body[data-shell=portal] a.chip { display:inline-flex; align-items:center; }
+}

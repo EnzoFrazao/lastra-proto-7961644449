@@ -5,36 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Ajuda (P18) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
 <style>
-  details.q { border-top:1px solid var(--line); padding:16px 0; } details.q:first-of-type { border-top:0; } details.q summary { list-style:none; display:flex; justify-content:space-between; gap:16px; font-weight:600; font-size:15px; cursor:pointer; } details.q summary::-webkit-details-marker { display:none; } details.q summary svg { transition:transform var(--t-base) var(--ease); } details.q[open] summary svg { transform:rotate(45deg); } details.q p { margin-top:10px; color:var(--fg-2); font-size:14px; max-width:68ch; }
-  .topic { display:grid; gap:8px; text-decoration:none; } .topic:hover { background:var(--bg-surface); }
+  details.q { border-top:1px solid var(--line); padding:16px 0; } details.q:first-of-type { border-top:0; } details.q summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; font-weight:600; font-size:15px; cursor:pointer; min-height:28px; } details.q summary::-webkit-details-marker { display:none; } details.q summary svg { transition:transform var(--t-base) var(--ease); flex:none; } details.q[open] summary svg { transform:rotate(45deg); } details.q p { margin-top:10px; color:var(--fg-2); font-size:14px; max-width:68ch; }
 </style>
 </head>
 <body data-shell="portal" data-page="ajuda" data-nav="" data-crumb="Ajuda">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Como podemos ajudar?</h1><p>Respostas rápidas sobre o programa e o portal. Se não achar aqui, fale com a equipe.</p></div></section>
-  <label class="field" style="max-width:560px"><span class="sr-only">Buscar na ajuda</span><input type="text" placeholder="Buscar: pesquisa, prazo, documento…" aria-label="Buscar na ajuda"></label>
-  <div class="grid4">
-    <a class="card topic" href="#faq"><i data-i="flag" class="l"></i><b>Entender o programa</b><span class="muted-s">Etapas, meses e o que cada um pede</span></a>
-    <a class="card topic" href="#faq"><i data-i="chart" class="l"></i><b>Pesquisa dos colaboradores</b><span class="muted-s">Como divulgar e o que é anônimo</span></a>
-    <a class="card topic" href="#faq"><i data-i="file" class="l"></i><b>Documentos e assinatura</b><span class="muted-s">Quem assina e como conferir</span></a>
-    <a class="card topic" href="#faq"><i data-i="card" class="l"></i><b>Pagamento e renovação</b><span class="muted-s">Parcelas, 2ª via e contrato</span></a>
-  </div>
+  <section class="head"><div><h1 class="h2">Como podemos ajudar?</h1><p>Respostas rápidas sobre o programa e o portal. Se não achar aqui, fale com a Lastra.</p></div></section>
+  <label class="field" style="max-width:560px"><span class="sr-only">Buscar na ajuda</span><input type="search" data-search="a" placeholder="Buscar: pesquisa, prazo, documento…" aria-label="Buscar na ajuda"></label>
   <div class="cols">
     <section class="card" id="faq"><h2>Perguntas frequentes</h2>
-      <details class="q" open><summary>O que é AEP e DIR?<i data-i="plus"></i></summary><p>AEP é a Avaliação Ergonômica Preliminar, usada por empresas de grau de risco 1 e 2. A DIR é a declaração de inexistência de risco, registrada no site do governo quando a AEP não encontra riscos relevantes. Quem decide o caminho é o enquadramento feito no mês 1.</p></details>
-      <details class="q"><summary>Os colaboradores vão ser identificados?<i data-i="plus"></i></summary><p>Não. A pesquisa não pede nome nem login e a Lastra não guarda quem respondeu. Grupos com menos de 5 pessoas nunca aparecem nos resultados.</p></details>
-      <details class="q"><summary>Por que ainda não vejo os resultados?<i data-i="plus"></i></summary><p>Eles aparecem depois que o psicólogo parceiro fecha a análise, para que cheguem com contexto e sem pressionar a liderança durante a coleta.</p></details>
-      <details class="q"><summary>A Lastra emite laudo?<i data-i="plus"></i></summary><p>Não. A Lastra entrega insumo técnico e documentação. Quem assina é o responsável técnico ou o psicólogo, cada um no escopo da sua profissão.</p></details>
-      <details class="q"><summary>Existe multa hoje?<i data-i="plus"></i></summary><p>O STF suspendeu a eficácia sancionatória por enquanto (ADPF 1316), mas a obrigação continua e os registros podem ser usados em ação trabalhista. Atualizado em 15/11/2026 — a regra pode mudar.</p></details>
+      <details class="q" data-fr="a" open><summary>Como dou ciência em um documento?<i data-i="plus"></i></summary><p>Abra o documento em Documentos e dossiê, confira a trilha de assinatura e clique em Dar ciência. O registro entra na linha do tempo do dossiê, com data, hora e o seu nome.</p></details>
+      <details class="q" data-fr="a"><summary>Como envio a evidência de uma medida?<i data-i="plus"></i></summary><p>Em Plano de ação, abra a medida, anexe foto, ata, comunicado ou lista de presença e clique em Enviar para validação. Não anexe dados pessoais de quem respondeu à pesquisa.</p></details>
+      <details class="q" data-fr="a"><summary>Como divulgar a pesquisa?<i data-i="plus"></i></summary><p>Em Pesquisa e resultados, copie o link e a mensagem pronta ou baixe o cartaz com QR. Compartilhe com o time todo: ninguém precisa de login nem de nome para responder.</p></details>
+      <details class="q" data-fr="a"><summary>Os colaboradores vão ser identificados?<i data-i="plus"></i></summary><p>Não. A pesquisa não pede nome nem login e a Lastra não guarda quem respondeu. Grupos com menos de 5 pessoas nunca aparecem nos resultados.</p></details>
+      <details class="q" data-fr="a"><summary>Por que ainda não vejo os resultados?<i data-i="plus"></i></summary><p>Eles aparecem depois que o psicólogo parceiro fecha a análise, para que cheguem com contexto e sem pressionar a liderança durante a coleta.</p></details>
+      <details class="q" data-fr="a"><summary>O que é AEP e DIR?<i data-i="plus"></i></summary><p>AEP é a Avaliação Ergonômica Preliminar, da NR-17. DIR é o nome que a Lastra usa para a declaração digital do item 1.8.4 da NR-1, que a ME ou EPP de grau de risco 1 ou 2, sem exposição a agentes físicos, químicos e biológicos, faz no sistema do governo. A DIR não atesta que não há risco psicossocial, e a dispensa é só da elaboração do PGR. O caminho da sua empresa vem do enquadramento (grau 3: PGR completo).</p></details>
+      <details class="q" data-fr="a"><summary>Quem assina cada documento?<i data-i="plus"></i></summary><p>O responsável técnico de SST assina o enquadramento, o PGR e o inventário. O psicólogo (CRP-22/MA) assina o relatório psicossocial. O parecer jurídico, se a empresa quiser, é de advogado contratado por ela e anexado por ela.</p></details>
+      <details class="q" data-fr="a"><summary>Por quanto tempo guardar os documentos?<i data-i="plus"></i></summary><p>A NR-1 pede guardar o histórico do inventário de riscos por 20 anos (item 1.5.7.3.3.1). Baixe o pacote do dossiê para ter a sua cópia.</p></details>
+      <details class="q" data-fr="a"><summary>A Lastra emite laudo?<i data-i="plus"></i></summary><p>Não. A Lastra entrega insumo técnico e documentação. Quem assina é o responsável técnico ou o psicólogo, cada um no escopo da sua profissão.</p></details>
+      <details class="q" data-fr="a"><summary>Existe multa hoje?<i data-i="plus"></i></summary><p>O STF suspendeu por 90 dias, prorrogados em 24/09/2026 (segundo notícia do STF), só a parte punitiva de cinco itens da NR-1 sobre fatores psicossociais. A norma segue como padrão orientador, e outras normas de segurança e saúde no trabalho continuam valendo. Fonte: ADPF 1316. Conferido em 01/12/2026; a regra pode mudar. <a href="artigo-stf-multa.html">Guia completo</a></p></details>
+      <div class="empty" data-empty="a" hidden style="padding:28px"><b>Nada encontrado.</b><span>Tente outra palavra ou <a href="#contato">fale com a Lastra</a>.</span></div>
     </section>
     <aside class="stack">
-      <section class="card stack"><h2 style="margin:0">Falar com a equipe</h2><a class="btn btn-primary" href="portal-mensagens.html"><i data-i="chat"></i> Abrir uma conversa</a><a class="btn btn-secondary" href="#"><i data-i="wa"></i> WhatsApp</a><p class="muted-s">Horário comercial · resposta em até 1 dia útil (prazo a confirmar)</p></section>
-      <section class="card stack"><h2 style="margin:0">Glossário rápido</h2><p class="small"><b>PGR</b> — Programa de Gerenciamento de Riscos.</p><p class="small"><b>AEP</b> — Avaliação Ergonômica Preliminar.</p><p class="small"><b>DIR</b> — Declaração de Inexistência de Risco.</p><p class="small"><b>RT</b> — Responsável técnico.</p></section>
+      <section class="card stack" id="contato"><h2 style="margin:0">Falar com a Lastra</h2><a class="btn btn-primary" href="mailto:lastraagencia@gmail.com"><i data-i="mail"></i> E-mail</a><button class="btn btn-secondary" data-toast="WhatsApp: número a definir (exemplo)"><i data-i="wa"></i> WhatsApp</button><p class="muted-s">Horário comercial. Não envie nomes de quem respondeu à pesquisa nem dados de saúde de pessoas. Para denúncias, use o canal da própria empresa.</p></section>
+      <section class="card stack"><h2 style="margin:0">Glossário rápido</h2><p class="small"><b>PGR</b> — Programa de Gerenciamento de Riscos.</p><p class="small"><b>AEP</b> — Avaliação Ergonômica Preliminar.</p><p class="small"><b>DIR</b> — nome que a Lastra usa para a declaração digital do item 1.8.4 da NR-1.</p><p class="small"><b>RT</b> — Responsável técnico.</p><p class="small"><b>Ciência</b> — registro de que a empresa recebeu o documento.</p></section>
     </aside>
   </div>
 </main></div></div>
-<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
 </body>
 </html>

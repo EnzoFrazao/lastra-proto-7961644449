@@ -5,29 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Notificações (P14) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
 </head>
 <body data-shell="portal" data-page="notif" data-nav="" data-crumb="Notificações">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Notificações</h1><p>Avisos do programa e como você quer receber. O sino no topo mostra só o que é novo.</p></div><button class="btn btn-secondary btn-sm" data-toast="Tudo marcado como lido (exemplo)">Marcar tudo como lido</button></section>
-  <div class="cols">
-    <div class="card flat">
-      <div class="item"><span class="dot" style="color:var(--alert)"></span><div><b>Inventário enviado para revisão</b><span class="s">Hoje, 09:12 · Meu programa</span></div><a class="btn btn-ghost btn-sm" href="portal-documentos.html">Ver</a></div>
-      <div class="item"><span class="dot" style="color:var(--alert)"></span><div><b>Nova pendência: divulgar a pesquisa</b><span class="s">Ontem, 16:40 · Pendências · prazo 20/11</span></div><a class="btn btn-ghost btn-sm" href="portal-pendencias.html">Ver</a></div>
-      <div class="item"><span class="dot" style="color:var(--line)"></span><div><b>Pesquisa atingiu 62% de adesão</b><span class="s">13/11 · Pesquisa e resultados</span></div><a class="btn btn-ghost btn-sm" href="portal-resultados.html">Ver</a></div>
-      <div class="item"><span class="dot" style="color:var(--line)"></span><div><b>Enquadramento assinado</b><span class="s">04/11 · Documentos</span></div><a class="btn btn-ghost btn-sm" href="portal-documentos.html">Ver</a></div>
-      <div class="item"><span class="dot" style="color:var(--line)"></span><div><b>Parcela 3 vence em 25/11</b><span class="s">03/11 · Contrato e pagamento</span></div><a class="btn btn-ghost btn-sm" href="portal-programa.html#contrato">Ver</a></div>
-      <div class="pager"><span>5 de 14</span><a href="#">Ver mais antigas</a></div>
-    </div>
-    <div class="card"><h2>Como receber</h2>
-      <div class="setting"><div><b>No portal</b><span class="s">Sempre ligado</span></div><label class="sw"><input type="checkbox" checked disabled><i></i></label></div>
-      <div class="setting"><div><b>Por e-mail</b><span class="s">marina@padariasolnascente.example</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div>
-      <div class="setting"><div><b>Por WhatsApp</b><span class="s">Só prazos e pendências · (98) 9 0000-0000</span></div><label class="sw"><input type="checkbox"><i></i></label></div>
-      <div class="setting"><div><b>Lembrete 3 dias antes do prazo</b><span class="s">Pendências da empresa</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div>
-      <div class="setting"><div><b>Resumo semanal</b><span class="s">Segunda-feira, 8h</span></div><label class="sw"><input type="checkbox"><i></i></label></div>
-      <button class="btn btn-primary btn-sm" style="margin-top:12px" data-toast="Preferências salvas (exemplo)">Salvar preferências</button></div>
+  <section class="head"><div><h1 class="h2">Notificações</h1><p>Avisos do programa. O sino no topo mostra só o que é novo. Como receber os avisos fica em <a href="portal-conta.html">Conta e privacidade</a>.</p></div><button class="btn btn-secondary btn-sm" id="readAll">Marcar tudo como lido</button></section>
+  <div class="pillrow" data-filter="n" role="group" aria-label="Filtrar notificações"><button data-f="all" aria-pressed="true">Todas</button><button data-f="naolidas">Não lidas · <span data-count="n:naolidas">2</span></button></div>
+  <div class="card flat" style="max-width:880px">
+    <div class="item" data-fr="n" data-st="naolidas"><span class="dot" style="color:var(--alert)" aria-hidden="true"></span><div><b><span class="sr-only">Não lida. </span>Inventário enviado para revisão</b><span class="s">Hoje, 09:12 · Documentos</span></div><a class="btn btn-ghost btn-sm" href="portal-documentos.html" aria-label="Abrir: inventário enviado para revisão">Abrir</a></div>
+    <div class="item" data-fr="n" data-st="naolidas"><span class="dot" style="color:var(--alert)" aria-hidden="true"></span><div><b><span class="sr-only">Não lida. </span>Nova pendência: lembrete final da pesquisa</b><span class="s">Ontem, 16:40 · Pendências · prazo 20/11</span></div><a class="btn btn-ghost btn-sm" href="portal-pendencias.html" aria-label="Abrir: lembrete final da pesquisa">Abrir</a></div>
+    <div class="item" data-fr="n" data-st=""><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Pesquisa atingiu 62% de adesão</b><span class="s">13/11 · Pesquisa e resultados</span></div><a class="btn btn-ghost btn-sm" href="portal-resultados.html#pesquisa" aria-label="Abrir: pesquisa com 62% de adesão">Abrir</a></div>
+    <div class="item" data-fr="n" data-st=""><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Parcela 2 vence em 25/11</b><span class="s">11/11 · Contrato e pagamento</span></div><a class="btn btn-ghost btn-sm" href="portal-programa.html#contrato" aria-label="Abrir: parcela 2">Abrir</a></div>
+    <div class="item" data-fr="n" data-st=""><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Enquadramento assinado</b><span class="s">30/10 · Documentos</span></div><a class="btn btn-ghost btn-sm" href="portal-documentos.html" aria-label="Abrir: enquadramento assinado">Abrir</a></div>
+    <div class="item" data-fr="n" data-st="" data-extra><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Consulta aos trabalhadores agendada</b><span class="s">20/10 · Pendências</span></div><a class="btn btn-ghost btn-sm" href="portal-pendencias.html" aria-label="Abrir: consulta aos trabalhadores agendada">Abrir</a></div>
+    <div class="item" data-fr="n" data-st="" data-extra><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Contrato assinado</b><span class="s">02/10 · Contrato e pagamento</span></div><a class="btn btn-ghost btn-sm" href="portal-programa.html#contrato" aria-label="Abrir: contrato assinado">Abrir</a></div>
+    <div class="item" data-fr="n" data-st="" data-extra><span class="dot" style="color:var(--line)" aria-hidden="true"></span><div><b>Bem-vinda ao portal</b><span class="s">02/10 · Visão geral</span></div><a class="btn btn-ghost btn-sm" href="portal-dashboard.html" aria-label="Abrir: visão geral">Abrir</a></div>
+    <div class="empty" data-empty="n" hidden style="padding:28px"><i data-i="check" class="xl"></i><b>Nenhuma notificação nova.</b><span>Quando houver novidade, ela aparece aqui e no sino.</span></div>
+    <div class="pager"><span>Mostrando <span data-n="n">5</span> de 8</span><button class="link" data-more="n">Ver mais antigas</button></div>
   </div>
 </main></div></div>
-<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+<script>
+  /* "Marcar tudo como lido": tira o destaque e zera a contagem (exemplo) */
+  document.getElementById('readAll').addEventListener('click', () => {
+    document.querySelectorAll('[data-fr="n"][data-st~="naolidas"]').forEach(r => { r.dataset.st = ''; const d = r.querySelector('.dot'); if (d) d.style.color = 'var(--line)'; const s = r.querySelector('.sr-only'); if (s) s.remove(); });
+    window.portalApply_n && window.portalApply_n(); toast('Tudo marcado como lido (exemplo)');
+  });
+</script>
 </body>
 </html>

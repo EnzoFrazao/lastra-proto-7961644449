@@ -3,74 +3,91 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastra — Portal · Plano de ação (P08, P15) · protótipo</title>
+<title>Lastra — Portal · Plano de ação (P08) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
 </head>
 <body data-shell="portal" data-page="plano" data-crumb="Plano de ação">
 <div class="app"><div class="app-main"><main>
   <section class="head"><div><h1 class="h2">Plano de ação</h1><p>As medidas combinadas para reduzir os riscos encontrados. Nos meses 4 e 5 é aqui que a empresa trabalha: executa, anexa a prova e a Lastra valida.</p></div>
-    <span class="chip">Publicado após a entrega (mês 3) · prévia</span></section>
+    <span class="chip">Publicado na entrega, mês 3</span></section>
 
-  <div class="banner"><div class="inline"><i data-i="info"></i><span><b>Quem atualiza o status?</b> Nesta proposta, a empresa marca e anexa a evidência; a Lastra valida. Decisão em aberto nº 1 da pauta dos sócios.</span></div></div>
+  <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver o plano em:</span><div class="seg" data-seg="pl"><button data-v="hoje" aria-pressed="true">Hoje (mês 2)</button><button data-v="m5">Simular mês 5</button></div></div>
 
-  <section class="kpis" style="grid-template-columns:repeat(4,1fr)">
-    <article class="card kpi"><span class="label">Medidas</span><p class="v num">6</p><p>no plano deste ciclo</p></article>
-    <article class="card kpi"><span class="label">Validadas</span><p class="v num">1</p><div class="bar dark" style="--v:17%"><i></i></div></article>
-    <article class="card kpi"><span class="label">Em andamento</span><p class="v num">3</p><p>1 aguardando validação da Lastra</p></article>
-    <article class="card kpi"><span class="label">Em atraso</span><p class="v num" style="color:var(--alert)">1</p><p>prazo 15/01/2027 (exemplo)</p></article>
+  <!-- hoje (15/11/2026, mês 2): o plano ainda não foi publicado -->
+  <section data-seg-panel="pl:hoje"><div class="card"><div class="empty"><svg class="scene-ill" viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 74h100"/><rect x="14" y="56" width="92" height="14"/><rect x="28" y="38" width="64" height="14"/><rect x="42" y="20" width="36" height="14" stroke-dasharray="4 4" opacity=".6"/></svg><b>O plano de ação é publicado na entrega, no mês 3.</b><span>Até lá o responsável técnico monta as medidas com os resultados da pesquisa.</span><a class="btn btn-secondary btn-sm" href="portal-programa.html#etapas">Ver etapas</a></div></div></section>
+
+  <!-- simulação: mês 5, referência 10/02/2027 -->
+  <section data-seg-panel="pl:m5" hidden class="stack" style="gap:24px">
+    <div class="kpi-4">
+      <article class="card kpi"><span class="label">Medidas</span><p class="v num">6</p><p>no plano deste ciclo</p></article>
+      <article class="card kpi"><span class="label">Validadas</span><p class="v num">1</p><div class="bar dark" style="--v:17%"><i></i></div></article>
+      <article class="card kpi"><span class="label">Em andamento</span><p class="v num">3</p><p>1 aguardando validação da Lastra</p></article>
+      <article class="card kpi"><span class="label">Em atraso</span><p class="v num" style="color:var(--alert)">1</p><p>prazo 15/01/2027 (exemplo)</p></article>
+    </div>
+    <p class="who"><i data-i="lock"></i> Quem age nas medidas: sócia-administradora e gestor/RH. A Lastra valida a prova.</p>
+
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Seções do plano de ação"><button role="tab" data-tab="medidas">Medidas</button><button role="tab" data-tab="riscos">Riscos identificados</button></div>
+
+      <section role="tabpanel">
+        <div class="card flat">
+          <div class="card-head"><div class="pillrow" data-filter="m" role="group" aria-label="Filtrar medidas"><button data-f="all" aria-pressed="true">Todas</button><button data-f="atraso">Em atraso</button><button data-f="aguardando">Aguardando validação</button><button data-f="concluidas">Concluídas</button></div><span class="muted-s">Abra uma medida para anexar a prova</span></div>
+          <div class="scroll-x"><table class="t pad rows t-cards"><thead><tr><th>Medida</th><th>Risco que reduz</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Prova</th></tr></thead><tbody>
+            <tr data-fr="m" data-st="atraso"><td data-l="Medida"><button class="link" data-open="dm" data-med="0">Revisar metas e prazos da produção</button></td><td data-l="Risco">Sobrecarga de trabalho</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">15/01</td><td data-l="Status"><span class="chip warn">Em atraso</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
+            <tr data-fr="m" data-st="andamento"><td data-l="Medida"><button class="link" data-open="dm" data-med="1">Criar escala de folgas do turno da manhã</button></td><td data-l="Risco">Jornada prolongada</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">20/02</td><td data-l="Status"><span class="chip dark">Em andamento</span></td><td data-l="Prova"><span class="muted-s">1 anexo</span></td></tr>
+            <tr data-fr="m" data-st="aguardando"><td data-l="Medida"><button class="link" data-open="dm" data-med="2">Treinar chefias em comunicação respeitosa</button></td><td data-l="Risco">Relacionamentos</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">15/02</td><td data-l="Status"><span class="chip info">Aguardando validação</span></td><td data-l="Prova"><span class="muted-s">2 anexos</span></td></tr>
+            <tr data-fr="m" data-st="andamento"><td data-l="Medida"><button class="link" data-open="dm" data-med="3">Definir descrição de funções do atendimento</button></td><td data-l="Risco">Clareza de função</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">28/02</td><td data-l="Status"><span class="chip dark">Em andamento</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
+            <tr data-fr="m" data-st="naoiniciada"><td data-l="Medida"><button class="link" data-open="dm" data-med="4">Comunicar mudanças de cardápio com antecedência</button></td><td data-l="Risco">Mudanças no trabalho</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">28/02</td><td data-l="Status"><span class="chip ghost">Não iniciada</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
+            <tr data-fr="m" data-st="concluidas"><td data-l="Medida"><button class="link" data-open="dm" data-med="5">Divulgar canal interno de escuta</button></td><td data-l="Risco">Apoio da liderança</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">10/01</td><td data-l="Status"><span class="chip ok">Validada</span></td><td data-l="Prova"><button class="link" data-toast="Ata 09/01 aberta (exemplo)">Ata 09/01</button></td></tr></tbody></table></div>
+          <div class="empty" data-empty="m" hidden style="padding:28px"><b>Nenhuma medida neste filtro.</b><span>Escolha outro filtro para ver as demais.</span></div>
+          <div class="pager"><span><span data-n="m">6</span> medidas</span><span>Atualizado em 10/02/2027 (simulação)</span></div>
+        </div>
+      </section>
+
+      <section role="tabpanel" hidden>
+        <div class="card flat"><div class="card-head"><h2>Riscos identificados</h2><span class="chip ghost">Somente leitura</span></div>
+          <div class="scroll-x"><table class="t pad t-cards"><thead><tr><th>Perigo</th><th>Fonte</th><th>Quem está exposto</th><th>Severidade</th><th>Probabilidade</th><th>Nível</th></tr></thead><tbody>
+            <tr><td data-l="Perigo"><b>Sobrecarga de trabalho</b></td><td data-l="Fonte">Metas e prazos da produção</td><td data-l="Exposição">Produção</td><td data-l="Severidade">3</td><td data-l="Probabilidade">3</td><td data-l="Nível"><span class="chip warn">Alto</span></td></tr>
+            <tr><td data-l="Perigo"><b>Jornada prolongada</b></td><td data-l="Fonte">Escala sem folga alternada</td><td data-l="Exposição">Produção, entrega</td><td data-l="Severidade">2</td><td data-l="Probabilidade">3</td><td data-l="Nível"><span class="chip warn">Alto</span></td></tr>
+            <tr><td data-l="Perigo"><b>Relações com a chefia</b></td><td data-l="Fonte">Comunicação em picos de demanda</td><td data-l="Exposição">Atendimento</td><td data-l="Severidade">2</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip info">Moderado</span></td></tr>
+            <tr><td data-l="Perigo"><b>Clareza de função</b></td><td data-l="Fonte">Tarefas acumuladas sem definição</td><td data-l="Exposição">Atendimento</td><td data-l="Severidade">2</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip info">Moderado</span></td></tr>
+            <tr><td data-l="Perigo"><b>Mudanças sem aviso</b></td><td data-l="Fonte">Alterações de cardápio</td><td data-l="Exposição">Todos</td><td data-l="Severidade">1</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip ok">Baixo</span></td></tr></tbody></table></div>
+          <div class="pager"><span>Nível = severidade × probabilidade · método do RT</span><a href="portal-documentos.html">Abrir documento</a></div></div>
+      </section>
+    </div>
   </section>
-
-  <div data-tabs>
-    <div class="tabs" role="tablist"><button role="tab" data-tab="medidas">Medidas</button><button role="tab" data-tab="inventario">Inventário de riscos</button><button role="tab" data-tab="registros">Registros e treinamentos</button></div>
-
-    <section role="tabpanel">
-      <div class="card flat">
-        <div class="card-head"><div class="pillrow"><button aria-pressed="true">Todas</button><button>Minhas</button><button>Em atraso</button><button>Concluídas</button></div><span class="muted-s">Clique em uma medida para anexar a prova</span></div>
-        <div class="scroll-x"><table class="t pad rows"><thead><tr><th>Medida</th><th>Risco que reduz</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Prova</th></tr></thead><tbody>
-          <tr data-open="dm"><td><b>Revisar metas e prazos da produção</b></td><td>Sobrecarga de trabalho</td><td>Marina Costa</td><td>15/01</td><td><span class="chip warn">Em atraso</span></td><td><span class="muted-s">— nenhuma</span></td></tr>
-          <tr data-open="dm"><td><b>Criar escala de folgas do turno da manhã</b></td><td>Jornada prolongada</td><td>Marina Costa</td><td>31/01</td><td><span class="chip dark">Em andamento</span></td><td><span class="muted-s">1 anexo</span></td></tr>
-          <tr data-open="dm"><td><b>Treinar chefias em comunicação respeitosa</b></td><td>Relacionamentos</td><td>Carlos (sócio)</td><td>15/02</td><td><span class="chip info">Aguardando validação</span></td><td><span class="muted-s">2 anexos</span></td></tr>
-          <tr data-open="dm"><td><b>Definir descrição de funções do atendimento</b></td><td>Clareza de função</td><td>Marina Costa</td><td>28/02</td><td><span class="chip dark">Em andamento</span></td><td><span class="muted-s">—</span></td></tr>
-          <tr data-open="dm"><td><b>Comunicar mudanças de cardápio com antecedência</b></td><td>Mudanças no trabalho</td><td>Carlos (sócio)</td><td>28/02</td><td><span class="chip ghost">Não iniciada</span></td><td><span class="muted-s">—</span></td></tr>
-          <tr data-open="dm"><td><b>Divulgar canal interno de escuta</b></td><td>Apoio da liderança</td><td>Marina Costa</td><td>10/12</td><td><span class="chip ok">Validada</span></td><td><a href="#">Ata 05/12</a></td></tr></tbody></table></div>
-        <div class="pager"><span>6 medidas</span><span>Atualizado em 15/11/2026</span></div>
-      </div>
-    </section>
-
-    <section role="tabpanel" hidden>
-      <div class="card flat"><div class="card-head"><h2>Inventário de riscos psicossociais</h2><span class="chip warn">v2 · em revisão pelo RT</span></div>
-        <div class="scroll-x"><table class="t pad"><thead><tr><th>Perigo</th><th>Fonte</th><th>Quem está exposto</th><th>Severidade</th><th>Probabilidade</th><th>Nível</th></tr></thead><tbody>
-          <tr><td><b>Sobrecarga de trabalho</b></td><td>Metas e prazos da produção</td><td>Produção</td><td>3</td><td>3</td><td><span class="chip warn">Alto</span></td></tr>
-          <tr><td><b>Jornada prolongada</b></td><td>Escala sem folga alternada</td><td>Produção, entrega</td><td>2</td><td>3</td><td><span class="chip warn">Alto</span></td></tr>
-          <tr><td><b>Relações com a chefia</b></td><td>Comunicação em picos de demanda</td><td>Atendimento</td><td>2</td><td>2</td><td><span class="chip info">Moderado</span></td></tr>
-          <tr><td><b>Clareza de função</b></td><td>Tarefas acumuladas sem definição</td><td>Atendimento</td><td>2</td><td>2</td><td><span class="chip info">Moderado</span></td></tr>
-          <tr><td><b>Mudanças sem aviso</b></td><td>Alterações de cardápio</td><td>Todos</td><td>1</td><td>2</td><td><span class="chip ok">Baixo</span></td></tr></tbody></table></div>
-        <div class="pager"><span>Nível = severidade × probabilidade · método do RT, versão do instrumento v1</span><a href="portal-documentos.html">Abrir documento</a></div></div>
-    </section>
-
-    <section role="tabpanel" hidden>
-      <div class="banner"><div class="inline"><span class="chip dark">Fase 2</span><span>Questionário sozinho não basta: entrevistas, grupos, observação da atividade e treinamentos também são prova. Esta aba reúne esses registros.</span></div></div>
-      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Data</th><th>Tipo</th><th>Setor</th><th>Participantes</th><th>Responsável</th><th>Evidência</th></tr></thead><tbody>
-        <tr><td>05/10/2026</td><td>Entrevista com a direção</td><td>—</td><td>2</td><td>Lastra</td><td><a href="#">Ata</a></td></tr>
-        <tr><td>22/10/2026</td><td>Observação da atividade</td><td>Produção</td><td>—</td><td>RT</td><td><a href="#">Relatório</a></td></tr>
-        <tr><td>12/11/2026</td><td>Grupo de conversa</td><td>Atendimento</td><td>6</td><td>Psicólogo</td><td><a href="#">Ata sem nomes</a></td></tr>
-        <tr><td>05/12/2026</td><td>Treinamento de chefias</td><td>Todos</td><td>9</td><td>Empresa</td><td><span class="chip">A anexar</span></td></tr></tbody></table></div></div>
-    </section>
-  </div>
 </main></div></div>
 
-<aside class="drawer" id="dm" aria-label="Medida do plano"><div class="drawer-h"><div><span class="label muted">Medida 1 de 6 · Sobrecarga de trabalho</span><h2 class="h4" style="margin-top:4px">Revisar metas e prazos da produção</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+<aside class="drawer" id="dm"><div class="drawer-h"><div><span class="label muted" id="dmK">Medida 1 de 6 · Sobrecarga de trabalho</span><h2 class="h4" style="margin-top:4px" id="dmT">Revisar metas e prazos da produção</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
   <div class="drawer-b">
-    <div class="inline"><span class="chip warn">Em atraso desde 15/01</span><span class="muted-s">Responsável: Marina Costa</span></div>
-    <p class="small">O que combinamos: redistribuir as metas semanais da produção para que ninguém precise trabalhar além do horário para cumpri-las.</p>
-    <label class="field">Status<select><option>Em andamento</option><option>Concluída — enviar para validação</option><option>Não iniciada</option></select></label>
-    <div class="uploadbox"><i data-i="upload" class="l"></i><b>Anexar evidência</b><span class="small">Foto, ata, comunicado ou lista de presença · PDF, JPG ou PNG · até 10 MB</span><button class="btn btn-secondary btn-sm" data-toast="Arquivo anexado (exemplo)">Escolher arquivo</button></div>
-    <label class="field">Comentário<textarea placeholder="Conte o que foi feito"></textarea></label>
-    <div class="note"><i data-i="shield"></i><span>Não anexe dados pessoais de quem respondeu a pesquisa. A evidência fica no dossiê da empresa.</span></div>
-    <div><span class="label muted">Histórico</span><div class="tl" style="margin-top:10px"><div class="tl-i"><span class="p"></span><div><b>Medida criada no plano de ação</b><span>05/12 · RT</span></div></div><div class="tl-i"><span class="p alert"></span><div><b>Prazo vencido</b><span>15/01 · automático</span></div></div></div></div>
+    <div class="inline"><span class="chip warn" id="dmS">Em atraso desde 15/01</span><span class="muted-s" id="dmR">Responsável: Marina Costa</span></div>
+    <p class="small"><b>O que combinamos:</b> <span id="dmD"></span></p>
+    <label class="field">Status<select id="dmSel"><option>Em andamento</option><option>Concluída — enviar para validação</option><option>Não iniciada</option></select></label>
+    <button type="button" class="uploadbox" style="width:100%;cursor:pointer" data-toast="Arquivo anexado (exemplo)"><i data-i="upload" class="l"></i><b>Anexar evidência</b><span class="small">Foto, ata, comunicado ou lista de presença · PDF, JPG ou PNG · até 10 MB</span></button>
+    <label class="field">Observação (opcional)<textarea placeholder="Conte o que foi feito"></textarea></label>
+    <div class="note"><i data-i="shield"></i><span>Não anexe dados pessoais de quem respondeu à pesquisa. A evidência fica no dossiê da empresa.</span></div>
+    <div><span class="label muted">Histórico</span><div class="tl" style="margin-top:10px" id="dmH"></div></div>
   </div>
   <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Enviado para validação (exemplo)" data-close>Enviar para validação</button></div></aside>
-<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+<script>
+  /* a gaveta mostra a medida que foi aberta (dados de exemplo da simulação do mês 5) */
+  const CRIADA = ['Criada no plano de ação', '05/12 · RT', ''];
+  const MED = [
+    { k: 'Sobrecarga de trabalho', t: 'Revisar metas e prazos da produção', c: 'warn', s: 'Em atraso desde 15/01', r: 'Marina Costa', d: 'redistribuir as metas semanais da produção para que ninguém precise trabalhar além do horário para cumpri-las.', sel: 0, h: [CRIADA, ['Prazo vencido', '15/01 · automático', 'alert']] },
+    { k: 'Jornada prolongada', t: 'Criar escala de folgas do turno da manhã', c: 'dark', s: 'Em andamento · prazo 20/02', r: 'Marina Costa', d: 'montar uma escala de folgas alternadas para o turno da manhã.', sel: 0, h: [CRIADA] },
+    { k: 'Relacionamentos', t: 'Treinar chefias em comunicação respeitosa', c: 'info', s: 'Aguardando validação · prazo 15/02', r: 'Carlos Sousa (gestor/RH)', d: 'treinar as chefias em comunicação respeitosa, com lista de presença.', sel: 1, h: [CRIADA, ['Enviada para validação', '03/02 · Carlos Sousa', '']] },
+    { k: 'Clareza de função', t: 'Definir descrição de funções do atendimento', c: 'dark', s: 'Em andamento · prazo 28/02', r: 'Marina Costa', d: 'descrever as funções de cada pessoa do atendimento e conferir com a equipe.', sel: 0, h: [CRIADA] },
+    { k: 'Mudanças no trabalho', t: 'Comunicar mudanças de cardápio com antecedência', c: 'ghost', s: 'Não iniciada · prazo 28/02', r: 'Carlos Sousa (gestor/RH)', d: 'avisar a equipe sobre mudanças de cardápio com antecedência definida.', sel: 2, h: [CRIADA] },
+    { k: 'Apoio da liderança', t: 'Divulgar canal interno de escuta', c: 'ok', s: 'Validada em 09/01', r: 'Marina Costa', d: 'divulgar a todos o canal interno de escuta e como usá-lo.', sel: 1, h: [CRIADA, ['Validada pela Lastra', '09/01 · Ata 09/01', '']] }
+  ];
+  document.querySelectorAll('[data-med]').forEach(b => b.addEventListener('click', () => {
+    const m = MED[+b.dataset.med], g = id => document.getElementById(id);
+    g('dmK').textContent = `Medida ${+b.dataset.med + 1} de 6 · ${m.k}`; g('dmT').textContent = m.t; g('dmS').className = 'chip ' + m.c; g('dmS').textContent = m.s;
+    g('dmR').textContent = 'Responsável: ' + m.r; g('dmD').textContent = m.d; g('dmSel').selectedIndex = m.sel;
+    g('dmH').innerHTML = m.h.map(([a, c, k]) => `<div class="tl-i"><span class="p ${k || ''}"></span><div><b>${a}</b><span>${c}</span></div></div>`).join('');
+  }));
+</script>
 </body>
 </html>

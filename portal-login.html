@@ -19,6 +19,8 @@
   .tabsbar { display:flex; justify-content:space-between; align-items:center; }
   .links { font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
   .btn.full { width:100%; }
+  :root { --control-line:#7A958D; } .field input, .field select, .inp { border-color:var(--control-line); } .field.err input { border-color:var(--alert); } .field input:focus { border-color:var(--fg); }
+  .seg button { min-height:44px; } .links a, .links label { min-height:24px; }
   .states { margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); }
   @media (max-width:900px) { body { grid-template-columns:1fr; } .side-art { display:none; } }
 </style>
@@ -33,7 +35,7 @@
     <form data-seg-panel="est:entrar" onsubmit="event.preventDefault();location.href='portal-dashboard.html'" class="stack" style="gap:18px">
       <div><h1 class="h3">Entrar no portal do cliente</h1><p class="muted small" style="margin-top:6px">Acompanhe o programa, as pendências e os documentos da sua empresa.</p></div>
       <label class="field">E-mail<input type="text" value="marina@padariasolnascente.example" autocomplete="username"></label>
-      <label class="field">Senha<input type="password" value="exemplo-123" autocomplete="current-password"></label>
+      <label class="field">Senha<input type="password" autocomplete="current-password"></label>
       <div class="links"><label class="check"><input type="checkbox" checked> Manter conectado neste computador</label><a href="#" data-seg-go="esqueci">Esqueci a senha</a></div>
       <button class="btn btn-primary full" type="submit">Entrar <i data-i="arrow"></i></button>
       <p class="small muted">Não tem acesso? O convite chega por e-mail depois da contratação. <a href="contato.html">Falar com a Lastra</a></p>
@@ -42,27 +44,27 @@
     <!-- primeiro acesso -->
     <form data-seg-panel="est:primeiro" hidden onsubmit="event.preventDefault();toast('Senha criada (exemplo)')" class="stack" style="gap:18px">
       <div><h1 class="h3">Bem-vinda, Marina.</h1><p class="muted small" style="margin-top:6px">Você foi convidada para o portal da <b>Padaria Sol Nascente</b>. Crie uma senha para começar.</p></div>
-      <label class="field">Nova senha<input type="password" value="exemplo-123"><span class="hint">Mínimo de 10 caracteres. Use uma frase fácil de lembrar.</span></label>
-      <div class="bar thin dark" style="--v:70%"><i></i></div>
-      <label class="field">Repita a senha<input type="password" value="exemplo-123"></label>
+      <label class="field">Nova senha<input type="password" autocomplete="new-password"><span class="hint">Mínimo de 10 caracteres. Use uma frase fácil de lembrar.</span></label>
+      <div class="bar thin dark" style="--v:70%" role="img" aria-label="Força da senha: boa"><i></i></div>
+      <label class="field">Repita a senha<input type="password" autocomplete="new-password"></label>
       <label class="check"><input type="checkbox" checked> Li e concordo com os <a href="legais.html#termos">Termos</a> e a <a href="legais.html#privacidade">Política de privacidade</a>.</label>
       <button class="btn btn-primary full" type="submit">Criar senha e entrar</button>
     </form>
 
     <!-- esqueci -->
-    <form data-seg-panel="est:esqueci" hidden onsubmit="event.preventDefault();toast('Link enviado (exemplo)')" class="stack" style="gap:18px">
+    <form data-seg-panel="est:esqueci" hidden onsubmit="event.preventDefault();show('enviado')" class="stack" style="gap:18px">
       <div><h1 class="h3">Recuperar acesso</h1><p class="muted small" style="margin-top:6px">Enviamos um link para você criar uma nova senha. Ele vale por 30 minutos.</p></div>
-      <label class="field">E-mail<input type="text" placeholder="voce@empresa.com.br"></label>
+      <label class="field">E-mail<input type="email" placeholder="voce@empresa.com.br" autocomplete="username"></label>
       <button class="btn btn-primary full" type="submit">Enviar link</button>
       <a class="small" href="#" data-seg-go="entrar">← Voltar para entrar</a>
     </form>
 
     <!-- 2FA -->
     <form data-seg-panel="est:dois" hidden onsubmit="event.preventDefault();toast('Código aceito (exemplo)')" class="stack" style="gap:18px">
-      <div><h1 class="h3">Confirme que é você</h1><p class="muted small" style="margin-top:6px">Digite o código de 6 dígitos enviado ao e-mail <b>m•••@padariasolnascente.example</b>. <span class="caption">(Verificação em duas etapas — decisão em aberto nº 11.)</span></p></div>
-      <div class="inline" style="gap:8px"><input class="inp" style="width:48px;text-align:center;font-size:20px" value="4"><input class="inp" style="width:48px;text-align:center;font-size:20px" value="8"><input class="inp" style="width:48px;text-align:center;font-size:20px" value="1"><input class="inp" style="width:48px;text-align:center;font-size:20px"><input class="inp" style="width:48px;text-align:center;font-size:20px"><input class="inp" style="width:48px;text-align:center;font-size:20px"></div>
+      <div><h1 class="h3">Confirme que é você</h1><p class="muted small" style="margin-top:6px">Digite o código de 6 dígitos enviado ao e-mail <b>m•••@padariasolnascente.example</b>.</p></div>
+      <div class="inline" style="gap:8px" role="group" aria-label="Código de 6 dígitos"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 1 de 6" autocomplete="one-time-code" value="4"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 2 de 6" value="8"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 3 de 6" value="1"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 4 de 6"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 5 de 6"><input class="inp" style="width:48px;text-align:center;font-size:20px" inputmode="numeric" maxlength="1" aria-label="Dígito 6 de 6"></div>
       <button class="btn btn-primary full" type="submit">Confirmar</button>
-      <p class="small muted">Não chegou? <a href="#">Reenviar em 0:42</a></p>
+      <p class="small muted">Não chegou? <a href="#" data-resend>Reenviar em 0:42</a></p>
     </form>
 
     <!-- erro -->
@@ -70,9 +72,21 @@
       <div><h1 class="h3">Entrar no portal do cliente</h1></div>
       <div class="banner warn" role="alert"><div class="inline"><i data-i="warn"></i><span>E-mail ou senha incorretos. Confira e tente de novo. Depois de 5 tentativas o acesso é bloqueado por 15 minutos.</span></div></div>
       <label class="field err">E-mail<input type="text" value="marina@padariasolnascente.example"><span class="errmsg">Não encontramos esse e-mail ou a senha não confere.</span></label>
-      <label class="field err">Senha<input type="password" value="erro"></label>
+      <label class="field err">Senha<input type="password" autocomplete="current-password"></label>
       <button class="btn btn-primary full" type="submit">Tentar de novo</button>
     </form>
+
+    <!-- link enviado -->
+    <div data-seg-panel="est:enviado" hidden class="stack" style="gap:18px">
+      <div><h1 class="h3">Confira o seu e-mail</h1><p class="muted small" style="margin-top:6px">Enviamos o link para <b>m•••@padariasolnascente.example</b>. Confira a caixa de entrada e o spam. O link vale por 30 minutos.</p></div>
+      <a class="small" href="#" data-seg-go="entrar">← Voltar para entrar</a>
+    </div>
+
+    <!-- bloqueado -->
+    <div data-seg-panel="est:bloqueado" hidden class="stack" style="gap:18px">
+      <div><h1 class="h3">Acesso bloqueado por 15 minutos</h1><p class="muted small" style="margin-top:6px">Depois de 5 tentativas, o acesso fica bloqueado por segurança. Tente de novo mais tarde ou recupere a senha.</p></div>
+      <button class="btn btn-secondary full" type="button" data-seg-go="esqueci">Recuperar a senha</button>
+    </div>
 
     <!-- convite expirado -->
     <div data-seg-panel="est:expirado" hidden class="stack" style="gap:18px">
@@ -81,10 +95,9 @@
     </div>
 
     <div class="states"><span class="state-cap">Ver outro estado desta tela</span>
-      <div class="seg" data-seg="est" id="estSeg"><button data-v="entrar" aria-pressed="true">Entrar</button><button data-v="primeiro">Primeiro acesso</button><button data-v="esqueci">Esqueci a senha</button><button data-v="dois">Código (2 etapas)</button><button data-v="erro">Erro</button><button data-v="expirado">Convite expirado</button></div>
+      <div class="seg" data-seg="est" id="estSeg" role="group" aria-label="Estados do login"><button data-v="entrar" aria-pressed="true">Entrar</button><button data-v="primeiro">Primeiro acesso</button><button data-v="esqueci">Esqueci a senha</button><button data-v="dois">Código (2 etapas)</button><button data-v="enviado">Link enviado</button><button data-v="erro">Erro</button><button data-v="bloqueado">Bloqueado</button><button data-v="expirado">Convite expirado</button></div>
     </div>
   </div>
-  <p class="caption muted">Endereço do portal em aberto: <code>app.</code> (recomendado) ou <code>/cliente</code> — decisão nº 1.</p>
 </section>
 <aside class="side-art" aria-hidden="true">
   <svg class="bgw" viewBox="0 0 100 100" preserveAspectRatio="none"><rect class="w1" x="0" y="0" width="100" height="100"/><rect class="w2" x="0" y="55" width="100" height="45"/></svg>
@@ -100,6 +113,7 @@
   function show(v) { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); document.querySelectorAll('[data-seg-panel]').forEach(p => p.hidden = p.dataset.segPanel !== 'est:' + v); }
   btns.forEach(b => b.onclick = () => show(b.dataset.v));
   document.querySelectorAll('[data-seg-go]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.segGo); });
+  document.querySelectorAll('[data-resend]').forEach(a => a.onclick = e => { e.preventDefault(); toast('Código reenviado (exemplo)'); });
   const q = new URLSearchParams(location.search).get('estado'); if (q) show(q);
 </script>
 </body>

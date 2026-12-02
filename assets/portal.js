@@ -5,15 +5,14 @@
   const B = document.body, shell = B.dataset.shell || 'portal', page = B.dataset.nav || B.dataset.page, crumb = B.dataset.crumb || '';
   const I = ic;
 
-  /* ---------- menus (o menu do portal é a proposta de 7 itens — decisão 18; mudar aqui muda em todas as telas) ---------- */
+  /* ---------- menus (o menu do portal tem 6 itens desde 2026-12-02: sem Mensagens, D-27; mudar aqui muda em todas as telas) ---------- */
   const PORTAL = [[null, [
     ['home', 'Visão geral', 'home', 'portal-dashboard.html'],
     ['programa', 'Meu programa', 'flag', 'portal-programa.html'],
     ['pendencias', 'Pendências', 'todo', 'portal-pendencias.html', '3'],
     ['resultados', 'Pesquisa e resultados', 'chart', 'portal-resultados.html'],
     ['plano', 'Plano de ação', 'list', 'portal-plano.html'],
-    ['documentos', 'Documentos e dossiê', 'file', 'portal-documentos.html', '1', 'soft'],
-    ['mensagens', 'Mensagens', 'chat', 'portal-mensagens.html', '1']
+    ['documentos', 'Documentos e dossiê', 'file', 'portal-documentos.html']
   ]]];
   const INTERNO = [
     ['Carteira', [
@@ -25,8 +24,7 @@
       ['pesquisa', 'Pesquisas e análise', 'chart', 'interno-pesquisa.html'],
       ['inventario', 'Inventário e plano', 'list', 'interno-inventario.html'],
       ['revisao', 'Revisão e assinatura', 'sig', 'interno-revisao.html', '5'],
-      ['documentos', 'Documentos', 'file', 'interno-documentos.html'],
-      ['mensagens', 'Mensagens', 'chat', 'interno-mensagens.html', '7', 'soft']]],
+      ['documentos', 'Documentos', 'file', 'interno-documentos.html']]],
     ['Gestão', [
       ['parceiros', 'Parceiros', 'users', 'interno-parceiros.html'],
       ['usuarios', 'Usuários e permissões', 'lock', 'interno-usuarios.html'],
@@ -42,8 +40,8 @@
   } : {
     groups: PORTAL, home: 'portal-dashboard.html', prefix: 'Portal', chip: 'Dados de exemplo — empresa fictícia',
     user: ['MC', 'Marina Costa', 'Padaria Sol Nascente'], search: 'Buscar documento ou etapa',
-    notes: [['Inventário enviado para revisão', 'Hoje, 09:12'], ['Nova pendência: divulgar a pesquisa', 'Ontem, 16:40'], ['Pesquisa atingiu 62% de adesão', '13/11', 1]],
-    menu: [['building', 'Minha empresa e usuários', 'portal-empresa.html'], ['lock', 'Conta e privacidade', 'portal-conta.html'], ['bell', 'Notificações e preferências', 'portal-notificacoes.html'], ['help', 'Ajuda', 'portal-ajuda.html'], ['out', 'Sair', 'portal-login.html']]
+    notes: [['Inventário enviado para revisão', 'Hoje, 09:12'], ['Nova pendência: lembrete final da pesquisa', 'Ontem, 16:40 · prazo 20/11'], ['Pesquisa atingiu 62% de adesão', '13/11', 1]],
+    menu: [['building', 'Minha empresa e usuários', 'portal-empresa.html'], ['lock', 'Conta e privacidade', 'portal-conta.html'], ['bell', 'Notificações', 'portal-notificacoes.html'], ['help', 'Ajuda', 'portal-ajuda.html'], ['out', 'Sair', 'portal-login.html']]
   };
   B.classList.add(shell);
 
@@ -61,12 +59,12 @@
   const top = `<header class="top">
     <div class="inline"><button class="iconbtn menubtn" id="menubtn" type="button" aria-label="Abrir menu" aria-controls="side" aria-expanded="false">${I('menu')}</button><p class="crumb">${C.prefix} · <b>${crumb}</b></p></div>
     <div class="top-r">
-      <label class="search">${I('search', 's')}<span>${C.search}</span></label>
+      ${shell === 'interno' ? `<label class="search">${I('search', 's')}<span>${C.search}</span></label>` : ''}
       <button class="iconbtn" id="bell" type="button" aria-label="Notificações — ${C.notes.filter(n => !n[2]).length} novas" aria-expanded="false">${I('bell')}<i></i></button>
       <span class="avatar" aria-hidden="true">${C.user[0]}</span>
       <div class="pop" id="pop" role="region" aria-label="Notificações"><h3>Notificações</h3>
         ${C.notes.map(([t, s, r]) => `<a href="${shell === 'interno' ? '#' : 'portal-notificacoes.html'}" class="${r ? 'read' : ''}"><i></i><div>${t}<span>${s}</span></div></a>`).join('')}
-        <a class="all" href="${shell === 'interno' ? '#' : 'portal-notificacoes.html'}">Ver todas e preferências</a></div>
+        <a class="all" href="${shell === 'interno' ? '#' : 'portal-notificacoes.html'}">${shell === 'interno' ? 'Ver todas e preferências' : 'Ver todas'}</a></div>
     </div></header>`;
   const app = document.querySelector('.app');
   app.insertAdjacentHTML('afterbegin', side);
@@ -74,7 +72,7 @@
   main.insertAdjacentHTML('afterbegin', top);
   const m = main.querySelector('main');
   if (m && !B.hasAttribute('data-nochip')) m.insertAdjacentHTML('afterbegin', `<span class="chip warn sample">${C.chip}</span>`);
-  if (m) m.insertAdjacentHTML('beforeend', `<p class="foot">${shell === 'interno' ? 'Painel interno — protótipo visual com dados fictícios. Nada aqui é publicável.' : 'Insumo técnico — não é laudo. Documentos assinados por quem responde tecnicamente. Dados desta tela são exemplos de protótipo.'}</p>`);
+  if (m) m.insertAdjacentHTML('beforeend', `<p class="foot">${shell === 'interno' ? 'Painel interno — protótipo visual com dados fictícios. Nada aqui é publicável.' : 'Insumo técnico, não é laudo. Documentos assinados por quem responde tecnicamente. Dados de exemplo.'}</p>`);
   document.body.insertAdjacentHTML('beforeend', '<div class="scrim" id="scrim"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>');
 
   /* ---------- notificações, menu do usuário, menu no celular ---------- */
@@ -83,21 +81,38 @@
   const closeMenus = () => { pop.classList.remove('on'); bell.setAttribute('aria-expanded', false); um.classList.remove('on'); ub.setAttribute('aria-expanded', false); };
   bell.addEventListener('click', e => { e.stopPropagation(); const on = !pop.classList.contains('on'); closeMenus(); pop.classList.toggle('on', on); bell.setAttribute('aria-expanded', on); });
   ub.addEventListener('click', e => { e.stopPropagation(); const on = !um.classList.contains('on'); closeMenus(); um.classList.toggle('on', on); ub.setAttribute('aria-expanded', on); });
-  mb.addEventListener('click', e => { e.stopPropagation(); const on = !sd.classList.contains('open'); sd.classList.toggle('open', on); sc.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); });
+  /* menu lateral no celular: foco entra no primeiro link ao abrir e volta ao botão ao fechar */
+  mb.addEventListener('click', e => { e.stopPropagation(); const on = !sd.classList.contains('open'); sd.classList.toggle('open', on); sc.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); if (on) { const a = $('.nav a', sd); if (a) setTimeout(() => a.focus(), 30); } });
   document.addEventListener('click', e => { if (!pop.contains(e.target)) closeMenus(); });
 
-  /* ---------- gaveta / modal / toast ---------- */
-  function closeAll() { $$('.drawer.on, .modal.on').forEach(d => d.classList.remove('on')); sd.classList.remove('open'); sc.classList.remove('on'); mb.setAttribute('aria-expanded', false); closeMenus(); }
+  /* ---------- gaveta / modal / toast (foco: entra no diálogo, Tab fica dentro, Esc fecha e o foco volta ao gatilho) ---------- */
+  let lastTrigger = null;
+  $$('.drawer, .modal').filter(d => !d.hasAttribute('data-static')).forEach(d => { if (!d.hasAttribute('role')) d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); const h = $('h2, h3', d); if (h) { if (!h.id) h.id = (d.id || 'dlg') + '-t'; d.setAttribute('aria-labelledby', h.id); } });
+  const FOC = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+  function closeAll(restore) {
+    const OPEN = '.drawer.on:not([data-static]), .modal.on:not([data-static])';
+    const sideWasOpen = sd.classList.contains('open');
+    const wasOpen = $$(OPEN).length > 0 || sideWasOpen;
+    const menuOpen = pop.classList.contains('on') || um.classList.contains('on');
+    $$(OPEN).forEach(d => d.classList.remove('on')); sd.classList.remove('open'); sc.classList.remove('on'); mb.setAttribute('aria-expanded', false); closeMenus();
+    if (restore !== false && sideWasOpen && !$$(OPEN).length) { try { mb.focus(); } catch (e) {} }
+    else if (restore !== false && wasOpen && lastTrigger && document.contains(lastTrigger)) { try { lastTrigger.focus(); } catch (e) {} }
+    else if (restore !== false && menuOpen && !wasOpen) { try { (document.activeElement && document.activeElement.closest('#pop') ? bell : ub).focus(); } catch (e) {} }
+  }
   let tt; window.toast = msg => { const t = $('#toast'); t.innerHTML = I('check') + msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+  window.portalCloseAll = closeAll;
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]');
-    if (o) { e.preventDefault(); closeAll(); const d = document.getElementById(o.dataset.open); if (d) { d.classList.add('on'); sc.classList.add('on'); } return; }
+    if (o) { e.preventDefault(); closeAll(false); const d = document.getElementById(o.dataset.open); if (d) { lastTrigger = o; d.classList.add('on'); sc.classList.add('on'); const f = $('[data-close]', d) || $(FOC, d); if (f) setTimeout(() => f.focus(), 30); } return; }
     if (e.target.closest('[data-close]') || e.target === sc) { closeAll(); }
     const t = e.target.closest('[data-toast]'); if (t) { e.preventDefault(); if (t.dataset.close !== undefined) closeAll(); toast(t.dataset.toast); }
     const ck = e.target.closest('.ck[role=checkbox]'); if (ck) ck.setAttribute('aria-checked', ck.getAttribute('aria-checked') !== 'true');
     const pr = e.target.closest('.pillrow button'); if (pr) { $$('button', pr.parentElement).forEach(b => b.setAttribute('aria-pressed', b === pr)); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeAll(); return; }
+    if (e.key === 'Tab') { const d = $('.drawer.on:not([data-static]), .modal.on:not([data-static])'); if (!d) return; const f = $$(FOC, d).filter(x => x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } else if (!d.contains(document.activeElement)) { e.preventDefault(); a.focus(); } }
+  });
 
   /* ---------- abas ARIA ---------- */
   $$('[data-tabs]').forEach(w => {
@@ -111,6 +126,7 @@
     tabs.forEach((t, i) => { t.addEventListener('click', () => go(i)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go((i + 1) % tabs.length, true); if (e.key === 'ArrowLeft') go((i - 1 + tabs.length) % tabs.length, true); }); });
     const start = tabs.findIndex(t => '#' + t.dataset.tab === location.hash); go(start >= 0 ? start : 0);
   });
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go-tab]'); if (!g) return; const t = $(`[role=tab][data-tab="${g.dataset.goTab}"]`); if (t) { t.click(); t.focus(); } });
   /* ---------- segmentos: <div class="seg" data-seg="grupo"><button data-v="a">…</button></div> + <div data-seg-panel="grupo:a"> ---------- */
   $$('[data-seg]').forEach(s => {
     const g = s.dataset.seg, btns = $$('button', s);
@@ -119,5 +135,36 @@
     const init = btns.find(b => b.getAttribute('aria-pressed') === 'true') || btns[0]; show(init.dataset.v);
   });
   $$('[data-copy]').forEach(b => b.addEventListener('click', () => { try { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy); } catch (e) {} toast('Copiado'); }));
+
+  /* ---------- filtros, busca, contagem, vazio e "ver mais" (grupo g) ----------
+     filtro:   <div class="pillrow" data-filter="g"><button data-f="a">…</button></div>   (data-f="all" mostra tudo)
+     linhas:   <… data-fr="g" data-st="a b">  (data-extra: só aparece depois de [data-more="g"])
+     busca:    <input data-search="g">      contagem: <b data-count="g:valor">      vazio: <div data-empty="g" hidden> */
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const groups = new Set([...$$('[data-filter]').map(x => x.dataset.filter), ...$$('[data-search]').map(x => x.dataset.search), ...$$('[data-more]').map(x => x.dataset.more)]);
+  groups.forEach(g => {
+    const f = $(`[data-filter="${g}"]`), inp = $(`[data-search="${g}"]`), more = $(`[data-more="${g}"]`), empty = $(`[data-empty="${g}"]`);
+    const rows = () => $$(`[data-fr="${g}"]`);
+    let cur = f ? ((f.querySelector('button[aria-pressed=true]') || f.querySelector('button')).dataset.f || 'all') : 'all', moreOn = !more;
+    const has = (r, v) => v === 'all' || (r.dataset.st || '').split(/\s+/).includes(v);
+    const base = r => (moreOn || r.dataset.extra === undefined) && r.dataset.off === undefined;   /* data-off: linha fora do estado simulado */
+    function apply() {
+      const q = norm(inp ? inp.value.trim() : ''); let n = 0;
+      rows().forEach(r => { const ok = base(r) && has(r, cur) && (!q || norm(r.textContent).includes(q)); r.hidden = !ok; if (ok) n++; });
+      $$(`[data-count^="${g}:"]`).forEach(c => { const v = c.dataset.count.split(':')[1]; c.textContent = rows().filter(r => base(r) && has(r, v)).length; });
+      $$(`[data-n="${g}"]`).forEach(c => c.textContent = n);
+      if (empty) empty.hidden = n > 0;
+    }
+    if (f) $$('button', f).forEach(b => b.addEventListener('click', () => { cur = b.dataset.f || 'all'; apply(); }));
+    if (inp) { inp.addEventListener('input', apply); if (inp.form) inp.form.addEventListener('submit', e => e.preventDefault()); }
+    if (more) more.addEventListener('click', e => { e.preventDefault(); moreOn = true; more.hidden = true; apply(); });
+    window['portalApply_' + g] = apply;
+    window['portalFilter_' + g] = v => { cur = v; if (f) $$('button', f).forEach(b => b.setAttribute('aria-pressed', (b.dataset.f || 'all') === v)); apply(); };
+    apply();
+  });
+
+  /* etapas compactas (≤1100px): a etapa atual aparece na janela da linha rolável */
+  window.portalCenterStep = () => { const s = $('.steps .step.now') || $('.steps .step:not(.done)'); if (s && s.parentElement.scrollWidth > s.parentElement.clientWidth) s.parentElement.scrollLeft = Math.max(0, s.offsetLeft - 12); };
+  window.portalCenterStep();
   expandIcons();
 })();
