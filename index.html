@@ -53,8 +53,10 @@
     ['Painel interno', 'Equipe Lastra e parceiros', [
       ['A00','Entrar','interno-login.html',''],['A01','Visão geral da carteira','interno-carteira.html',''],['A02','Clientes','interno-clientes.html',''],['A03','Ficha do cliente','interno-cliente.html','Sete abas'],['A04','Novo cliente e enquadramento','interno-novo-cliente.html',''],
       ['A05','Leads','interno-leads.html','Funil em colunas'],['A06','Gestão do ciclo','interno-ciclo.html',''],['A07–A08','Pesquisa e análise','interno-pesquisa.html','Coleta e leitura agregada'],['A09','Inventário e plano','interno-inventario.html',''],
-      ['A10','Revisão e assinatura','interno-revisao.html',''],['A11','Documentos','interno-documentos.html',''],['A13','Parceiros','interno-parceiros.html',''],
-      ['A14','Usuários e permissões','interno-usuarios.html',''],['A15','Cobrança e contratos','interno-cobranca.html',''],['A16','Auditoria','interno-auditoria.html',''],['A17–A18','Modelos e regras normativas','interno-config.html','']]]
+      ['A10','Revisão e assinatura','interno-revisao.html',''],['A11','Documentos','interno-documentos.html',''],['A13','Banca e parceiros','interno-parceiros.html','Psicólogo, RT e advogado da Lastra'],
+      ['A14','Usuários e perfis','interno-usuarios.html','Seis perfis; chave Ver como'],['A15','Financeiro','interno-cobranca.html','Recebimentos, repasses, margem'],['A16','Auditoria','interno-auditoria.html',''],['A17–A18','Modelos e regras normativas','interno-config.html',''],
+      ['A19','Meu trabalho (RT, psicólogo, advogado)','interno-meu-trabalho.html','Abre conforme o perfil'],['A20','Provas, pendências e pedidos','interno-acompanhamento.html',''],['A21','Escuta e devolutiva','interno-escuta.html','Registros, devolutiva, comunicado'],
+      ['A22','Relatório psicossocial','interno-relatorio.html','Só o perfil Psicólogo'],['A23','Jurídico','interno-juridico.html','Contrato, DPA, dossiê, parecer'],['A24','Propostas','interno-propostas.html','Faixas, pagamento, capacidade']]]
   ];
   document.getElementById('out').innerHTML = G.map(([t, s, items]) => `<section><h2 class="h3">${t}<small>${s}</small></h2><div class="grid" style="margin-top:16px">${items.map(([id, n, h, d]) => `<a class="c" href="${h}"><span class="id">${id}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</a>`).join('')}</div></section>`).join('');
   document.getElementById('tema').onclick = () => { const r = document.documentElement, n = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('lastra-tema', n); } catch (e) {} };

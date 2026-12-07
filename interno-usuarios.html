@@ -8,22 +8,32 @@
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
 <style> .perm td, .perm th { text-align:center; } .perm td:first-child, .perm th:first-child { text-align:left; } </style>
 </head>
-<body data-shell="interno" data-page="usuarios" data-crumb="Usuários e permissões">
+<body data-shell="interno" data-perfis="admin" data-page="usuarios" data-crumb="Usuários e perfis">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Usuários e permissões</h1><p>Quem entra no painel interno e o que cada papel pode fazer.</p></div><button class="btn btn-primary" data-toast="Convite enviado (exemplo)"><i data-i="plus"></i> Convidar usuário</button></section>
+  <section class="head"><div><h1 class="h2">Usuários e perfis</h1><p>Quem entra no painel interno e com qual perfil. Cada perfil tem menu, tela inicial e permissões próprios.</p></div><button class="btn btn-primary" data-toast="Convite enviado (exemplo)"><i data-i="plus"></i> Convidar usuário</button></section>
   <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Pessoa</th><th>Papel</th><th>Verificação em 2 etapas</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>
     <tr><td><b>Ana Ribeiro</b><span class="muted-s" style="display:block">ana@lastra.example</span></td><td>Operação</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
     <tr><td><b>Bruno Lima</b><span class="muted-s" style="display:block">bruno@lastra.example</span></td><td>Comercial</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>Sócio administrador</b><span class="muted-s" style="display:block">socio@lastra.example</span></td><td>Administrador</td><td><span class="chip ok">Ativa</span></td><td>há 3 dias</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>RT 1</b><span class="muted-s" style="display:block">rt1@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip warn">Pendente</span></td><td>—</td><td><span class="chip info">Convite enviado</span></td></tr></tbody></table></div></div>
-  <section class="card"><h2>Matriz de papéis</h2><div class="scroll-x"><table class="t pad perm"><thead><tr><th>Ação</th><th>Admin</th><th>Operação</th><th>Comercial</th><th>RT</th><th>Psicólogo</th></tr></thead><tbody>
-    <tr><td>Ver carteira e clientes</td><td>✓</td><td>✓</td><td>✓</td><td>só os seus</td><td>só os seus</td></tr>
-    <tr><td>Editar inventário</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr>
-    <tr><td>Ler análise agregada</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td></tr>
-    <tr><td>Registros individuais (decisão nº 6)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>a decidir</td></tr>
-    <tr><td>Assinar documentos</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
-    <tr><td>Cobrança e contratos</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
-    <tr><td>Ver auditoria</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></section>
+    <tr><td><b>Sócio administrador</b><span class="muted-s" style="display:block">socio@lastra.example</span></td><td>Administração</td><td><span class="chip ok">Ativa</span></td><td>há 3 dias</td><td><span class="chip ok">Ativo</span></td></tr>
+    <tr><td><b>RT 1</b><span class="muted-s" style="display:block">rt1@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
+    <tr><td><b>Psicólogo 2</b><span class="muted-s" style="display:block">psi2@parceiro.example</span></td><td>Psicólogo</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
+    <tr><td><b>Advogado da Lastra</b><span class="muted-s" style="display:block">juridico@lastra.example</span></td><td>Advogado</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td></tr>
+    <tr><td><b>RT 2</b><span class="muted-s" style="display:block">rt2@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip warn">Pendente</span></td><td>—</td><td><span class="chip info">Convite enviado</span></td></tr></tbody></table></div></div>
+  <section class="card"><h2>Perfis e permissões</h2><div class="scroll-x"><table class="t pad perm"><thead><tr><th>Ação</th><th>Administração</th><th>Operação</th><th>Comercial</th><th>RT</th><th>Psicólogo</th><th>Advogado</th></tr></thead><tbody>
+    <tr><td>Tela inicial</td><td>Carteira</td><td>Carteira</td><td>Leads</td><td>Meu trabalho</td><td>Meu trabalho</td><td>Meu trabalho</td></tr>
+    <tr><td>Ver clientes</td><td>✓</td><td>✓</td><td>✓</td><td>só os seus</td><td>só os seus</td><td>todos</td></tr>
+    <tr><td>Leads e propostas</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>revisa cláusulas</td></tr>
+    <tr><td>Ciclos, provas, pendências e pedidos</td><td>✓</td><td>✓</td><td>—</td><td>provas técnicas</td><td>—</td><td>—</td></tr>
+    <tr><td>Escuta e devolutiva</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
+    <tr><td>Ler análise agregada</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
+    <tr><td>Respostas abertas e relatório psicossocial</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr>
+    <tr><td>Registros individuais (decisão nº 6)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>a decidir</td><td>—</td></tr>
+    <tr><td>Editar inventário e plano</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>comenta</td><td>—</td></tr>
+    <tr><td>Contrato, termo de dados e revisão do dossiê</td><td>lê</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+    <tr><td>Assinar documentos</td><td>—</td><td>—</td><td>—</td><td>enquadramento, PGR, AEP, inventário</td><td>relatório psicossocial</td><td>parecer</td></tr>
+    <tr><td>Financeiro</td><td>✓ com repasses e margem</td><td>—</td><td>recebimentos</td><td>seus honorários</td><td>seus honorários</td><td>seus honorários</td></tr>
+    <tr><td>Usuários, auditoria e banca</td><td>✓</td><td>banca (leitura)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+    <p class="small muted" style="margin-top:12px">No protótipo, a chave "Ver como", no fim do menu lateral, troca o perfil e mostra o que cada um vê.</p></section>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
 </body>

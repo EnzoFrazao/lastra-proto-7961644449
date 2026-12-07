@@ -14,14 +14,15 @@
 </style>
 </head>
 <body>
-<form class="box" onsubmit="event.preventDefault();location.href='interno-carteira.html'">
+<form class="box" onsubmit="event.preventDefault();var v=document.getElementById('lp').value;try{localStorage.setItem('lastra-perfil',v)}catch(e){};location.href=({rt:1,psicologo:1,advogado:1})[v]?'interno-meu-trabalho.html':(v==='comercial'?'interno-leads.html':'interno-carteira.html')">
   <div class="inline" style="justify-content:space-between"><span class="logo" data-logo="horizontal" style="height:28px"></span><span class="env">Painel interno</span></div>
   <div><h1 class="h3">Entrar na operação</h1><p class="small muted" style="margin-top:6px">Acesso da equipe Lastra e dos parceiros habilitados. Todo acesso a dados fica registrado.</p></div>
   <label class="field">E-mail<input type="text" value="ana@lastra.example"></label>
   <label class="field">Senha<input type="password" value="exemplo-123"></label>
   <label class="field">Código de verificação<input type="text" value="482 913"><span class="hint">Obrigatório no painel interno: protege dados de todos os clientes.</span></label>
+  <label class="field">Entrar como <span class="hint" style="display:inline">(só no protótipo: no sistema o perfil vem da conta)</span><select id="lp"><option value="operacao">Operação · Ana Ribeiro</option><option value="admin">Administração · sócio</option><option value="comercial">Comercial · Bruno Lima</option><option value="rt">Responsável técnico · RT 1</option><option value="psicologo">Psicólogo · Psicólogo 2</option><option value="advogado">Advogado da Lastra</option></select></label>
   <button class="btn btn-primary full" type="submit">Entrar <i data-i="arrow"></i></button>
-  <p class="caption muted">Parceiros (responsável técnico, psicólogo) entram aqui se a decisão nº 4 for liberar o painel a eles; senão, só a equipe Lastra. <a href="portal-login.html">É cliente? Entre no portal.</a></p>
+  <p class="caption muted">Equipe Lastra e banca (responsável técnico, psicólogo, advogado) entram aqui, cada um com o próprio perfil. <a href="portal-login.html">É cliente? Entre no portal.</a></p>
 </form>
 <script src="assets/icons.js"></script><script src="assets/logo.js"></script>
 </body>

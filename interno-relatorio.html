@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Painel interno · Relatório psicossocial (A22) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<style> .ans { padding:16px 24px; border-top:1px solid var(--line); display:grid; gap:10px; } .ans:first-child { border-top:0; } .ans q { font-size:14px; line-height:1.55; } .ans .inline { flex-wrap:wrap; } mark.oc { background:var(--bg-surface-strong); color:var(--fg-2); padding:0 4px; border-radius:4px; font-size:12px; } </style>
+</head>
+<body data-shell="interno" data-page="relatorio" data-crumb="Relatório psicossocial" data-perfis="psicologo">
+<div class="app"><div class="app-main"><main>
+  <section class="head"><div><h1 class="h2">Relatório psicossocial</h1><p>Onde o psicólogo escreve a leitura técnica, revisa as respostas abertas e cuida do instrumento. Só o perfil Psicólogo entra aqui.</p></div>
+    <label class="field" style="min-width:260px">Cliente<select><option>Padaria Sol Nascente</option><option>Oficina Rota 135</option></select></label></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="leitura">Leitura técnica</button><button role="tab" data-tab="abertas">Respostas abertas · 12</button><button role="tab" data-tab="instrumento">Instrumento</button></div>
+
+    <section role="tabpanel">
+      <div class="cols">
+        <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Padaria Sol Nascente · ciclo 1</span><h2 style="margin-top:4px">Relatório psicossocial v0.1</h2></div><span class="chip">Rascunho</span></div>
+          <div class="editor" contenteditable="true" aria-label="Texto do relatório (exemplo)">
+            <h3>1. Método</h3><p>Questionário v1.2 (referência publicada), aplicado de 07/11 a 30/11/2026, anônimo e voluntário. 31 respostas de 50 empregados (62%). Escuta complementar: entrevista com a direção, consulta aos trabalhadores, observação da Produção e grupo de conversa no Atendimento.</p>
+            <h3>2. Leitura por fator</h3><p><b>Demandas do trabalho (70, acima do limite de atenção).</b> Mais alto na Produção (78), concentrado nos picos de sexta e sábado. A observação confirma ritmo sem pausa nesses dias.</p><p><b>Mudanças no trabalho (60, no limite).</b> Trocas de cardápio comunicadas no mesmo dia aparecem no grupo de conversa e nas respostas abertas.</p>
+            <h3>3. Limitações</h3><p>Entrega e Administrativo têm menos de 5 respostas cada e foram lidos em conjunto (7). A leitura vale para a organização do trabalho, não para pessoas.</p>
+            <h3>4. Recomendações à organização do trabalho</h3><p>Rever a escala dos picos; avisar mudanças com antecedência; descrever as funções do Atendimento.</p>
+            <h3>5. O que este relatório não é</h3><p>Não é laudo, não avalia nem diagnostica ninguém e não afirma conformidade. É insumo técnico para o inventário de riscos.</p></div>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Rascunho salvo (exemplo)">Salvar rascunho</button><a class="btn btn-primary" href="interno-revisao.html">Enviar para revisão e assinatura</a></div></article>
+        <aside class="stack">
+          <article class="card stack-s"><h2>Antes de assinar</h2>
+            <label class="check"><input type="checkbox" checked> Nenhuma pessoa identificável, nem por função única</label>
+            <label class="check"><input type="checkbox" checked> Nenhum recorte com menos de 5 respostas</label>
+            <label class="check"><input type="checkbox" checked> Sem diagnóstico e sem termo clínico</label>
+            <label class="check"><input type="checkbox" checked> Instrumento fora da lista de uso privativo do CFP</label>
+            <label class="check"><input type="checkbox"> Respostas abertas resumidas por tema</label>
+            <label class="check"><input type="checkbox"> Limitações escritas (adesão, grupos agrupados)</label></article>
+          <article class="card"><h2>Base da leitura</h2><p class="small">Mapa de calor, adesão e ressalvas estão em Pesquisas e análise.</p><a class="btn btn-secondary btn-sm" href="interno-pesquisa.html#analise" style="margin-top:10px">Abrir análise agregada</a></article>
+        </aside>
+      </div>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <div class="note"><i data-i="lock"></i><span>Só você lê estas respostas. Nomes, telefones e apelidos saem ocultos de forma automática; ainda assim, confira. Nenhum trecho vai ao cliente: no relatório entram só os temas.</span></div>
+      <article class="card flat">
+        <div class="ans"><q>Na sexta e no sábado a gente não para nem pra beber água, e se reclama ouve que tem fila de gente querendo a vaga.</q><div class="inline"><label class="field" style="min-width:200px">Fator<select><option>Demandas do trabalho</option><option>Apoio da liderança</option></select></label><div class="seg" data-seg="a1"><button data-v="usar" aria-pressed="true">Entra no resumo</button><button data-v="nao">Não usar</button></div></div></div>
+        <div class="ans"><q>O cardápio muda de manhã e ninguém avisa, aí a <mark class="oc">[nome oculto]</mark> tem que refazer tudo correndo.</q><div class="inline"><label class="field" style="min-width:200px">Fator<select><option>Mudanças no trabalho</option></select></label><div class="seg" data-seg="a2"><button data-v="usar" aria-pressed="true">Entra no resumo</button><button data-v="nao">Não usar</button></div></div></div>
+        <div class="ans"><q>Já ouvi gritos com colega na frente de cliente mais de uma vez.</q><div class="inline"><label class="field" style="min-width:200px">Fator<select><option>Relacionamentos</option></select></label><div class="seg" data-seg="a3"><button data-v="usar">Entra no resumo</button><button data-v="nao">Não usar</button><button data-v="sinal" aria-pressed="true">Sinal de atenção</button></div></div>
+          <div class="note warn"><i data-i="warn"></i><span>A pesquisa não é canal de denúncia. No relatório e na devolutiva, recomende à empresa reforçar o canal próprio e as regras de conduta, sem citar o caso.</span></div></div>
+      </article>
+      <article class="card stack"><h2>Resumo por tema</h2><label class="field">Texto que entra no relatório<textarea rows="3">Ritmo sem pausa nos picos de fim de semana (Produção); mudanças de cardápio sem aviso; relatos de tratamento desrespeitoso em momentos de pico.</textarea></label><div class="form-actions"><button class="btn btn-primary" data-toast="Resumo levado à leitura técnica (exemplo)">Levar ao relatório</button></div></article>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <div class="cols even">
+        <article class="card"><h2>Instrumento vigente · v1.2</h2><dl class="kv" style="grid-template-columns:1fr 1fr;margin-top:12px"><div><span>Fatores</span><b>6</b></div><div><span>Itens</span><b>24, escala de 1 a 5</b></div><div><span>Referência</span><b>Publicada (exemplo)</b></div><div><span>Uso privativo do CFP</span><b>Não está na lista</b></div><div><span>Piso por recorte</span><b>5 respostas</b></div><div><span>Limite de atenção</span><b>Índice 60 de 100</b></div></dl>
+          <div class="note" style="margin-top:12px"><i data-i="info"></i><span>O psicólogo valida o instrumento e a lógica de agregação. Coletas abertas seguem na versão em que começaram.</span></div></article>
+        <article class="card stack"><div class="card-head" style="padding:0"><h2>Proposta v1.3</h2><span class="chip warn">Para validar</span></div>
+          <div class="small"><p><b>Item 21</b> (Mudanças): "Sou avisado com antecedência quando o trabalho muda" → "Fico sabendo das mudanças no trabalho com tempo para me organizar".</p><p style="margin-top:8px"><b>Item 23</b> (Mudanças): redação mais curta para leitura no celular.</p></div>
+          <label class="field">Parecer do psicólogo<textarea rows="2" placeholder="Por que aprova ou não"></textarea></label>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvida com comentário (exemplo)">Pedir ajuste</button><button class="btn btn-primary" data-toast="v1.3 aprovada para as próximas coletas (exemplo)">Aprovar v1.3</button></div></article>
+      </div>
+    </section>
+  </div>
+</main></div></div>
+<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+</body>
+</html>

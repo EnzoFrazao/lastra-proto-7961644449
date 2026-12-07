@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Painel interno · Propostas (A24) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+</head>
+<body data-shell="interno" data-page="propostas" data-crumb="Propostas" data-perfis="admin comercial">
+<div class="app"><div class="app-main"><main>
+  <section class="head"><div><h1 class="h2">Propostas</h1><p>Do enquadramento à assinatura: a proposta sai da faixa de porte, o cliente aceita, o contrato e o termo de dados seguem revisados pelo advogado da Lastra, e só então a banca é alocada.</p></div><button class="btn btn-primary" data-open="dpr"><i data-i="plus"></i> Nova proposta</button></section>
+  <section class="kpis"><article class="card kpi"><span class="label">Propostas abertas</span><p class="v num">2</p><p>1 visualizada hoje</p></article><article class="card kpi"><span class="label">Capacidade da banca</span><p class="v num">12/18</p><p>clientes ativos ao mesmo tempo</p></article><article class="card kpi"><span class="label">Fila de espera</span><p class="v num">0</p><p>ninguém aguardando banca</p></article></section>
+
+  <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Empresa</th><th>Porte</th><th>Caminho</th><th>Pagamento</th><th>Situação</th><th>Validade</th></tr></thead><tbody>
+    <tr><td><b>Ótica Central</b><span class="muted-s" style="display:block">indicação de contador</span></td><td>31 CLT · faixa 20–49</td><td>PGR provável</td><td>À vista</td><td><span class="chip info">Visualizada hoje</span> <span class="chip warn">cláusula com o jurídico</span></td><td>10/12</td></tr>
+    <tr><td><b>Casa do Açaí</b><span class="muted-s" style="display:block">WhatsApp</span></td><td>12 CLT · faixa 10–19</td><td>AEP provável</td><td>Parcelado 10×</td><td><span class="chip">Rascunho</span></td><td>—</td></tr>
+    <tr><td><b>Mercadinho Bom Preço</b></td><td>17 CLT · faixa 10–19</td><td>AEP</td><td>Parcelado 12×</td><td><span class="chip ok">Aceita · contrato assinado</span></td><td>—</td></tr>
+    <tr><td><b>Mercado do Bairro</b></td><td>24 CLT · faixa 20–49</td><td>PGR provável</td><td>—</td><td><span class="chip">Recusada · preço</span></td><td>—</td></tr></tbody></table></div></div>
+
+  <div class="cols even">
+    <article class="card"><h2>Depois do aceite</h2><div class="tl" style="margin-top:8px"><div class="tl-i"><span class="p dark"></span><div><b>Contrato e termo de dados (DPA)</b><span>Gerados do modelo; o advogado da Lastra revisa qualquer cláusula fora do padrão</span></div></div><div class="tl-i"><span class="p"></span><div><b>Assinatura eletrônica das partes</b><span>Entra no dossiê como o registro nº 1</span></div></div><div class="tl-i"><span class="p"></span><div><b>Alocação da banca</b><span>Psicólogo e RT com folga na capacidade combinada</span></div></div><div class="tl-i"><span class="p"></span><div><b>Convite ao portal</b><span>A sócia-administradora define a senha e começa o mês 1</span></div></div></div></article>
+    <article class="card"><h2>Carga da banca</h2><dl class="kv" style="grid-template-columns:1fr 1fr;margin-top:12px"><div><span>Psicólogo 1</span><b>10/10 · no limite</b></div><div><span>Psicólogo 2</span><b>3/10</b></div><div><span>RT 1</span><b>8/10</b></div><div><span>RT 2</span><b>4/8</b></div></dl>
+      <div class="note" style="margin-top:12px"><i data-i="info"></i><span>Acima de 18 clientes ativos, o novo cliente espera na fila ou a venda é recusada. Teto e carga são valores de exemplo, a confirmar com a banca.</span></div></article>
+  </div>
+</main></div></div>
+
+<aside class="drawer" id="dpr" aria-label="Nova proposta"><div class="drawer-h"><div><span class="label muted">Valores sugeridos, a validar</span><h2 class="h4" style="margin-top:4px">Nova proposta</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><div class="grid2"><label class="field">Empresa<select><option>Casa do Açaí</option><option>Studio Aurora (renovação)</option></select></label><label class="field">Empregados CLT<input type="number" value="12"></label>
+    <label class="field">Caminho<select><option>AEP (enquadramento estimado)</option><option>PGR completo</option></select></label><label class="field">Faixa<input type="text" value="10 a 19 CLT · ciclo anual" readonly></label></div>
+    <div class="note"><i data-i="info"></i><span>Inclui: coleta anônima, piso de 5, inventário no formato do PGR, plano de ação, leitura técnica assinada por psicólogo, revisão jurídica do dossiê, uma devolutiva e o painel por 12 meses. Preço da faixa: valor de exemplo (decisão nº 7).</span></div>
+    <fieldset class="stack-s" style="border:0;padding:0;margin:0"><legend class="label muted">Opcionais</legend>
+      <label class="check"><input type="checkbox"> Treinamento de lideranças</label><label class="check"><input type="checkbox"> Apoio ao canal de denúncia e às regras de conduta (Lei 14.457)</label><label class="check"><input type="checkbox"> Apoio à AEP da NR-17</label><label class="check"><input type="checkbox"> Devolutiva extra</label><label class="check"><input type="checkbox"> Reavaliação antecipada</label></fieldset>
+    <div class="grid2"><label class="field">Forma de pagamento<select><option>Parcelado (até 12×, boleto ou Pix)</option><option>À vista (Pix ou boleto)</option></select></label><label class="field">Validade<select><option>30 dias</option><option>15 dias</option></select></label></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-secondary" data-toast="Rascunho salvo (exemplo)" data-close>Salvar rascunho</button><button class="btn btn-primary" data-toast="Proposta enviada por e-mail com link de aceite (exemplo)" data-close>Enviar ao cliente</button></div></aside>
+<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+</body>
+</html>

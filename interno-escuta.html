@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Painel interno · Escuta e devolutiva (A21) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+</head>
+<body data-shell="interno" data-page="escuta" data-crumb="Escuta e devolutiva" data-perfis="admin operacao rt psicologo">
+<div class="app"><div class="app-main"><main>
+  <section class="head"><div><h1 class="h2">Escuta e devolutiva</h1><p>A prova de que os trabalhadores foram ouvidos além do questionário, a reunião de devolutiva com a liderança e o comunicado que a empresa assina.</p></div>
+    <label class="field" style="min-width:260px">Cliente<select><option>Todos os clientes</option><option>Padaria Sol Nascente</option><option>Clínica Vida Plena</option><option>Oficina Rota 135</option></select></label></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="registros">Registros de escuta</button><button role="tab" data-tab="devolutiva">Devolutiva</button><button role="tab" data-tab="comunicado" data-so="admin operacao">Comunicado aos trabalhadores</button></div>
+
+    <section role="tabpanel">
+      <div class="inline" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><div class="note" style="flex:1;min-width:280px"><i data-i="info"></i><span>Questionário sozinho não basta. Entrevista, grupo, observação e treinamento entram aqui, sempre com ata sem nomes, e aparecem no dossiê do cliente.</span></div><button class="btn btn-primary" data-open="de"><i data-i="plus"></i> Registrar escuta</button></div>
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Setor</th><th>Participantes</th><th>Conduzido por</th><th>Ata</th></tr></thead><tbody>
+        <tr><td>12/11</td><td><b>Padaria Sol Nascente</b></td><td>Grupo de conversa</td><td>Atendimento</td><td>6</td><td>Psicólogo 2</td><td><span class="chip ok">Ata sem nomes</span></td></tr>
+        <tr><td>21/11 · 15h</td><td><b>Padaria Sol Nascente</b></td><td>Grupo de conversa</td><td>Produção</td><td>—</td><td>Psicólogo 2</td><td><span class="chip">Agendado</span></td></tr>
+        <tr><td>22/10</td><td><b>Padaria Sol Nascente</b></td><td>Observação da atividade</td><td>Produção</td><td>—</td><td>RT 1</td><td><span class="chip ok">Relatório</span></td></tr>
+        <tr><td>20/10</td><td><b>Padaria Sol Nascente</b></td><td>Consulta aos trabalhadores</td><td>Todos</td><td>38</td><td>Ana Ribeiro</td><td><span class="chip ok">Ata sem nomes</span></td></tr>
+        <tr><td>05/10</td><td><b>Padaria Sol Nascente</b></td><td>Entrevista com a direção</td><td>—</td><td>2</td><td>Ana Ribeiro</td><td><span class="chip ok">Ata</span></td></tr>
+        <tr><td>18/11 · 9h</td><td><b>Oficina Rota 135</b></td><td>Observação da atividade</td><td>Oficina</td><td>—</td><td>RT 1</td><td><span class="chip">Agendada</span></td></tr>
+        <tr><td>28/10</td><td><b>Escola Pequeno Mundo</b></td><td>Treinamento de lideranças</td><td>Coordenação</td><td>5</td><td>Psicólogo 1</td><td><span class="chip ok">Lista de presença</span></td></tr></tbody></table></div></div>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <div class="cols">
+        <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Clínica Vida Plena · mês 3</span><h2 style="margin-top:4px">Devolutiva marcada: 10/12, 14h</h2></div><span class="chip dark">Agendada</span></div>
+          <dl class="kv" style="grid-template-columns:repeat(3,1fr)"><div><span>Com quem</span><b>Sócio e 3 lideranças</b></div><div><span>Conduzem</span><b>Psicólogo 1 e Ana Ribeiro</b></div><div><span>Formato</span><b>Presencial · 1h30</b></div></dl>
+          <div><span class="label muted">Roteiro</span><ol class="small" style="margin:8px 0 0 18px;line-height:1.8"><li>Adesão e o que a pesquisa consegue e não consegue mostrar</li><li>Resultados por fator e por setor, só os agregados (5 ou mais respostas)</li><li>Riscos do inventário e o nível de cada um</li><li>Medidas: decidir com a liderança quem faz e até quando</li><li>Como mandar a prova pelo portal nos meses 4 e 5</li></ol></div>
+          <div class="note"><i data-i="shield"></i><span>Nunca há resultado individual, nem por setor com menos de 5 respostas, nem leitura de respostas abertas. Isso vale também para perguntas feitas na reunião.</span></div>
+          <label class="field">Ata da devolutiva<textarea rows="3" placeholder="Preencha depois da reunião: presentes (por função), decisões e medidas combinadas"></textarea></label>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Medidas da ata levadas ao plano de ação (exemplo)">Levar medidas ao plano</button><button class="btn btn-primary" data-toast="Ata guardada no dossiê do cliente (exemplo)">Guardar ata no dossiê</button></div></article>
+        <article class="card"><h2>Próximas devolutivas</h2><div class="tl" style="margin-top:8px"><div class="tl-i"><span class="p dark"></span><div><b>Clínica Vida Plena · 10/12</b><span>Agendada</span></div></div><div class="tl-i"><span class="p"></span><div><b>Padaria Sol Nascente · dez/2026</b><span>Cliente escolhe a data até 05/12 (a pendência aparece no portal em 01/12)</span></div></div><div class="tl-i"><span class="p"></span><div><b>Studio Aurora · reavaliação</b><span>Devolutiva do ciclo 2, com comparação</span></div></div></div></article>
+      </div>
+    </section>
+
+    <section role="tabpanel" hidden data-so="admin operacao">
+      <div class="cols">
+        <article class="card stack"><h2>Comunicado da empresa aos trabalhadores</h2><p class="small muted">Sai do modelo, a empresa assina e divulga antes de a coleta abrir. Explica o que é, que é voluntário e anônimo, e quem vê o quê.</p>
+          <div class="editor"><h3>A Padaria Sol Nascente quer ouvir você</h3><p>Entre 07/11 e 30/11 vamos fazer uma pesquisa sobre como está o trabalho aqui: ritmo, apoio, clareza do que cada um faz. Ela é voluntária, anônima e leva 3 minutos. Ninguém da empresa vê quem respondeu, e grupos com menos de 5 pessoas não aparecem nos resultados.</p><p>Depois, a empresa vai apresentar o que foi encontrado e o que será feito.</p><p class="muted-s">Marina Costa · sócia-administradora</p></div>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Rascunho salvo (exemplo)">Salvar rascunho</button><button class="btn btn-primary" data-toast="Pendência 'Assinar e divulgar o comunicado' criada no portal (exemplo)">Enviar para a empresa assinar</button></div></article>
+        <article class="card flat"><div class="card-head"><h2>Situação por cliente</h2></div>
+          <div class="item"><span class="chip ok">Divulgado</span><div><b>Padaria Sol Nascente</b><span class="s">Assinado em 06/11 · no dossiê</span></div><span></span></div>
+          <div class="item"><span class="chip warn">Aguardando</span><div><b>Mercadinho Bom Preço</b><span class="s">Enviado em 14/11 · coleta abre em 18/11</span></div><span></span></div>
+          <div class="item"><span class="chip ok">Divulgado</span><div><b>Clínica Vida Plena</b><span class="s">Assinado em 01/10</span></div><span></span></div></article>
+      </div>
+    </section>
+  </div>
+</main></div></div>
+
+<aside class="drawer" id="de" aria-label="Registrar escuta"><div class="drawer-h"><div><span class="label muted">Vai para o dossiê do cliente</span><h2 class="h4" style="margin-top:4px">Registrar escuta</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><div class="grid2"><label class="field">Cliente<select><option>Padaria Sol Nascente</option><option>Oficina Rota 135</option></select></label><label class="field">Tipo<select><option>Grupo de conversa</option><option>Entrevista</option><option>Observação da atividade</option><option>Consulta aos trabalhadores</option><option>Treinamento</option></select></label>
+    <label class="field">Data<input type="date"></label><label class="field">Setor<select><option>Atendimento</option><option>Produção</option><option>Entrega</option><option>Todos</option></select></label>
+    <label class="field">Participantes (número)<input type="number" value="6"></label><label class="field">Conduzido por<select><option>Psicólogo 2</option><option>RT 1</option><option>Ana Ribeiro</option></select></label></div>
+    <label class="field">Resumo<textarea rows="4" placeholder="O que apareceu, sem nomes, sem falas atribuíveis a alguém"></textarea></label>
+    <div class="uploadbox"><i data-i="upload"></i><span>Anexar ata ou lista de presença (exemplo)</span></div>
+    <div class="note"><i data-i="shield"></i><span>Lista de presença comprova a participação em treinamento. Em grupo de conversa e entrevista, registre só o número de participantes.</span></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Escuta registrada no dossiê (exemplo)" data-close>Registrar</button></div></aside>
+<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+</body>
+</html>

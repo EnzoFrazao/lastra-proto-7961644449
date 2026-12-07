@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Painel interno · Provas, pendências e pedidos (A20) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<style> .rv { display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start; } @media (max-width:1100px) { .rv { grid-template-columns:1fr; } } </style>
+</head>
+<body data-shell="interno" data-page="acompanhamento" data-crumb="Provas, pendências e pedidos" data-perfis="admin operacao rt">
+<div class="app"><div class="app-main"><main>
+  <section class="head"><div><h1 class="h2">Provas, pendências e pedidos</h1><p>Tudo o que vai e volta entre a Lastra e o cliente: as provas das medidas para validar, as pendências que a empresa vê no portal e os pedidos que ela faz por lá.</p></div></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="provas">Provas para validar · 3</button><button role="tab" data-tab="pendencias" data-so="admin operacao">Pendências dos clientes</button><button role="tab" data-tab="pedidos" data-so="admin operacao">Pedidos dos clientes · 5</button></div>
+
+    <!-- PROVAS -->
+    <section role="tabpanel">
+      <div class="rv">
+        <section class="card flat">
+          <div class="item sel"><span class="chip warn">3 dias</span><div><b>Pausas programadas no turno da tarde</b><span class="s">Oficina Rota 135 · foto da escala + comunicado</span></div><i data-i="arrow"></i></div>
+          <div class="item"><span class="chip">2 dias</span><div><b>Treinar chefias em comunicação respeitosa</b><span class="s">Oficina Rota 135 · lista de presença + material</span></div><i data-i="arrow"></i></div>
+          <div class="item"><span class="chip">hoje</span><div><b>Nova disposição da sala dos professores</b><span class="s">Escola Pequeno Mundo · fotos de antes e depois · <em>prova técnica: RT</em></span></div><i data-i="arrow"></i></div></section>
+        <section class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Oficina Rota 135 · mês 4 · medida 2 de 5</span><h2 style="margin-top:4px">Pausas programadas no turno da tarde</h2></div><span class="chip warn">Aguardando validação</span></div>
+          <dl class="kv" style="grid-template-columns:repeat(3,1fr)"><div><span>Risco que reduz</span><b>Ritmo intenso · Oficina</b></div><div><span>Responsável no cliente</span><b>Sócio-administrador</b></div><div><span>Prazo combinado</span><b>30/11 · no prazo</b></div></dl>
+          <div><span class="label muted">Prova enviada em 14/11</span><div class="inline" style="margin-top:8px;flex-wrap:wrap"><span class="tag"><i data-i="clip" class="s"></i> escala-tarde.jpg</span><span class="tag"><i data-i="clip" class="s"></i> comunicado-pausas.pdf</span></div><p class="small" style="margin-top:8px">"Pausas de 10 minutos às 15h e às 17h, afixado no mural e enviado no grupo da equipe."</p></div>
+          <div class="stack-s"><span class="label muted">Conferência</span>
+            <label class="check"><input type="checkbox" checked> A prova mostra a medida feita, não só a intenção</label>
+            <label class="check"><input type="checkbox" checked> A data cabe no prazo combinado</label>
+            <label class="check"><input type="checkbox"> Nenhum dado pessoal de quem respondeu à pesquisa</label></div>
+          <label class="field">Motivo, se devolver<textarea rows="2" placeholder="Ex.: a foto não mostra o horário das pausas"></textarea></label>
+          <div class="note"><i data-i="info"></i><span>A operação valida provas de rotina; mudanças de posto, de layout ou de equipamento vão para o responsável técnico. Validada, a prova entra no dossiê do cliente com data e código.</span></div>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvida ao cliente com o motivo (exemplo)">Devolver ao cliente</button><button class="btn btn-primary" data-toast="Prova validada e guardada no dossiê (exemplo)">Validar e guardar no dossiê</button></div></section>
+      </div>
+    </section>
+
+    <!-- PENDÊNCIAS -->
+    <section role="tabpanel" hidden data-so="admin operacao">
+      <div class="toolbar inline" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><div class="pillrow" data-filter="pd"><button data-f="all" aria-pressed="true">Todas</button><button data-f="atraso">Em atraso</button><button data-f="semana">Vencem em 7 dias</button></div>
+        <div class="inline"><button class="btn btn-secondary" data-toast="3 pendências do mês 3 criadas a partir do modelo (exemplo)"><i data-i="layers"></i> Gerar as do próximo mês</button><button class="btn btn-primary" data-open="dp"><i data-i="plus"></i> Nova pendência</button></div></div>
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Pendência</th><th>Quem age</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>
+        <tr data-fr="pd" data-st="atraso"><td><b>Mercadinho Bom Preço</b></td><td>Responder o levantamento</td><td>Empresa · sócio</td><td>14/11</td><td><span class="chip warn">3 dias de atraso</span></td></tr>
+        <tr data-fr="pd" data-st="semana"><td><b>Padaria Sol Nascente</b></td><td>Mandar o lembrete final da pesquisa</td><td>Empresa · Marina Costa</td><td>20/11</td><td><span class="chip">Aberta</span></td></tr>
+        <tr data-fr="pd" data-st="semana"><td><b>Padaria Sol Nascente</b></td><td>Informar jornadas, metas e escalas</td><td>Empresa · Carlos Sousa</td><td>27/11</td><td><span class="chip">Aberta</span></td></tr>
+        <tr data-fr="pd" data-st=""><td><b>Padaria Sol Nascente</b></td><td>Agendar a devolutiva com a liderança</td><td>Empresa · Marina Costa</td><td>05/12</td><td><span class="chip ghost">Aparece em 01/12</span></td></tr>
+        <tr data-fr="pd" data-st="semana"><td><b>Oficina Rota 135</b></td><td>Enviar a prova de 2 medidas</td><td>Empresa · sócio</td><td>22/11</td><td><span class="chip info">1 enviada</span></td></tr></tbody></table></div>
+        <div data-empty="pd" hidden class="empty"><b>Nada neste filtro.</b></div></div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section role="tabpanel" hidden data-so="admin operacao">
+      <div class="note"><i data-i="info"></i><span>Sem chat: o que o cliente pede pelos botões do portal chega aqui, com o prazo de resposta combinado. A resposta volta ao cliente como notificação.</span></div>
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Recebido</th><th>Cliente</th><th>Pedido</th><th>De onde veio</th><th>Responder até</th><th></th></tr></thead><tbody>
+        <tr><td>hoje 10:02</td><td><b>Mercadinho Bom Preço</b></td><td>Mais 7 dias de coleta (adesão 36%)</td><td>Pesquisa e resultados</td><td><span class="chip warn">hoje</span></td><td><button class="btn btn-sm btn-primary" data-toast="Coleta prorrogada até 29/11; cliente avisado (exemplo)">Aprovar</button></td></tr>
+        <tr><td>ontem 16:20</td><td><b>Padaria Sol Nascente</b></td><td>Alterar dados: novo setor "Confeitaria"</td><td>Minha empresa</td><td>amanhã</td><td><button class="btn btn-sm btn-secondary" data-toast="Setor criado; o RT foi avisado para conferir o enquadramento (exemplo)">Aplicar</button></td></tr>
+        <tr><td>04/11</td><td><b>Escola Pequeno Mundo</b></td><td>Cópia dos dados da empresa (LGPD)</td><td>Conta e privacidade</td><td>19/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Pacote gerado e enviado à sócia (exemplo)">Gerar pacote</button></td></tr>
+        <tr><td>03/11</td><td><b>Studio Aurora</b></td><td>Conversar antes de renovar</td><td>Aviso de renovação</td><td>10/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Pedido passado ao comercial (exemplo)">Passar ao comercial</button></td></tr>
+        <tr><td>02/11</td><td><b>Oficina Rota 135</b></td><td>Novo convite (o anterior expirou)</td><td>Login</td><td>03/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Convite reenviado (exemplo)">Reenviar</button></td></tr></tbody></table></div></div>
+    </section>
+  </div>
+</main></div></div>
+
+<aside class="drawer" id="dp" aria-label="Nova pendência"><div class="drawer-h"><div><span class="label muted">Aparece no portal do cliente</span><h2 class="h4" style="margin-top:4px">Nova pendência</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><label class="field">Cliente<select><option>Padaria Sol Nascente</option><option>Mercadinho Bom Preço</option><option>Oficina Rota 135</option></select></label>
+    <label class="field">O que a empresa precisa fazer<input type="text" placeholder="Ex.: assinar e divulgar o comunicado aos trabalhadores"></label>
+    <label class="field">Explicação (o porquê, em linguagem simples)<textarea rows="3"></textarea></label>
+    <div class="grid2"><label class="field">Quem age<select><option>Sócia-administradora</option><option>Gestor / RH</option><option>Qualquer usuário da empresa</option></select></label><label class="field">Prazo<input type="date"></label></div>
+    <label class="field">Resposta esperada<select><option>Só marcar como feita</option><option>Anexar arquivo</option><option>Preencher campos</option><option>Escolher data e horário</option></select></label>
+    <div class="setting"><div><b>Lembrete 3 dias antes</b><span class="muted-s" style="display:block">Pelo canal que o cliente escolheu</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Pendência criada; o cliente foi avisado (exemplo)" data-close>Criar pendência</button></div></aside>
+<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+</body>
+</html>

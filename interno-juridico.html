@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Painel interno · Jurídico (A23) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+</head>
+<body data-shell="interno" data-page="juridico" data-crumb="Jurídico" data-perfis="admin advogado">
+<div class="app"><div class="app-main"><main>
+  <section class="head"><div><h1 class="h2">Jurídico</h1><p>O advogado da Lastra revisa o contrato e o termo de tratamento de dados de cada cliente, confere se o dossiê se sustenta como prova e escreve o parecer de risco do ciclo.</p></div></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="contratos">Contratos e DPA · 1</button><button role="tab" data-tab="dossie">Dossiê como prova · 1</button><button role="tab" data-tab="pareceres">Pareceres · 1</button><button role="tab" data-tab="modelos">Modelos jurídicos</button></div>
+
+    <section role="tabpanel">
+      <div class="cols">
+        <article class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Contrato</th><th>Termo de dados (DPA)</th><th>Pagamento</th></tr></thead><tbody>
+          <tr><td><b>Mercadinho Bom Preço</b></td><td><span class="chip ok">Revisado</span></td><td><span class="chip warn">Em revisão</span></td><td>12× boleto</td></tr>
+          <tr><td><b>Ótica Central</b> <span class="muted-s">proposta</span></td><td><span class="chip warn">Cláusula pedida</span></td><td><span class="chip">Modelo</span></td><td>À vista</td></tr>
+          <tr><td><b>Padaria Sol Nascente</b></td><td><span class="chip ok">Assinado</span></td><td><span class="chip ok">Assinado</span></td><td>12× boleto</td></tr>
+          <tr><td><b>Clínica Vida Plena</b></td><td><span class="chip ok">Assinado</span></td><td><span class="chip ok">Assinado</span></td><td>À vista</td></tr></tbody></table></div></article>
+        <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Mercadinho Bom Preço</span><h2 style="margin-top:4px">Termo de tratamento de dados v1.1</h2></div><span class="chip warn">Em revisão</span></div>
+          <div class="stack-s gaveta">
+            <label class="check"><input type="checkbox" checked> Papéis: a empresa é controladora, a Lastra é operadora</label>
+            <label class="check"><input type="checkbox" checked> Finalidade e base legal (dado de saúde: art. 11, II, a)</label>
+            <label class="check"><input type="checkbox" checked> Anonimato na origem e piso de 5 por recorte</label>
+            <label class="check"><input type="checkbox" checked> Banca (psicólogo, RT) como suboperadores, com sigilo</label>
+            <label class="check"><input type="checkbox"> Incidente: prazo para a Lastra avisar a empresa</label>
+            <label class="check"><input type="checkbox"> Guarda e devolução dos dados ao fim do contrato</label></div>
+          <label class="field">Observação<textarea rows="2">Cliente pediu para guardar o dossiê só no portal; manter a obrigação de exportar ao encerrar.</textarea></label>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvido à operação com ajustes (exemplo)">Pedir ajuste</button><button class="btn btn-primary" data-toast="Liberado para assinatura do cliente (exemplo)">Liberar para assinatura</button></div></article>
+      </div>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Escola Pequeno Mundo · fim do ciclo 1</span><h2 style="margin-top:4px">O dossiê se sustenta como prova?</h2></div><span class="chip warn">2 lacunas</span></div>
+        <div class="gaveta">
+          <div class="check"><input type="checkbox" checked> Inventário com os fatores psicossociais, assinado, com data e versão da norma <span class="chip ok">ok</span></div>
+          <div class="check"><input type="checkbox" checked> Instrumento, período e taxa de resposta registrados <span class="chip ok">ok</span></div>
+          <div class="check"><input type="checkbox" checked> Escuta além do questionário (ata sem nomes) <span class="chip ok">ok</span></div>
+          <div class="check"><input type="checkbox"> Plano de ação com responsável, prazo e prova de cada medida <span class="chip warn">2 medidas sem prova</span></div>
+          <div class="check"><input type="checkbox" checked> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">ok</span></div>
+          <div class="check"><input type="checkbox"> Ciência da empresa nos documentos entregues <span class="chip warn">falta no relatório v2</span></div>
+          <div class="check"><input type="checkbox" checked> Integridade: códigos conferidos, nenhuma versão revogada em uso <span class="chip ok">ok</span></div></div>
+        <div class="form-actions"><button class="btn btn-secondary" data-toast="Lacunas enviadas à operação como pendências (exemplo)">Apontar lacunas à operação</button><button class="btn btn-primary" disabled title="Faltam 2 itens">Marcar dossiê revisado</button></div></article>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <div class="note"><i data-i="info"></i><span>O parecer de risco trabalhista é do advogado e sai assinado com a OAB. Não afirma conformidade nem garante resultado em fiscalização ou ação.</span></div>
+      <article class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Ciclo</th><th>Situação</th><th>Prazo</th><th></th></tr></thead><tbody>
+        <tr><td><b>Clínica Vida Plena</b></td><td>1</td><td><span class="chip">Em redação</span></td><td>10/12 · com a entrega</td><td><button class="btn btn-sm btn-secondary" data-toast="Editor do parecer aberto (exemplo)">Abrir</button></td></tr>
+        <tr><td><b>Studio Aurora</b></td><td>2</td><td><span class="chip ok">Emitido</span></td><td>05/11</td><td><a class="btn btn-sm btn-ghost" href="interno-documentos.html">Ver</a></td></tr>
+        <tr><td><b>Escola Pequeno Mundo</b></td><td>1</td><td><span class="chip">Aguarda dossiê</span></td><td>dez/2026</td><td></td></tr></tbody></table></div></article>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <article class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Modelo</th><th>Versão</th><th>Usado em</th><th>Situação</th></tr></thead><tbody>
+        <tr><td><b>Contrato de prestação de serviço</b></td><td>v1.3</td><td>Proposta aceita</td><td><span class="chip ok">Ativo</span></td></tr>
+        <tr><td><b>Termo de tratamento de dados (DPA)</b></td><td>v1.1</td><td>Junto com o contrato</td><td><span class="chip ok">Ativo</span></td></tr>
+        <tr><td><b>Contrato de parceria da banca</b></td><td>v1.0</td><td>Psicólogo e RT</td><td><span class="chip ok">Ativo</span></td></tr>
+        <tr><td><b>Termo de sigilo da banca</b></td><td>v1.0</td><td>Todo parceiro</td><td><span class="chip ok">Ativo</span></td></tr>
+        <tr><td><b>Termos de uso e privacidade do portal</b></td><td>v1.0</td><td>Primeiro acesso</td><td><span class="chip warn">Revisar</span></td></tr></tbody></table></div></article>
+    </section>
+  </div>
+</main></div></div>
+<script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+</body>
+</html>

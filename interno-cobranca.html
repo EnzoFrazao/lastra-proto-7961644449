@@ -3,21 +3,45 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastra — Painel interno · Cobrança e contratos (A15) · protótipo</title>
+<title>Lastra — Painel interno · Financeiro (A15) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
 </head>
-<body data-shell="interno" data-page="cobranca" data-crumb="Cobrança e contratos">
+<body data-shell="interno" data-perfis="admin comercial" data-page="cobranca" data-crumb="Financeiro">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Cobrança e contratos</h1><p>Contratos anuais, parcelas e renovações. Valores abaixo são de exemplo: o preço real só será definido depois das entrevistas com empresas.</p></div></section>
-  <section class="kpis"><article class="card kpi"><span class="label">Contratos vigentes</span><p class="v num">12</p><p>todos anuais</p></article><article class="card kpi"><span class="label">Parcelas em atraso</span><p class="v num">2</p><p>2 clientes</p></article><article class="card kpi"><span class="label">Renovações em 60 dias</span><p class="v num">3</p><p>1 em 20 dias</p></article></section>
-  <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Vigência</th><th>Pagamento</th><th>Parcelas</th><th>Situação</th><th>Renovação</th></tr></thead><tbody>
-    <tr><td><b>Padaria Sol Nascente</b></td><td>02/10/26 a 01/10/27</td><td>12× boleto</td><td>1/12 pagas</td><td><span class="chip ok">Em dia</span></td><td>—</td></tr>
-    <tr><td><b>Clínica Vida Plena</b></td><td>15/09/26 a 14/09/27</td><td>À vista</td><td>quitado</td><td><span class="chip ok">Em dia</span></td><td>—</td></tr>
-    <tr><td><b>Mercadinho Bom Preço</b></td><td>03/11/26 a 02/11/27</td><td>12× boleto</td><td>1/12 paga</td><td><span class="chip warn">1 em atraso</span></td><td>—</td></tr>
-    <tr><td><b>Oficina Rota 135</b></td><td>20/07/26 a 19/07/27</td><td>12× boleto</td><td>4/12 pagas</td><td><span class="chip warn">1 em atraso</span></td><td>—</td></tr>
-    <tr><td><b>Studio Aurora</b></td><td>05/12/25 a 04/12/26</td><td>À vista</td><td>quitado</td><td><span class="chip ok">Em dia</span></td><td><span class="chip info">Em 20 dias</span></td></tr></tbody></table></div></div>
-  <div class="inline"><button class="btn btn-secondary" data-toast="Lembrete enviado aos 2 clientes (exemplo)">Enviar lembrete de atraso</button><button class="btn btn-secondary" data-toast="Proposta de renovação criada (exemplo)">Criar proposta de renovação</button></div>
+  <section class="head"><div><h1 class="h2">Financeiro</h1><p>O que entra (contrato à vista ou parcelado, com nota fiscal), o que sai para a banca a cada ciclo e o que sobra por cliente. Valores de exemplo: o preço real ainda está em decisão.</p></div></section>
+  <section class="kpis"><article class="card kpi"><span class="label">Contratos vigentes</span><p class="v num">12</p><p>4 à vista · 8 parcelados</p></article><article class="card kpi"><span class="label">Parcelas em atraso</span><p class="v num">2</p><p>2 clientes</p></article><article class="card kpi"><span class="label">Renovações em 60 dias</span><p class="v num">3</p><p>1 em 20 dias</p></article></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="recebimentos">Recebimentos</button><button role="tab" data-tab="repasses" data-so="admin">Repasses à banca</button><button role="tab" data-tab="margem" data-so="admin">Margem por cliente</button></div>
+
+    <section role="tabpanel">
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Vigência</th><th>Forma</th><th>Pago</th><th>Nota fiscal</th><th>Situação</th><th>Renovação</th></tr></thead><tbody>
+        <tr><td><b>Padaria Sol Nascente</b></td><td>02/10/26 a 01/10/27</td><td>Parcelado 12× · boleto</td><td>1/12</td><td>NF 0041 · 25/10</td><td><span class="chip ok">Em dia</span></td><td>—</td></tr>
+        <tr><td><b>Clínica Vida Plena</b></td><td>15/09/26 a 14/09/27</td><td>À vista · Pix</td><td>quitado</td><td>NF 0033 · 15/09</td><td><span class="chip ok">Em dia</span></td><td>—</td></tr>
+        <tr><td><b>Mercadinho Bom Preço</b></td><td>03/11/26 a 02/11/27</td><td>Parcelado 12× · boleto</td><td>1/12</td><td>NF 0044 · 03/11</td><td><span class="chip warn">1 em atraso</span></td><td>—</td></tr>
+        <tr><td><b>Oficina Rota 135</b></td><td>20/07/26 a 19/07/27</td><td>Parcelado 12× · boleto</td><td>4/12</td><td>NF 0039 · 20/10</td><td><span class="chip warn">1 em atraso</span></td><td>—</td></tr>
+        <tr><td><b>Studio Aurora</b></td><td>05/12/25 a 04/12/26</td><td>À vista · boleto</td><td>quitado</td><td>NF 0012 · 05/12/25</td><td><span class="chip ok">Em dia</span></td><td><span class="chip info">Em 20 dias</span></td></tr></tbody></table></div></div>
+      <div class="inline"><button class="btn btn-secondary" data-toast="Lembrete enviado aos 2 clientes (exemplo)">Enviar lembrete de atraso</button><button class="btn btn-secondary" data-toast="Baixa registrada e nota fiscal emitida (exemplo)">Dar baixa e emitir nota</button><a class="btn btn-secondary" href="interno-propostas.html">Criar proposta de renovação</a></div>
+    </section>
+
+    <section role="tabpanel" hidden data-so="admin">
+      <div class="note"><i data-i="info"></i><span>Honorário por ciclo, sem vínculo. O repasse ao psicólogo e ao RT sai depois da emissão assinada; o do advogado, depois da revisão do dossiê.</span></div>
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Parceiro</th><th>Cliente · ciclo</th><th>Gatilho</th><th>Valor</th><th>Situação</th></tr></thead><tbody>
+        <tr><td><b>Psicólogo 1</b></td><td>Studio Aurora · 2</td><td>Relatório assinado 30/10</td><td>R$ •••</td><td><span class="chip ok">Repassado 10/11</span></td></tr>
+        <tr><td><b>RT 2</b></td><td>Studio Aurora · 2</td><td>PGR assinado 30/10</td><td>R$ •••</td><td><span class="chip ok">Repassado 10/11</span></td></tr>
+        <tr><td><b>Advogado da Lastra</b></td><td>Studio Aurora · 2</td><td>Parecer emitido 05/11</td><td>R$ •••</td><td><span class="chip ok">Repassado 10/11</span></td></tr>
+        <tr><td><b>RT 2</b></td><td>Clínica Vida Plena · 1</td><td>PGR a assinar</td><td>R$ •••</td><td><span class="chip">Aguardando entrega</span></td></tr></tbody></table></div></div>
+    </section>
+
+    <section role="tabpanel" hidden data-so="admin">
+      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Preço do ciclo</th><th>Banca</th><th>Imposto</th><th>Margem</th></tr></thead><tbody>
+        <tr><td><b>Padaria Sol Nascente</b></td><td>R$ 6.000</td><td>R$ 1.200</td><td>R$ 900</td><td><b>R$ 3.900</b></td></tr>
+        <tr><td><b>Clínica Vida Plena</b></td><td>R$ 6.000</td><td>R$ 2.500</td><td>R$ 900</td><td><b>R$ 2.600</b></td></tr>
+        <tr><td><b>Mercadinho Bom Preço</b></td><td>R$ 3.000</td><td>R$ 1.800</td><td>R$ 450</td><td><b class="chip warn">R$ 750</b></td></tr></tbody></table></div></div>
+      <p class="small muted">Números de exemplo tirados da prancha "O limite" (documento 07). Substituir pela cotação real da banca.</p>
+    </section>
+  </div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
 </body>

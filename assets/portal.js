@@ -14,29 +14,72 @@
     ['plano', 'Plano de ação', 'list', 'portal-plano.html'],
     ['documentos', 'Documentos e dossiê', 'file', 'portal-documentos.html']
   ]]];
-  const INTERNO = [
-    ['Carteira', [
-      ['carteira', 'Visão geral', 'home', 'interno-carteira.html'],
-      ['clientes', 'Clientes', 'building', 'interno-clientes.html'],
-      ['leads', 'Leads', 'target', 'interno-leads.html', '4']]],
-    ['Operação', [
-      ['ciclo', 'Ciclos', 'refresh', 'interno-ciclo.html'],
-      ['pesquisa', 'Pesquisas e análise', 'chart', 'interno-pesquisa.html'],
-      ['inventario', 'Inventário e plano', 'list', 'interno-inventario.html'],
-      ['revisao', 'Revisão e assinatura', 'sig', 'interno-revisao.html', '5'],
-      ['documentos', 'Documentos', 'file', 'interno-documentos.html']]],
-    ['Gestão', [
-      ['parceiros', 'Parceiros', 'users', 'interno-parceiros.html'],
-      ['usuarios', 'Usuários e permissões', 'lock', 'interno-usuarios.html'],
-      ['cobranca', 'Cobrança e contratos', 'card', 'interno-cobranca.html'],
-      ['auditoria', 'Auditoria', 'shield', 'interno-auditoria.html'],
-      ['config', 'Modelos e regras', 'gear', 'interno-config.html']]]
-  ];
+  /* ---------- painel interno: um perfil por papel (2026-12-07, pedido do Enzo) ----------
+     Cada perfil tem menu, tela inicial e permissões próprios. No protótipo o perfil vem de ?perfil=… ou da escolha
+     guardada em localStorage ('lastra-perfil'); a chave "Ver como" no rodapé do menu troca de perfil.
+     Página:   <body data-perfis="admin operacao …">  → quem não está na lista vê "sem acesso".
+     Trecho:   <… data-so="admin rt">                  → só esses perfis veem o trecho (some para os demais). */
+  const IT = {
+    carteira: ['carteira', 'Visão geral', 'home', 'interno-carteira.html'],
+    meu: ['meu', 'Meu trabalho', 'todo', 'interno-meu-trabalho.html'],
+    clientes: ['clientes', 'Clientes', 'building', 'interno-clientes.html'],
+    meusclientes: ['clientes', 'Meus clientes', 'building', 'interno-clientes.html'],
+    leads: ['leads', 'Leads', 'target', 'interno-leads.html', '4'],
+    propostas: ['propostas', 'Propostas', 'send', 'interno-propostas.html', '2'],
+    ciclo: ['ciclo', 'Ciclos', 'refresh', 'interno-ciclo.html'],
+    acompanhamento: ['acompanhamento', 'Provas, pendências e pedidos', 'todo', 'interno-acompanhamento.html', '6'],
+    escuta: ['escuta', 'Escuta e devolutiva', 'group', 'interno-escuta.html'],
+    pesquisa: ['pesquisa', 'Pesquisas e análise', 'chart', 'interno-pesquisa.html'],
+    relatorio: ['relatorio', 'Relatório psicossocial', 'pen', 'interno-relatorio.html', '1'],
+    inventario: ['inventario', 'Inventário e plano', 'list', 'interno-inventario.html'],
+    enquadramento: ['novo', 'Enquadramentos', 'flag', 'interno-novo-cliente.html'],
+    juridico: ['juridico', 'Jurídico', 'book', 'interno-juridico.html', '3'],
+    revisao: ['revisao', 'Revisão e assinatura', 'sig', 'interno-revisao.html', '5'],
+    documentos: ['documentos', 'Documentos', 'file', 'interno-documentos.html'],
+    financeiro: ['cobranca', 'Financeiro', 'card', 'interno-cobranca.html'],
+    parceiros: ['parceiros', 'Banca e parceiros', 'users', 'interno-parceiros.html'],
+    usuarios: ['usuarios', 'Usuários e perfis', 'lock', 'interno-usuarios.html'],
+    auditoria: ['auditoria', 'Auditoria', 'shield', 'interno-auditoria.html'],
+    config: ['config', 'Modelos e regras', 'gear', 'interno-config.html']
+  };
+  const g = (label, ids) => [label, ids.map(k => IT[k])];
+  const PERFIS = {
+    admin: { nome: 'Administração', user: ['SA', 'Sócio administrador', 'Administração · Lastra'], home: 'interno-carteira.html',
+      groups: [g('Carteira', ['carteira', 'clientes', 'leads', 'propostas']), g('Operação', ['ciclo', 'acompanhamento', 'escuta', 'pesquisa', 'inventario', 'revisao', 'documentos']), g('Gestão', ['financeiro', 'juridico', 'parceiros', 'usuarios', 'auditoria', 'config'])] },
+    operacao: { nome: 'Operação', user: ['AR', 'Ana Ribeiro', 'Operação · Lastra'], home: 'interno-carteira.html',
+      groups: [g('Carteira', ['carteira', 'clientes']), g('Operação', ['ciclo', 'acompanhamento', 'escuta', 'pesquisa', 'inventario', 'revisao', 'documentos']), g('Gestão', ['parceiros', 'config'])] },
+    comercial: { nome: 'Comercial', user: ['BL', 'Bruno Lima', 'Comercial · Lastra'], home: 'interno-leads.html',
+      groups: [g('Vendas', ['leads', 'propostas', 'clientes']), g('Gestão', ['financeiro'])] },
+    rt: { nome: 'Responsável técnico', user: ['R1', 'RT 1', 'Responsável técnico de SST'], home: 'interno-meu-trabalho.html',
+      groups: [g('Meu trabalho', ['meu', 'meusclientes']), g('Técnico', ['enquadramento', 'pesquisa', 'inventario', 'acompanhamento', 'escuta', 'revisao', 'documentos'])] },
+    psicologo: { nome: 'Psicólogo', user: ['P2', 'Psicólogo 2', 'Psicólogo · CRP-22/MA'], home: 'interno-meu-trabalho.html',
+      groups: [g('Meu trabalho', ['meu', 'meusclientes']), g('Técnico', ['pesquisa', 'relatorio', 'escuta', 'revisao'])] },
+    advogado: { nome: 'Advogado', user: ['AD', 'Advogado da Lastra', 'Jurídico · OAB/MA'], home: 'interno-meu-trabalho.html',
+      groups: [g('Meu trabalho', ['meu', 'meusclientes']), g('Jurídico', ['juridico', 'revisao', 'documentos'])] }
+  };
+  let perfil = 'operacao';
+  if (shell === 'interno') {
+    try { const q = new URLSearchParams(location.search).get('perfil'); if (q && PERFIS[q]) localStorage.setItem('lastra-perfil', q); const s = localStorage.getItem('lastra-perfil'); if (s && PERFIS[s]) perfil = s; } catch (e) {}
+    B.dataset.perfil = perfil;
+    /* trechos por perfil e página sem acesso */
+    document.querySelectorAll('[data-so]').forEach(el => { if (!el.dataset.so.split(/\s+/).includes(perfil)) { el.hidden = true; el.setAttribute('data-off', ''); } });
+    const allow = B.dataset.perfis;
+    if (allow && !allow.split(/\s+/).includes(perfil)) {
+      const mm = document.querySelector('main');
+      if (mm) mm.innerHTML = `<div class="card empty" style="margin-top:24px">${I('lock')}<b>Esta área não faz parte do perfil ${PERFIS[perfil].nome}</b><span class="small">Cada perfil vê só o que precisa para o seu trabalho. O acesso fica registrado na auditoria.</span><a class="btn btn-primary" href="${PERFIS[perfil].home}">Ir para o meu início</a></div>`;
+    }
+  }
+  const P0 = PERFIS[perfil];
   const C = shell === 'interno' ? {
-    groups: INTERNO, home: 'interno-carteira.html', prefix: 'Painel interno', chip: 'Dados de exemplo — clientes fictícios',
-    user: ['AR', 'Ana Ribeiro', 'Operação · Lastra'], search: 'Buscar cliente, documento ou CNPJ',
-    notes: [['Inventário aguardando revisão do RT', 'Padaria Sol Nascente · hoje, 09:12'], ['Novo lead pelo enquadramento', 'Mercadinho Bom Preço · ontem, 17:03'], ['Prazo de entrega vence em 3 dias', 'Clínica Vida Plena · 18/11', 1]],
-    menu: [['users', 'Meu perfil', 'interno-usuarios.html'], ['help', 'Ajuda interna', '#'], ['out', 'Sair', 'interno-login.html']]
+    groups: P0.groups, home: P0.home, prefix: 'Painel interno · ' + P0.nome, chip: 'Dados de exemplo — clientes fictícios',
+    user: P0.user, search: 'Buscar cliente, documento ou CNPJ',
+    notes: ({
+      rt: [['Inventário v0.3 com comentário do psicólogo', 'Padaria Sol Nascente · hoje, 09:12'], ['Enquadramento aguardando sua assinatura', 'Mercadinho Bom Preço · hoje'], ['Visita de observação amanhã, 9h', 'Oficina Rota 135', 1]],
+      psicologo: [['Coleta encerra em 7 dias', 'Padaria Sol Nascente · 30/11'], ['12 respostas abertas para revisar', 'Padaria Sol Nascente'], ['Devolutiva marcada', 'Clínica Vida Plena · 10/12', 1]],
+      advogado: [['DPA aguardando revisão', 'Mercadinho Bom Preço · hoje'], ['Dossiê pronto para revisão como prova', 'Escola Pequeno Mundo · ontem'], ['Modelo de contrato v1.3 publicado', '01/12', 1]],
+      comercial: [['Proposta visualizada pelo cliente', 'Ótica Central · hoje'], ['Lead pediu retorno', 'Studio Aurora · hoje'], ['Renovação em 20 dias', 'Studio Aurora', 1]]
+    })[perfil] || [['3 provas aguardando validação', 'Plano de ação · 2 clientes'], ['Pedido do cliente: mais 7 dias de coleta', 'Mercadinho Bom Preço · hoje'], ['Inventário aguardando revisão do RT', 'Padaria Sol Nascente · hoje, 09:12', 1]],
+    menu: [['users', 'Meu perfil', perfil === 'admin' ? 'interno-usuarios.html' : '#'], ['help', 'Ajuda interna', '#'], ['out', 'Sair', 'interno-login.html']]
   } : {
     groups: PORTAL, home: 'portal-dashboard.html', prefix: 'Portal', chip: 'Dados de exemplo — empresa fictícia',
     user: ['MC', 'Marina Costa', 'Padaria Sol Nascente'], search: 'Buscar documento ou etapa',
@@ -45,13 +88,17 @@
   };
   B.classList.add(shell);
 
+  /* item ativo: data-nav, data-page ou, se o perfil não tiver esse item, data-alt (ex.: Novo cliente = "Enquadramentos" para o RT) */
+  const navIds = C.groups.flatMap(([, items]) => items.map(x => x[0]));
+  const active = navIds.includes(page) ? page : (B.dataset.alt || page);
   const nav = C.groups.map(([label, items]) => (label ? `<p class="nav-label">${label}</p>` : '') +
-    `<div class="nav-g">${items.map(([id, t, icon, href, b, k]) => `<a href="${href}" ${id === page ? 'class="on" aria-current="page"' : ''}>${I(icon)}${t}${b ? `<span class="badge ${k || ''}">${b}</span>` : ''}</a>`).join('')}</div>`).join('');
+    `<div class="nav-g">${items.map(([id, t, icon, href, b, k]) => `<a href="${href}" ${id === active ? 'class="on" aria-current="page"' : ''}>${I(icon)}${t}${b ? `<span class="badge ${k || ''}">${b}</span>` : ''}</a>`).join('')}</div>`).join('');
   const side = `<aside class="side" id="side" aria-label="Navegação">
     <a class="brand logo" data-logo="horizontal" style="height:32px" href="${C.home}" aria-label="Lastra — início"></a>
     ${shell === 'interno' ? '<span class="env">Painel interno</span>' : ''}
     <nav class="nav">${nav}</nav>
     <div class="side-bottom">
+      ${shell === 'interno' ? `<label class="perfil-sw"><span>Ver como <em>só no protótipo</em></span><select id="perfilsel">${Object.entries(PERFIS).map(([k, v]) => `<option value="${k}" ${k === perfil ? 'selected' : ''}>${v.nome}</option>`).join('')}</select></label>` : ''}
       <a class="side-help" href="${shell === 'interno' ? '#' : 'portal-ajuda.html'}">${I('help')}Ajuda</a>
       <div class="usermenu" id="usermenu" role="menu">${C.menu.map(([ic2, t, h]) => `<a role="menuitem" href="${h}">${I(ic2)}${t}</a>`).join('')}</div>
       <button class="user" id="userbtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="avatar">${C.user[0]}</span><div><b>${C.user[1]}</b><span>${C.user[2]}</span></div>${I('dots', 's')}</button>
@@ -74,6 +121,10 @@
   if (m && !B.hasAttribute('data-nochip')) m.insertAdjacentHTML('afterbegin', `<span class="chip warn sample">${C.chip}</span>`);
   if (m) m.insertAdjacentHTML('beforeend', `<p class="foot">${shell === 'interno' ? 'Painel interno — protótipo visual com dados fictícios. Nada aqui é publicável.' : 'Insumo técnico, não é laudo. Documentos assinados por quem responde tecnicamente. Dados de exemplo.'}</p>`);
   document.body.insertAdjacentHTML('beforeend', '<div class="scrim" id="scrim"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>');
+
+  /* troca de perfil (protótipo): guarda a escolha e abre o início do perfil */
+  const psel = document.getElementById('perfilsel');
+  if (psel) psel.addEventListener('change', () => { try { localStorage.setItem('lastra-perfil', psel.value); } catch (e) {} location.href = PERFIS[psel.value].home; });
 
   /* ---------- notificações, menu do usuário, menu no celular ---------- */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -116,7 +167,7 @@
 
   /* ---------- abas ARIA ---------- */
   $$('[data-tabs]').forEach(w => {
-    const tabs = $$('[role=tab]', w), panels = $$('[role=tabpanel]', w);
+    const tabs = $$('[role=tab]', w).filter(t => !t.hasAttribute('data-off')), panels = $$('[role=tabpanel]', w).filter(p => !p.hasAttribute('data-off'));  /* data-off: fora do perfil */
     function go(i, focus) {
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
       panels.forEach((p, k) => p.hidden = k !== i);
