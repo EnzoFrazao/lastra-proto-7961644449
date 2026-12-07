@@ -520,7 +520,7 @@
 /* ---------- divisória hero → seção 2 (item 2): a seção sobe como uma folha de cantos redondos ---------- */
 .hero2 { padding-bottom:28px; }
 .hero2::before { -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 96%); mask-image:linear-gradient(to bottom,#000 60%,transparent 96%); }
-.s-como { --sec:var(--bg-deep); margin-top:-28px; padding:60px 0 52px; border-radius:64px 64px 0 0; z-index:3; box-shadow:0 -12px 28px -16px rgba(1,61,49,.30); }
+.s-como { --sec:var(--bg-deep); margin-top:-28px; padding:60px 0 52px; border-radius:64px; z-index:3; box-shadow:0 -12px 28px -16px rgba(1,61,49,.30); }
 [data-theme="dark"] .s-como { box-shadow:0 -12px 28px -14px rgba(0,0,0,.45); }
 
 /* ---------- #como: marcações dos capítulos à esquerda, painel de vídeo à direita ---------- */
@@ -688,7 +688,7 @@
   .tpanel { gap:36px; }
 }
 @media (max-width:900px) {
-  .s-como { margin-top:-20px; border-radius:36px 36px 0 0; padding:64px 0 56px; }
+  .s-como { margin-top:-20px; border-radius:36px; padding:64px 0 56px; }
   .como-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "panel" "list"; row-gap:28px; }
   .como-panel { align-self:stretch; }
   .gc-row { grid-template-columns:1fr; }

@@ -192,8 +192,6 @@
 .on-deep .stats4 b { color:var(--fg-on-deep); }
 
 /* ---------- portal (Serviços) ---------- */
-.pg-portal { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:56px; align-items:stretch; margin-top:88px; scroll-margin-top:100px; }
-.pg-portal .tp-art { height:auto; min-height:380px; } /* os dois cartões do portal têm a mesma altura (a do maior) */
 .cmp2.one { grid-template-columns:minmax(0,1fr); max-width:780px; margin-inline:auto; }
 
 /* ---------- Conteúdos ---------- */
@@ -302,7 +300,6 @@ body[data-page="conteudos"] .s-comece { border-radius:clamp(28px,3.4vw,52px) cla
 /* ---------- responsivo ---------- */
 @media (max-width:1180px) {
   .vt-wrap { gap:44px; }
-  .pg-portal { gap:36px; }
   .stp-lbl span { font-size:14px; }
 }
 @media (max-width:980px) {
@@ -322,8 +319,6 @@ body[data-page="conteudos"] .s-comece { border-radius:clamp(28px,3.4vw,52px) cla
   .bento { grid-template-columns:minmax(0,1fr); }
   .bn-7, .bn-5, .bn-12 { grid-column:auto; } .bn.tall { grid-row:auto; gap:18px; }
   .bn-12 .bn-in { grid-template-columns:minmax(0,1fr); gap:18px; }
-  .pg-portal { grid-template-columns:minmax(0,1fr); gap:28px; }
-  .pg-portal .tp-art { min-height:340px; }
   .feat-grid { grid-template-columns:minmax(0,1fr); gap:20px; } .feat, .feat.lg { grid-column:auto; } .feat-img { height:260px; } .feat-body { padding:24px 22px 26px; }
   .vt-wrap { grid-template-columns:minmax(0,1fr); gap:36px; } .vt-side { position:static; }
   .cx-head { padding:36px 0 32px; }
