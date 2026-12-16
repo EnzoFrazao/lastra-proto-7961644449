@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
 <style> .who { display:inline-flex; gap:6px; align-items:center; font-size:12px; color:var(--fg-2); } </style>
 </head>
-<body data-shell="interno" data-perfis="admin operacao" data-page="ciclo" data-crumb="Gestão do ciclo">
+<body data-shell="interno" data-perfis="admin operacao rt psicologo" data-page="ciclo" data-crumb="Gestão do ciclo">
 <div class="app"><div class="app-main"><main>
   <section class="head"><div><h1 class="h2">Gestão do ciclo</h1><p>Checklist de cada etapa. Quando tudo está feito, avance o cliente — ele vê a mudança no portal.</p></div>
     <div class="proto-bar"><span class="label muted">Só no protótipo · ver cliente em:</span><div class="seg" data-seg="ver"><button data-v="m2" aria-pressed="true">Padaria · mês 2</button><button data-v="m6">Studio Aurora · mês 6</button></div></div></section>
@@ -17,40 +17,55 @@
   <div class="cols">
     <section class="card"><div class="card-head" style="padding:0 0 12px"><h2>Etapa 2 · Avaliação (nov/2026)</h2><span class="chip dark">Em andamento</span></div>
       <div class="stack-s">
-        <div class="check"><input type="checkbox" checked> Pesquisa configurada e link gerado <span class="who">Ana · 05/11</span></div>
-        <div class="check"><input type="checkbox" checked> Cliente divulgou o link <span class="who">Cliente · 07/11</span></div>
-        <div class="check"><input type="checkbox" checked> Adesão acima de 50% <span class="who">62% hoje</span></div>
-        <div class="check"><input type="checkbox"> Entrevistas/oficina com a gestão <span class="who">RT · 25/11</span></div>
-        <div class="check"><input type="checkbox"> Análise agregada concluída <span class="who">Psicólogo</span></div>
-        <div class="check"><input type="checkbox"> Inventário v1 revisado <span class="who">RT · 18/11</span></div></div>
-      <div class="form-actions" style="margin-top:16px"><button class="btn btn-secondary" data-toast="Prazo ajustado (exemplo)">Ajustar datas</button><button class="btn btn-primary" disabled title="Faltam 3 itens">Avançar para a etapa 3</button></div></section>
+        <label class="check"><input type="checkbox" checked disabled> Pesquisa configurada e link gerado <span class="who">Ana · 05/11</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Cliente divulgou o link <span class="who">Cliente · 07/11</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Adesão avaliada; abaixo de 50%, com ressalva escrita <span class="who">62% hoje</span></label>
+        <label class="check"><input type="checkbox" disabled> Entrevistas/oficina com a gestão <span class="who">RT · 25/11</span></label>
+        <label class="check"><input type="checkbox" disabled> Análise agregada concluída <span class="who">Psicólogo</span></label>
+        <label class="check"><input type="checkbox" disabled> Inventário v0.3 revisado <span class="who">RT · 04/12</span></label></div>
+      <div class="form-actions" style="margin-top:16px"><button class="btn btn-secondary" data-so="admin operacao" data-toast="Prazo ajustado (exemplo)">Ajustar datas</button><button class="btn btn-primary" data-so="admin operacao" disabled title="Faltam 3 itens">Avançar para a etapa 3</button></div></section>
     <section class="card"><h2>Datas do ciclo</h2><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Início · 02/10</b><span>Concluído</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Levantamento · até 18/10</b><span>Concluído</span></div></div><div class="tl-i"><span class="p"></span><div><b>Coleta termina · 30/11</b><span>Em andamento</span></div></div><div class="tl-i"><span class="p"></span><div><b>Entrega do PGR · dez/2026</b><span>Previsto</span></div></div></div>
-      <div class="note" style="margin-top:12px"><i data-i="info"></i><span>Meses 4–5 (acompanhamento e ajustes) e mês 6 (revisão de eficácia) se abrem depois da entrega.</span></div></section>
+      <div class="note" style="margin-top:12px"><i data-i="info"></i><span>Meses 4 e 5 (acompanhamento e ajustes) e mês 6 (revisão das medidas) se abrem depois da entrega. A próxima pesquisa é no mês 2 do ciclo 2.</span></div></section>
   </div>
   </div>
 
   <div data-seg-panel="ver:m6" class="stack" hidden>
+  <div class="proto-bar" data-so="rt psicologo"><span class="state-cap">Só no protótipo</span><span class="small muted">Aqui você vê como RT 2 ou Psicólogo 1, que atendem o Studio Aurora. Os outros não abrem este cliente.</span></div>
   <section class="card"><div class="steps"><div class="step done"><span class="node"></span><b>1 Levantamento</b></div><div class="step done"><span class="node"></span><b>2 Avaliação</b></div><div class="step done"><span class="node"></span><b>3 Entrega</b></div><div class="step done"><span class="node"></span><b>4 Acompanhamento</b></div><div class="step done"><span class="node"></span><b>5 Ajustes</b></div><div class="step now"><span class="node"></span><b>6 Revisão</b></div></div></section>
-  <div class="cols">
+  <div class="cols" style="grid-template-columns:minmax(0,1fr)">
     <section class="card stack"><div class="card-head" style="padding:0"><h2>Etapa 6 · Revisão · Studio Aurora, ciclo 2</h2><span class="chip dark">Em andamento</span></div>
-      <p class="small muted">A medida funcionou? Cada medida do plano recebe uma avaliação de eficácia com base na prova e na nova coleta.</p>
-      <div class="scroll-x"><table class="t pad rows"><thead><tr><th>Medida</th><th>Prova</th><th>Fator antes → depois</th><th>Eficácia</th></tr></thead><tbody>
-        <tr><td><b>Agenda com intervalo entre atendimentos</b></td><td>Validada</td><td>Demandas 72 → 58</td><td><select aria-label="Eficácia"><option>Eficaz</option><option>Parcial</option><option>Sem efeito</option></select></td></tr>
-        <tr><td><b>Reunião quinzenal da equipe</b></td><td>Validada</td><td>Apoio 61 → 49</td><td><select aria-label="Eficácia"><option>Eficaz</option><option>Parcial</option><option>Sem efeito</option></select></td></tr>
-        <tr><td><b>Descrição das funções da recepção</b></td><td>Sem prova</td><td>Clareza 55 → 56</td><td><select aria-label="Eficácia"><option>Sem efeito</option><option>Parcial</option><option>Eficaz</option></select></td></tr></tbody></table></div>
+      <p class="small muted">A medida funcionou? Avalie pela prova e pela conversa com os trabalhadores. A pesquisa do ciclo 2 ajuda a comparar, mas não decide sozinha. <b>Quem avalia é o psicólogo ou o responsável técnico do cliente.</b></p>
+      <div class="note" data-so="admin operacao"><i data-i="lock"></i><span><b>Somente leitura no seu perfil.</b> Psicólogo 1 e RT 2 ainda não avaliaram.</span></div>
+      <div class="scroll-x"><table class="t pad rows"><thead><tr><th>Medida</th><th>Prova</th><th>Pesquisa 1 → 2</th><th>Resultado</th><th>Próximo passo</th></tr></thead><tbody>
+        <tr><td><b>Agenda com intervalo entre atendimentos</b></td><td>Validada</td><td>Demandas 72 → 58</td><td><select class="inp ef" style="min-width:150px" aria-label="Resultado"><option value="">A avaliar</option><option>Funcionou</option><option>Em parte</option><option>Não funcionou</option></select></td><td class="px muted-s">—</td></tr>
+        <tr><td><b>Reunião quinzenal da equipe</b></td><td>Validada</td><td>Apoio 61 → 49</td><td><select class="inp ef" style="min-width:150px" aria-label="Resultado"><option value="">A avaliar</option><option>Funcionou</option><option>Em parte</option><option>Não funcionou</option></select></td><td class="px muted-s">—</td></tr>
+        <tr><td><b>Descrição das funções da recepção</b></td><td>Sem prova</td><td>Clareza 55 → 56</td><td><select class="inp ef" style="min-width:150px" aria-label="Eficácia" disabled title="Sem prova não dá para avaliar"><option>Falta a prova</option></select></td><td class="muted-s">Novo prazo no próximo ciclo</td></tr></tbody></table></div>
       <div class="stack-s">
-        <div class="check"><input type="checkbox" checked> Reavaliação: nova coleta com o mesmo instrumento <span class="who">83% · encerrada 20/10</span></div>
-        <div class="check"><input type="checkbox" checked> Comparação ciclo × ciclo publicada no portal <span class="who">Psicólogo 1 · 30/10</span></div>
-        <div class="check"><input type="checkbox" checked> Inventário e plano atualizados (v2) <span class="who">RT 2 · 30/10</span></div>
-        <div class="check"><input type="checkbox" checked> Dossiê revisado pelo advogado <span class="who">Advogado da Lastra · 05/11</span></div>
-        <div class="check"><input type="checkbox"> Devolutiva do ciclo com a liderança <span class="who">a agendar</span></div></div>
-      <div class="form-actions"><button class="btn btn-secondary" data-toast="Renovação passada ao comercial (exemplo)">Pedir proposta de renovação</button><button class="btn btn-primary" disabled title="Falta 1 item">Encerrar o ano do contrato</button></div></section>
-    <section class="card"><h2>Comparação entre ciclos</h2><div class="cmp" style="margin-top:8px"><span class="h">Fator</span><span class="h">Ciclo 1</span><span class="h">Ciclo 2</span><span class="h">Diferença</span>
-      <b>Demandas</b><span>72</span><span>58</span><span>−14</span><b>Apoio</b><span>61</span><span>49</span><span>−12</span><b>Clareza</b><span>55</span><span>56</span><span>+1</span><b>Mudanças</b><span>48</span><span>45</span><span>−3</span></div>
-      <div class="note" style="margin-top:12px"><i data-i="info"></i><span>Índice de 0 a 100: quanto menor, melhor. O contrato do Studio Aurora vence em 04/12; a renovação está com o comercial.</span></div></section>
+        <label class="check"><input type="checkbox" checked disabled> Pesquisa do ciclo 2, com as mesmas perguntas <span class="who">83% · encerrada 30/07</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Comparação entre as pesquisas publicada no portal <span class="who">Psicólogo 1 · 14/08</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Inventário e plano atualizados (v2) <span class="who">RT 2 · 14/08</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Dossiê revisado pelo advogado <span class="who">Advogado da Lastra · 05/11</span></label>
+        <label class="check"><input type="checkbox" checked disabled> Conversa com os trabalhadores sobre as medidas <span class="who">ata de 10/11, sem nomes</span></label>
+        <label class="check"><input type="checkbox" disabled id="ckEf"> Medidas avaliadas <span class="who" id="ckEfT">0 de 2</span></label>
+        <label class="check"><input type="checkbox" disabled> Devolutiva do ciclo com a liderança <span class="who">a agendar</span></label></div>
+      <div class="form-actions" data-so="rt psicologo"><label class="field" style="flex:1 1 260px">Por quê, em uma frase<input type="text" id="efP" placeholder="O cliente lê esta explicação"></label><button class="btn btn-primary" id="efB" disabled title="Avalie as 2 medidas e escreva o porquê">Publicar revisão</button></div>
+      <div class="form-actions" data-so="admin operacao"><a class="btn btn-secondary" data-so="admin" href="interno-propostas.html?abrir=renovacao">Ver renovação</a><button class="btn btn-secondary" data-so="operacao" data-toast="Lembrete enviado ao comercial (exemplo)">Cobrar a renovação do comercial</button><button class="btn btn-primary" disabled title="Faltam 2 itens">Fechar o ciclo 2</button></div></section>
+    <section class="card"><h2>Comparação entre ciclos</h2><div class="scroll-x"><div class="cmp" style="margin-top:8px"><span class="h">Fator</span><span class="h">Ciclo 1</span><span class="h">Ciclo 2</span><span class="h">Diferença</span>
+      <b>Demandas</b><span>72</span><span>58</span><span>−14</span><b>Apoio</b><span>61</span><span>49</span><span>−12</span><b>Clareza</b><span>55</span><span>56</span><span>+1</span><b>Mudanças</b><span>48</span><span>45</span><span>−3</span></div></div>
+      <div class="note" style="margin-top:12px"><i data-i="info"></i><span>Índice de 0 a 100: quanto menor, melhor. O contrato do Studio Aurora vence em 04/12; a renovação está com o comercial.</span></div>
+      <h2 style="margin-top:20px">Fim do contrato</h2><div class="tl" style="margin-top:8px"><div class="tl-i"><span class="p dark"></span><div><b>05/10 · proposta de renovação enviada</b><span>60 dias antes do fim</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>03/11 · cliente pediu uma conversa</b><span>Com o comercial, responder até 10/11</span></div></div><div class="tl-i"><span class="p"></span><div><b>Se renovar</b><span>O ciclo 3 começa em 05/12, com a mesma equipe</span></div></div><div class="tl-i"><span class="p"></span><div><b>Se não renovar</b><span>Fechar o dossiê, entregar o pacote, mudar o acesso para só leitura e liberar a vaga na agenda da banca</span></div></div></div></section>
   </div>
   </div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>if (!/^(rt|psicologo)$/.test(document.body.dataset.perfil)) document.querySelectorAll('.ef').forEach(s => s.disabled = true);
+  /* só visual: o próximo passo acompanha o resultado; publica quando tudo foi avaliado */
+  (function () {
+    const PX = { '': '—', 'Funcionou': 'Manter', 'Em parte': 'Ajustar no próximo ciclo', 'Não funcionou': 'Trocar a medida' }, E = [...document.querySelectorAll('.ef')].filter(s => s.options.length > 1), b = document.getElementById('efB'), p = document.getElementById('efP');
+    const up = () => { const n = E.filter(s => s.value).length; E.forEach(s => s.closest('tr').querySelector('.px').textContent = PX[s.value]); document.getElementById('ckEfT').textContent = n + ' de 2'; document.getElementById('ckEf').checked = n === 2; if (b) b.disabled = n < 2 || !p.value.trim(); };
+    E.forEach(s => s.onchange = up); if (p) p.oninput = up;
+    if (b) b.onclick = () => { E.forEach(s => s.disabled = true); p.disabled = b.disabled = true; b.textContent = 'Publicada'; toast('Revisão publicada no portal, com o seu nome (exemplo)'); };
+    if (new URLSearchParams(location.search).get('ver') === 'm6') document.querySelector('[data-seg=ver] [data-v=m6]').click();
+  })();</script>
 </body>
 </html>

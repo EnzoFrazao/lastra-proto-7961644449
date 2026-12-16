@@ -10,29 +10,30 @@
 <body data-shell="interno" data-perfis="admin" data-page="auditoria" data-crumb="Auditoria">
 <div class="app"><div class="app-main"><main>
   <section class="head"><div><h1 class="h2">Auditoria</h1><p>Registro de quem acessou ou alterou dados de clientes e de colaboradores (LGPD, art. 37). Não pode ser editado.</p></div><button class="btn btn-secondary" data-toast="Registro exportado (exemplo)"><i data-i="download"></i> Exportar</button></section>
-  <div class="toolbar"><select class="inp" id="audCli" aria-label="Cliente"><option value="">Todos os clientes</option><option value="padaria">Padaria Sol Nascente</option><option value="mercadinho">Mercadinho Bom Preço</option><option value="clinica">Clínica Vida Plena</option></select><select class="inp" aria-label="Pessoa"><option>Todas as pessoas</option><option>Ana Ribeiro</option><option>RT 1</option><option>Psicólogo 2</option></select><select class="inp" aria-label="Tipo"><option>Todos os tipos</option><option>Leitura de dados</option><option>Edição</option><option>Assinatura</option><option>Exportação</option></select><select class="inp" aria-label="Período"><option>Últimos 30 dias</option><option>Últimos 7 dias</option></select></div>
+  <div class="toolbar"><select class="inp" id="audCli" aria-label="Cliente"><option value="">Todos os clientes</option><option value="padaria">Padaria Sol Nascente</option><option value="mercadinho">Mercadinho Bom Preço</option><option value="pousada">Pousada Beira-Mar</option></select><select class="inp" id="audPes" aria-label="Pessoa"><option value="">Todas as pessoas</option><option>Ana Ribeiro</option><option>RT 1</option><option>Psicólogo 2</option></select><select class="inp" id="audTip" aria-label="Tipo"><option value="">Todos os tipos</option><option value="Leitura">Leitura de dados</option><option>Edição</option><option>Assinatura</option><option>Exportação</option></select><select class="inp" id="audPer" aria-label="Período"><option value="">Últimos 30 dias</option><option value="13">Últimos 3 dias</option></select></div>
   <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Quando</th><th>Pessoa</th><th>Ação</th><th>Cliente</th><th>Detalhe</th></tr></thead><tbody>
     <tr><td>14/11 10:05</td><td>Advogado da Lastra</td><td><span class="chip dark">Leitura</span></td><td>Mercadinho Bom Preço</td><td>Abriu o termo de tratamento de dados</td></tr>
-    <tr><td>14/11 08:20</td><td>Psicólogo 2</td><td><span class="chip dark">Leitura</span></td><td>Padaria Sol Nascente</td><td>Abriu análise agregada</td></tr>
+    <tr><td>14/11 08:20</td><td>Psicólogo 2</td><td><span class="chip dark">Leitura</span></td><td>Padaria Sol Nascente</td><td>Abriu o inventário v0.3 e comentou</td></tr>
     <tr><td>13/11 14:05</td><td>RT 1</td><td><span class="chip">Edição</span></td><td>Padaria Sol Nascente</td><td>Inventário v0.2 → v0.3</td></tr>
     <tr><td>12/11 09:41</td><td>Ana Ribeiro</td><td><span class="chip">Edição</span></td><td>Padaria Sol Nascente</td><td>Contato do cliente</td></tr>
-    <tr><td>10/11 17:12</td><td>RT 2</td><td><span class="chip ok">Assinatura</span></td><td>Clínica Vida Plena</td><td>Enquadramento v1</td></tr>
-    <tr><td>09/11 11:30</td><td>Sócio administrador</td><td><span class="chip warn">Exportação</span></td><td>Todos</td><td>Lista de clientes (CSV)</td></tr></tbody></table></div>
+    <tr><td>07/11 17:12</td><td>RT 2</td><td><span class="chip ok">Assinatura</span></td><td>Pousada Beira-Mar</td><td>Enquadramento v1</td></tr>
+    <tr><td>06/11 11:30</td><td>Sócio administrador</td><td><span class="chip warn">Exportação</span></td><td>Todos</td><td>Lista de clientes (CSV)</td></tr></tbody></table></div>
     <div class="pager"><span id="audN">6 de 214 registros</span><span class="inline"><button class="btn btn-ghost btn-sm" disabled>Anterior</button><button class="btn btn-ghost btn-sm">Próxima</button></span></div></div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
 <script>
-  /* filtro por cliente; a ficha do cliente abre esta tela com ?cliente=… (exemplo) */
+  /* filtros por cliente, pessoa, tipo e período; a ficha do cliente abre esta tela com ?cliente=… (exemplo) */
   (function () {
     const sel = document.getElementById('audCli'), n = document.getElementById('audN'); if (!sel) return;
+    const [pes, tip, per] = ['audPes', 'audTip', 'audPer'].map(i => document.getElementById(i));
     const rows = [...document.querySelectorAll('table.t tbody tr')];
     function ap() {
       const nome = sel.value ? sel.selectedOptions[0].text : ''; let v = 0;
-      rows.forEach(r => { const on = !nome || r.cells[3].textContent === nome; r.hidden = !on; if (on) v++; });
-      n.textContent = nome ? v + (v === 1 ? ' registro' : ' registros') + ' deste cliente (exemplo)' : v + ' de 214 registros';
+      rows.forEach(r => { const on = (!nome || r.cells[3].textContent === nome) && (!pes.value || r.cells[1].textContent === pes.value) && (!tip.value || r.cells[2].textContent === tip.value) && (!per.value || +r.cells[0].textContent.slice(0, 2) >= +per.value); r.hidden = !on; if (on) v++; });
+      n.textContent = nome || pes.value || tip.value || per.value ? v + (v === 1 ? ' registro' : ' registros') + ' neste filtro (exemplo)' : v + ' de 214 registros';
     }
     const q = new URLSearchParams(location.search).get('cliente'); if (q && [...sel.options].some(o => o.value === q)) sel.value = q;
-    sel.addEventListener('change', ap); ap();
+    [sel, pes, tip, per].forEach(x => x.addEventListener('change', ap)); ap();
   })();
 </script>
 </body>

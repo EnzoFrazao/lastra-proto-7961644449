@@ -12,7 +12,7 @@
 <div class="app"><div class="app-main"><main>
   <section class="head"><div><h1 class="h2">Modelos e regras</h1><p>Modelos de documento e as regras normativas que alimentam o enquadramento confirmado e o enquadramento grátis.</p></div></section>
   <div data-tabs class="tabs-wrap">
-    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="modelos">Modelos (A17)</button><button role="tab" data-tab="regras">Regras normativas (A18)</button></div>
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="modelos">Modelos</button><button role="tab" data-tab="regras">Regras normativas</button></div>
 
     <section role="tabpanel">
       <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Modelo</th><th>Versão</th><th>Revisado por</th><th>Situação</th></tr></thead><tbody>
@@ -28,13 +28,16 @@
     <section role="tabpanel" hidden>
       <div class="banner"><i data-i="warn"></i><span>Regra com data de validade: revisar em 23/12/2026 (a verificar) 🔎. Ao mudar um parâmetro, o sistema registra a versão e a data.</span></div>
       <article class="card stack"><h2>Parâmetros vigentes</h2>
-        <div class="setting"><div><b><code class="k">SUSPENSAO_STF_ATIVA</code></b><span class="muted-s" style="display:block">Eficácia sancionatória suspensa (ADPF 1316). A obrigação e o uso em ação trabalhista continuam. Texto do site e do resultado do enquadramento estimado acompanham este parâmetro.</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div>
+        <div class="setting"><div><b><code class="k">SUSPENSAO_STF_ATIVA</code></b><span class="muted-s" style="display:block">Eficácia sancionatória suspensa (ADPF 1316). A obrigação de cuidar dos riscos continua. Texto do site e do resultado do enquadramento estimado acompanham este parâmetro.</span></div><label class="sw"><input type="checkbox" checked id="stf" aria-label="Suspensão do STF ativa"><i></i></label></div>
         <div class="grid3"><label class="field">Versão da norma<input type="text" value="NR-1 · 2026-10-29" readonly></label><label class="field">Atualizado em<input type="text" value="24/09/2026" readonly></label><label class="field">Fonte<input type="text" value="Portal oficial do MTE (a verificar)" readonly></label></div>
         <div class="note"><i data-i="info"></i><span>Mudar este parâmetro troca o texto em todos os lugares ao mesmo tempo. Quem altera fica registrado na auditoria.</span></div>
-        <div class="form-actions"><button class="btn btn-ghost">Descartar</button><button class="btn btn-primary" data-toast="Nova versão das regras registrada (exemplo)">Publicar nova versão</button></div></article>
+        <div class="setting"><div><b>Conferência do advogado</b><span class="muted-s" style="display:block">Obrigatória antes de publicar uma nova versão.</span></div><span class="chip warn">Pendente</span></div>
+        <div class="note" data-so="operacao"><i data-i="lock"></i><span><b>Somente leitura no seu perfil.</b> Só a Administração publica uma nova versão das regras.</span></div>
+        <div class="form-actions" data-so="admin"><button class="btn btn-secondary" data-toast="Pedido enviado ao advogado (exemplo)">Pedir conferência ao advogado</button><button class="btn btn-primary" disabled title="Falta a conferência do advogado">Publicar nova versão</button></div></article>
     </section>
   </div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>if (document.body.dataset.perfil !== 'admin' && document.getElementById('stf')) document.getElementById('stf').disabled = true;</script>
 </body>
 </html>

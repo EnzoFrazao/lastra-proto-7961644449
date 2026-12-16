@@ -5,27 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Pendências (P05) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-16b"><link rel="stylesheet" href="assets/portal.css?v=2026-12-16b"><link rel="stylesheet" href="assets/ui.css">
 </head>
-<body data-shell="portal" data-page="pendencias" data-crumb="Pendências">
+<body data-shell="portal" data-papeis="socia rh" data-page="pendencias" data-crumb="Pendências">
 <div class="app"><div class="app-main"><main>
   <section class="head">
     <div><h1 class="h2">Pendências</h1><p>O que espera uma ação, da sua empresa e da Lastra.</p></div>
-    <div class="pillrow" data-filter="p" role="group" aria-label="Filtrar pendências"><button data-f="abertas" aria-pressed="true">Todas · <span data-count="p:abertas">4</span></button><button data-f="empresa">Da empresa · <span data-count="p:empresa">3</span></button><button data-f="lastra">Com a Lastra · <span data-count="p:lastra">1</span></button><button data-f="feitas">Concluídas · <span data-count="p:feitas">5</span></button></div>
+    <div class="pillrow" id="filtro" data-filter="p" role="group" aria-label="Filtrar pendências"><button data-f="abertas" aria-pressed="true">Todas · <span data-count="p:abertas">4</span></button><button data-f="empresa">Da empresa · <span data-count="p:empresa">3</span></button><button data-f="lastra">Com a Lastra · <span data-count="p:lastra">1</span></button><button data-f="feitas">Concluídas · <span data-count="p:feitas">5</span></button></div>
   </section>
+  <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver as pendências em:</span><div class="seg" id="mesSeg"><button data-v="2" aria-pressed="true">Hoje (mês 2)</button><button data-v="3" aria-pressed="false">Mês 3</button><button data-v="4" aria-pressed="false">Mês 4</button><button data-v="5" aria-pressed="false">Mês 5</button><button data-v="6" aria-pressed="false">Mês 6</button></div></div>
   <p class="who"><i data-i="lock"></i> Quem age nas pendências: sócia-administradora e gestor/RH.</p>
 
-  <div class="card flat" id="lista">
-    <div class="item" data-fr="p" data-st="abertas empresa"><button class="ck" role="checkbox" aria-checked="false" aria-label="Marcar como feita: lembrete final da pesquisa"></button><div><b>Mandar o lembrete final da pesquisa</b><span class="s">Empresa · Marina Costa · mensagem pronta e cartaz com QR em Pesquisa e resultados</span></div><div class="inline"><span class="chip warn">20/11</span><button class="btn btn-secondary btn-sm" data-open="dr1" aria-label="Resolver: lembrete final da pesquisa">Resolver</button></div></div>
-    <div class="item" data-fr="p" data-st="abertas empresa"><button class="ck" role="checkbox" aria-checked="false" aria-label="Marcar como feita: jornadas, metas e escalas"></button><div><b>Informar jornadas, metas e escalas</b><span class="s">Empresa · Carlos Sousa · 3 de 4 setores informados, falta o Administrativo</span></div><div class="inline"><span class="chip">27/11</span><button class="btn btn-secondary btn-sm" data-open="dr2" aria-label="Resolver: jornadas, metas e escalas">Resolver</button></div></div>
-    <div class="item" data-fr="p" data-st="abertas empresa"><button class="ck" role="checkbox" aria-checked="false" aria-label="Marcar como feita: horário para entrevistas e grupos"></button><div><b>Liberar horário para entrevistas e grupos</b><span class="s">Empresa · Marina Costa · só data, hora e setor; a Lastra monta os grupos</span></div><div class="inline"><span class="chip">28/11</span><button class="btn btn-secondary btn-sm" data-open="dr3" aria-label="Resolver: horário para entrevistas e grupos">Resolver</button></div></div>
+  <div class="card flat lista" id="outro" hidden></div>
+  <div class="card flat lista" id="lista">
+    <div class="item" data-fr="p" data-st="abertas empresa"><span class="ck" aria-hidden="true"></span><div><b>Mandar o lembrete final da pesquisa</b><span class="s">Empresa · Marina Costa · mensagem pronta e cartaz com QR em Pesquisa e resultados</span></div><div class="inline"><span class="chip warn">20/11</span><button class="btn btn-secondary btn-sm" data-open="dr1" id="b1" aria-label="Resolver: lembrete final da pesquisa">Resolver</button></div></div>
+    <div class="item" data-fr="p" data-st="abertas empresa"><span class="ck" aria-hidden="true"></span><div><b>Informar jornadas, metas e escalas</b><span class="s">Empresa · Carlos Sousa · 3 de 4 setores informados, falta o Administrativo</span></div><div class="inline"><span class="chip">27/11</span><button class="btn btn-secondary btn-sm" data-open="dr2" id="b2" aria-label="Resolver: jornadas, metas e escalas">Resolver</button></div></div>
+    <div class="item" data-fr="p" data-st="abertas empresa"><span class="ck" aria-hidden="true"></span><div><b>Liberar horário para entrevistas e grupos</b><span class="s">Empresa · Marina Costa · só data, hora e setor; a Lastra monta os grupos</span></div><div class="inline"><span class="chip">28/11</span><button class="btn btn-secondary btn-sm" data-open="dr3" id="b3" aria-label="Resolver: horário para entrevistas e grupos">Resolver</button></div></div>
     <div class="item" data-fr="p" data-st="abertas lastra"><span class="ck" style="border-style:dashed" title="Item da Lastra" aria-hidden="true"></span><div><b>Revisar o inventário de riscos</b><span class="s">Lastra · responsável técnico · você acompanha, não precisa agir</span></div><span class="chip ok">Em andamento</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: assinar e divulgar o comunicado aos trabalhadores"></button><div><b>Assinar e divulgar o comunicado aos trabalhadores</b><span class="s">Concluída em 06/11 por Marina Costa · registro #0398 no dossiê</span></div><span class="chip ok">Feita</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: dar ciência no enquadramento"></button><div><b>Dar ciência no enquadramento</b><span class="s">Concluída em 31/10 por Marina Costa · registro #0389 no dossiê</span></div><span class="chip ok">Feita</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: agendar a consulta aos trabalhadores"></button><div><b>Agendar a consulta aos trabalhadores</b><span class="s">Concluída em 20/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: responder o levantamento"></button><div><b>Responder o levantamento</b><span class="s">Concluída em 18/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: confirmar dados e setores"></button><div><b>Confirmar dados e setores</b><span class="s">Concluída em 05/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
-    <div class="item" data-fr="p" data-st="feitas"><button class="ck" role="checkbox" aria-checked="true" aria-label="Concluída: assinar o contrato"></button><div><b>Assinar o contrato</b><span class="s">Concluída em 02/10 · documento no dossiê</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Assinar e divulgar o comunicado aos trabalhadores</b><span class="s">Concluída em 06/11 por Marina Costa · registro #0398 no dossiê</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Dar ciência no enquadramento</b><span class="s">Concluída em 31/10 por Marina Costa · registro #0389 no dossiê</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Responder o levantamento</b><span class="s">Concluída em 18/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Agendar a consulta aos trabalhadores</b><span class="s">Concluída em 14/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Confirmar dados e setores</b><span class="s">Concluída em 05/10 por Marina Costa</span></div><span class="chip ok">Feita</span></div>
+    <div class="item" data-fr="p" data-st="feitas"><span class="ck feito" aria-hidden="true"></span><div><b>Assinar o contrato</b><span class="s">Concluída em 02/10 · documento no dossiê</span></div><span class="chip ok">Feita</span></div>
     <div class="empty" data-empty="p" hidden style="padding:32px 24px"><i data-i="check" class="xl"></i><b>Tudo em dia por aqui.</b><span>Quando surgir uma ação, ela aparece aqui e você recebe um aviso.</span></div>
   </div>
 </main></div></div>
@@ -33,24 +35,51 @@
 <aside class="drawer" id="dr1"><div class="drawer-h"><div><span class="label muted">Pendência · Empresa · prazo 20/11</span><h2 class="h4" style="margin-top:4px">Mandar o lembrete final da pesquisa</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
   <div class="drawer-b"><p class="small muted">A pesquisa está com 62% de adesão (31 de 50) e fecha em 30/11. Acima de 50%, a leitura é mais confiável. Um lembrete ao time todo ajuda a ampliar as respostas.</p>
     <div class="card soft stack-s"><b class="small">Link, mensagem pronta e cartaz com QR</b><span class="muted-s">Ficam em um só lugar: Pesquisa e resultados.</span><a class="btn btn-secondary btn-sm" style="justify-self:start" href="portal-resultados.html#pesquisa">Abrir mensagem pronta e QR <i data-i="arrow"></i></a></div>
+    <label class="field">Como foi enviado<select data-req><option value="">Selecione</option><option>Grupo da equipe no WhatsApp</option><option>Cartaz no mural</option><option>Aviso em reunião</option><option>Mais de um jeito</option></select></label>
     <label class="field">Observação (opcional)<textarea placeholder="Ex.: enviamos no grupo do turno da manhã"></textarea></label></div>
-  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Pendência marcada como feita (exemplo)" data-close>Marcar como feita</button></div></aside>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-fim="1">Marcar como feita</button></div></aside>
 <aside class="drawer" id="dr2"><div class="drawer-h"><div><span class="label muted">Pendência · Empresa · prazo 27/11</span><h2 class="h4" style="margin-top:4px">Informar jornadas, metas e escalas</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
   <div class="drawer-b"><p class="small muted">A Lastra usa isso para analisar a organização do trabalho e montar o inventário de riscos. Nada aqui identifica pessoas.</p>
     <div class="inline"><span class="chip ok">Setores informados: 3 de 4</span> <span class="muted-s">Falta: Administrativo (exemplo)</span></div>
     <label class="field">Setor<select><option>Produção</option><option>Atendimento</option><option>Entrega</option><option selected>Administrativo</option></select></label>
-    <div class="grid2"><label class="field">Horas por semana<input type="text" inputmode="numeric" placeholder="Ex.: 44"></label><label class="field">Folgas por semana<input type="text" inputmode="numeric" placeholder="Ex.: 1"></label></div>
-    <div class="grid2"><label class="field">Intervalo diário (min)<input type="text" inputmode="numeric" placeholder="Ex.: 60"></label><label class="field">Pico de demanda<select><option>Sexta e sábado</option><option>Início do mês</option><option>Sem pico</option></select></label></div>
+    <div class="grid2"><label class="field">Horas por semana<input type="text" inputmode="numeric" placeholder="Ex.: 44" data-req></label><label class="field">Folgas por semana<input type="text" inputmode="numeric" placeholder="Ex.: 1" data-req></label></div>
+    <div class="grid2"><label class="field">Intervalo diário (min)<input type="text" inputmode="numeric" placeholder="Ex.: 60" data-req></label><label class="field">Pico de demanda<select><option>Sexta e sábado</option><option>Início do mês</option><option>Sem pico</option></select></label></div>
     <label class="field">Metas e prazos que pesam no dia a dia<textarea placeholder="Ex.: metas de produção, prazos de entrega, picos de movimento"></textarea></label>
     <div class="note"><i data-i="info"></i><span>Repita para cada setor. Informe só o setor, nunca nomes.</span></div>
     <button type="button" class="uploadbox" style="width:100%;cursor:pointer" data-toast="Escolha de arquivo (exemplo)"><i data-i="upload" class="l"></i><b>Anexar escala de trabalho</b><span class="small">PDF ou foto · até 10 MB</span></button></div>
-  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Informações enviadas à Lastra (exemplo)" data-close>Enviar</button></div></aside>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-fim="2">Enviar</button></div></aside>
 <aside class="drawer" id="dr3"><div class="drawer-h"><div><span class="label muted">Pendência · Empresa · prazo 28/11</span><h2 class="h4" style="margin-top:4px">Liberar horário para entrevistas e grupos</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
   <div class="drawer-b"><p class="small muted">Só data, hora e setor. A Lastra nunca mostra quem respondeu à pesquisa.</p>
-    <div class="grid2"><label class="field">Data<input type="text" value="02/12/2026"></label><label class="field">Horário<input type="text" value="14:00 – 15:00"></label></div>
+    <div class="grid2"><label class="field">Data<input type="text" value="27/11/2026" data-req></label><label class="field">Horário<input type="text" value="14:00 – 15:00" data-req></label></div>
     <label class="field">Setor<select><option>Produção</option><option>Atendimento</option><option>Entrega</option><option>Administrativo</option></select></label></div>
-  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Horário enviado à Lastra (exemplo)" data-close>Enviar</button></div></aside>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-fim="3">Enviar</button></div></aside>
 
-<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/empresa-mercadinho.js?v=2026-12-16b"></script><script src="assets/portal.js?v=2026-12-16b"></script><script src="assets/logo.js"></script>
+<script>
+  /* só visual: a pendência só fica feita depois da resposta pedida na gaveta */
+  const DOC = 'portal-documentos.html', PL = 'portal-plano.html?ver=m5#medidas';
+  const MES = {
+    3: [['Dar ciência no relatório psicossocial', 'Empresa · Marina Costa · só dados agregados', '10/12', 1, DOC], ['Dar ciência no PGR', 'Empresa · Marina Costa · inventário e critérios vão junto', '10/12', 1, DOC], ['Agendar a devolutiva', 'Empresa · primeiro a direção, depois os trabalhadores em grupo', '15/12', 0, ''], ['Confirmar responsável e prazo de cada medida', 'Empresa · Marina Costa · na devolutiva, antes de o plano começar', '15/12', 0, '']],
+    4: [['Revisar metas e prazos da produção', 'Empresa · Marina Costa · anexar a prova na medida', '15/01', 1, PL], ['Treinar chefias em comunicação respeitosa', 'Empresa · Carlos Sousa', '15/02', 0, PL], ['Criar escala de folgas do turno da manhã', 'Empresa · Marina Costa', '20/02', 0, PL]],
+    5: [['Revisar metas e prazos da produção', 'Empresa · Marina Costa · em atraso desde 15/01', 'Em atraso', 1, PL], ['Concluir a escala de folgas', 'Empresa · Marina Costa', '20/02', 0, PL], ['Definir descrição de funções do atendimento', 'Empresa · Marina Costa', '28/02', 0, PL]],
+    6: [['Enviar a prova: descrição das funções', 'Empresa · sem prova, a medida não é avaliada', '10/03', 1, 'portal-plano.html?ver=m6'], ['Liberar 30 minutos para a conversa', 'Empresa · trabalhadores, em grupo e sem chefia', '12/03', 0, ''], ['Conferir dados e setores para o 2º ciclo', 'Empresa · só o que mudou', '25/03', 0, 'portal-empresa.html']]
+  };
+  function verMes(v) {
+    const o = document.getElementById('outro'), hoje = v === '2';
+    document.querySelectorAll('#mesSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    document.getElementById('filtro').style.display = hoje ? '' : 'none'; document.getElementById('lista').hidden = !hoje; o.hidden = hoje;
+    if (!hoje) o.innerHTML = MES[v].map(([t, s, d, w, h]) => `<div class="item"><span class="ck" aria-hidden="true"></span><div><b>${t}</b><span class="s">${s}</span></div><div class="inline"><span class="chip ${w ? 'warn' : ''}">${d}</span>${h ? `<a class="btn btn-secondary btn-sm" href="${h}" aria-label="Resolver: ${t}">Resolver</a>` : `<button class="btn btn-secondary btn-sm" aria-label="Resolver: ${t}" data-toast="Aqui a empresa escolhe e envia (exemplo)">Resolver</button>`}</div></div>`).join('');
+  }
+  document.querySelectorAll('#mesSeg button').forEach(b => b.addEventListener('click', () => verMes(b.dataset.v)));
+  { const m = new URLSearchParams(location.search).get('mes'); if (MES[m]) verMes(m); }
+  const FIM = { 1: 'Lembrete registrado (exemplo)', 2: 'Informações enviadas à Lastra (exemplo)', 3: 'Horário enviado à Lastra (exemplo)' };
+  document.querySelectorAll('[data-fim]').forEach(b => b.addEventListener('click', () => {
+    const d = b.closest('.drawer'), vazio = [...d.querySelectorAll('[data-req]')].find(x => !x.value.trim());
+    if (vazio) { vazio.focus(); toast('Falta preencher: ' + vazio.closest('label').firstChild.textContent.trim().toLowerCase()); return; }
+    const it = document.getElementById('b' + b.dataset.fim).closest('.item');
+    it.dataset.st = 'feitas'; it.querySelector('.ck').classList.add('feito'); it.lastElementChild.innerHTML = '<span class="chip ok">Feita</span>';
+    portalCloseAll(false); portalApply_p(); toast(FIM[b.dataset.fim]);
+  }));
+</script>
 </body>
 </html>

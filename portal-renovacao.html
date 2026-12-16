@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Portal · Renovação e encerramento (P20) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-16b"><link rel="stylesheet" href="assets/portal.css?v=2026-12-16b"><link rel="stylesheet" href="assets/ui.css">
+<style>
+  .duas { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; } .duas .stack, .duas form { grid-template-columns:minmax(0,1fr); }
+  .btn.full { width:100%; white-space:normal; padding-left:16px; padding-right:16px; } .estreito { max-width:720px; }
+  .kv.duo { grid-template-columns:1fr 1fr; margin:0; } .big { width:56px; height:56px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; }
+  @media (max-width:1000px) { .duas { grid-template-columns:minmax(0,1fr); } } @media (max-width:560px) { .kv.duo { grid-template-columns:1fr; gap:14px; } }
+</style>
+</head>
+<body data-shell="portal" data-papeis="socia" data-tela="renovacao" data-page="programa" data-crumb="Renovação do contrato">
+<div class="app"><div class="app-main"><main>
+  <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver em agosto de 2027:</span><div class="seg" id="est" role="group" aria-label="Estados da renovação"><button data-v="aviso">Aviso</button><button data-v="contrato">Assinar</button><button data-v="renovado">Renovado</button><button data-v="nao">Não renovar</button><button data-v="encerrado">Encerrado</button></div></div>
+
+  <!-- AVISO E PROPOSTA -->
+  <section data-p="aviso" class="stack" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Seu contrato termina em 01/10/2027</h1><p>Ele não renova sozinho. Veja o que foi feito no ano e decida até 01/09/2027, para o 3º ciclo começar sem intervalo.</p></div></div>
+    <div class="duas">
+      <div class="stack" style="gap:24px">
+        <article class="card stack"><h2 style="margin:0">O que foi feito neste ano</h2>
+          <div class="kpi-3"><div><span class="label muted">Medidas do ciclo 1</span><p class="h3" style="margin-top:4px">3 de 6</p><p class="small muted">funcionaram</p></div><div><span class="label muted">Demandas do trabalho</span><p class="h3" style="margin-top:4px">70 → 58</p><p class="small muted">da 1ª para a 2ª pesquisa</p></div><div><span class="label muted">Dossiê</span><p class="h3" style="margin-top:4px">2 ciclos</p><p class="small muted">o 2º fecha em 01/10</p></div></div>
+          <div class="inline"><a class="btn btn-secondary btn-sm" href="portal-plano.html?ver=m6">Ver cada medida</a><a class="btn btn-secondary btn-sm" href="portal-resultados.html?ciclo=2#resultados">Ver a comparação</a></div></article>
+        <article class="card stack"><h2 style="margin:0">O que fica para o próximo ano</h2>
+          <div class="chk-l stack-s"><div class="check"><i data-i="arrow"></i><span><b>Avisar mudanças com antecedência.</b> A primeira medida não funcionou e foi trocada.</span></div><div class="check"><i data-i="arrow"></i><span><b>Escala da sexta-feira na Produção.</b> Funcionou só em parte.</span></div><div class="check"><i data-i="arrow"></i><span><b>Nova pesquisa em novembro de 2027.</b> Com as mesmas perguntas, para comparar.</span></div></div></article>
+        <article class="card stack"><h2 style="margin:0">O que muda no contrato</h2>
+          <div class="scroll-x"><table class="t pad t-cards"><thead><tr><th>Item</th><th>Hoje</th><th>Próximo ano</th></tr></thead><tbody>
+            <tr><td data-l="Item"><b>Vigência</b></td><td data-l="Hoje">02/10/2026 a 01/10/2027</td><td data-l="Próximo ano">02/10/2027 a 01/10/2028</td></tr>
+            <tr><td data-l="Item"><b>Empregados CLT</b></td><td data-l="Hoje">50</td><td data-l="Próximo ano">52 · mesma faixa</td></tr>
+            <tr><td data-l="Item"><b>Caminho</b></td><td data-l="Hoje">PGR · grau 3</td><td data-l="Próximo ano">PGR · conferido de novo pelo RT</td></tr>
+            <tr><td data-l="Item"><b>Termo de dados</b></td><td data-l="Hoje">v1.1</td><td data-l="Próximo ano">sem mudança</td></tr></tbody></table></div></article>
+      </div>
+      <aside class="card stack"><div><span class="label muted">Valor anual · faixa de 50 a 99 empregados</span><p class="h2" style="margin-top:6px">R$ •••</p><p class="small muted">Valor de exemplo, ainda não definido.</p></div>
+        <label class="field">Pagamento<select><option>Em até 12 vezes</option><option>À vista</option></select></label><label class="field">Meio<select><option>Boleto</option><option>Pix</option></select></label>
+        <button class="btn btn-primary full" type="button" data-ir="contrato">Aceitar e ver o contrato</button>
+        <button class="btn btn-secondary full" type="button" data-toast="Pedido de conversa enviado à Lastra (exemplo)">Conversar antes</button>
+        <button class="btn btn-ghost full" type="button" data-ir="nao">Não quero renovar</button>
+        <p class="small muted">Só a sócia-administradora decide. Aceitar ainda não é assinar.</p></aside>
+    </div>
+  </section>
+
+  <!-- ASSINAR -->
+  <section data-p="contrato" hidden class="stack estreito" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Leia e assine a renovação</h1><p>O contrato novo vale de 02/10/2027 a 01/10/2028. O atual continua até o fim.</p></div></div>
+    <form class="card stack" id="fre"><div class="between"><h2 style="margin:0">Contrato do 2º ano</h2><button class="btn btn-secondary btn-sm" type="button" data-toast="Contrato aberto (exemplo)">Abrir texto completo</button></div>
+      <dl class="kv duo"><div><span>Pela empresa</span><b>Marina Costa · sócia-administradora</b></div><div><span>Código enviado para</span><b>m•••@padariasolnascente.example</b></div></dl>
+      <label class="check"><input type="checkbox" required> Li e aceito o contrato do 2º ano</label>
+      <label class="check"><input type="checkbox" required> O termo de tratamento de dados continua valendo, sem mudança</label>
+      <label class="field">Código de 6 dígitos<input type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label>
+      <div class="form-actions"><button class="btn btn-ghost" type="button" data-ir="aviso">Voltar</button><button class="btn btn-primary" type="submit"><i data-i="sig"></i> Assinar renovação</button></div></form>
+  </section>
+
+  <!-- RENOVADO -->
+  <section data-p="renovado" hidden class="estreito"><div class="card stack" style="gap:20px"><span class="big"><i data-i="check"></i></span><div><h1 class="h2" tabindex="-1">Contrato renovado.</h1><p class="muted" style="margin-top:8px">Assinado por Marina Costa em 10/08/2027. A cópia está em Documentos e foi para o seu e-mail.</p></div>
+    <div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Até 01/10/2027: o 2º ciclo termina</b><span>Nada muda no que está em andamento.</span></div></div><div class="tl-i"><span class="p"></span><div><b>02/10/2027: começa o 3º ciclo</b><span>Você confere dados e setores. Não precisa cadastrar tudo de novo.</span></div></div><div class="tl-i"><span class="p"></span><div><b>Novembro de 2027: nova pesquisa</b><span>As mesmas perguntas, com papéis e códigos novos.</span></div></div></div>
+    <div class="form-actions"><a class="btn btn-primary" href="portal-dashboard.html">Ir para a Visão geral</a><a class="btn btn-secondary" href="portal-documentos.html">Ver documentos</a></div></div></section>
+
+  <!-- NÃO RENOVAR -->
+  <section data-p="nao" hidden class="stack estreito" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Encerrar no fim do contrato</h1><p>O programa segue normal até 01/10/2027. Não há multa, porque o contrato vai até o fim.</p></div></div>
+    <form class="card stack" id="fna"><h2 style="margin:0">O que acontece depois</h2>
+      <div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>O 2º ciclo é concluído</b><span>Você recebe a revisão das medidas e o dossiê fechado.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Você baixa uma cópia de tudo</b><span>Documentos assinados, atas, provas e linha do tempo.</span></div></div><div class="tl-i"><span class="p"></span><div><b>O acesso vira só leitura</b><span>Por um prazo que a Lastra ainda vai definir.</span></div></div><div class="tl-i"><span class="p"></span><div><b>A obrigação continua com a empresa</b><span>A NR-1 pede manter a gestão dos riscos e guardar o histórico do inventário por 20 anos (item 1.5.7.3.3.1).</span></div></div></div>
+      <label class="field">Por que decidiu não renovar? (opcional)<select><option value="">Prefiro não dizer</option><option>Preço</option><option>Vou fazer com outra empresa</option><option>Vou fazer por conta própria</option><option>A empresa vai fechar ou mudar</option><option>O programa não ajudou</option></select></label>
+      <label class="check"><input type="checkbox" required> Entendi que preciso guardar a minha cópia do dossiê</label>
+      <div class="form-actions"><button class="btn btn-secondary" type="button" data-ir="aviso">Voltar</button><button class="btn btn-primary" type="submit">Confirmar que não vou renovar</button></div></form>
+    <p class="small muted">Precisa encerrar antes de 01/10/2027? A multa é proporcional ao que falta executar. <a href="portal-ajuda.html#contato">Fale com a Lastra</a>.</p>
+  </section>
+
+  <!-- ENCERRADO -->
+  <section data-p="encerrado" hidden class="stack estreito" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Programa encerrado</h1><p>O contrato terminou em 01/10/2027. Você ainda pode ler e baixar os documentos.</p></div><span class="chip"><i data-i="lock" class="s"></i> Só leitura</span></div>
+    <article class="card stack"><h2 style="margin:0">Leve a sua cópia</h2>
+      <div class="gaveta"><label class="check"><input type="checkbox" checked disabled aria-label="Documentos assinados"> Documentos assinados dos 2 ciclos <span class="chip ok">no pacote</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Inventário"> Inventário de riscos, com o histórico <span class="chip ok">no pacote</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Provas"> Plano de ação, provas e revisão das medidas <span class="chip ok">no pacote</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Linha do tempo"> Linha do tempo com os códigos de verificação <span class="chip ok">no pacote</span></label></div>
+      <p class="small muted">Respostas da pesquisa não entram no pacote. Nem a empresa nem a Lastra entregam resposta de uma pessoa.</p>
+      <div class="form-actions"><button class="btn btn-primary" type="button" data-toast="Pacote do dossiê baixado (exemplo)"><i data-i="download"></i> Baixar o pacote</button><a class="btn btn-secondary" href="portal-programa.html?ciclos=encerrados#historico">Ver ciclos anteriores</a></div></article>
+    <div class="note"><i data-i="info"></i><span>Quer voltar? A Lastra faz uma proposta nova e aproveita o histórico. <a href="portal-ajuda.html#contato">Fale com a Lastra</a>.</span></div>
+  </section>
+</main></div></div>
+<script src="assets/icons.js"></script><script src="assets/empresa-mercadinho.js?v=2026-12-16b"></script><script src="assets/portal.js?v=2026-12-16b"></script><script src="assets/logo.js"></script>
+<script>
+  /* só visual: troca de estado, nada é enviado nem guardado. ?estado=aviso|contrato|renovado|nao|encerrado */
+  (function () {
+    const P = [...document.querySelectorAll('[data-p]')], B = [...document.querySelectorAll('#est button')];
+    const ir = (v, foco) => { P.forEach(p => p.hidden = p.dataset.p !== v); B.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+      if (foco) { scrollTo(0, 0); document.querySelector(`[data-p="${v}"] h1`).focus({ preventScroll: true }); } };
+    B.forEach(b => b.onclick = () => ir(b.dataset.v));
+    document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir, true));
+    document.getElementById('fre').onsubmit = e => { e.preventDefault(); ir('renovado', true); };
+    document.getElementById('fna').onsubmit = e => { e.preventDefault(); ir('encerrado', true); toast('Decisão registrada; a tela mostra como fica depois de 01/10 (exemplo)'); };
+    const q = new URLSearchParams(location.search).get('estado'); ir(P.some(p => p.dataset.p === q) ? q : 'aviso');
+  })();
+</script>
+</body>
+</html>

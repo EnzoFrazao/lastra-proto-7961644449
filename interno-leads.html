@@ -10,15 +10,15 @@
 </head>
 <body data-shell="interno" data-perfis="admin comercial" data-page="leads" data-crumb="Leads">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Leads</h1><p>Do primeiro contato ao contrato. Origem: enquadramento grátis, solicitação de atendimento, WhatsApp ou indicação de contador.</p></div><button class="btn btn-primary" data-open="dl"><i data-i="plus"></i> Novo lead</button></section>
+  <section class="head"><div><h1 class="h2">Leads</h1><p>Do primeiro contato ao contrato. Origem: enquadramento grátis, solicitação de atendimento, WhatsApp ou indicação de contador.</p></div><button class="btn btn-primary" data-open="dl" data-l="novo"><i data-i="plus"></i> Novo lead</button></section>
   <div class="kb">
     <div class="kb-col"><h3>Contato <span>2</span></h3>
-      <article class="kb-card" data-open="dl"><b>Ateliê Maré Alta</b><span class="s">6 empregados · AEP provável</span><div class="meta"><span class="chip">Enquadramento</span><span class="chip warn">Retorno hoje</span></div></article>
-      <article class="kb-card" data-open="dl"><b>Casa do Açaí</b><span class="s">12 empregados · WhatsApp</span><div class="meta"><span class="chip">WhatsApp</span></div></article></div>
+      <button class="kb-card" type="button" data-open="dl" data-l="atelie"><b>Ateliê Maré Alta</b><span class="s">Até 9 empregados · AEP provável</span><span class="meta"><span class="chip">Enquadramento</span><span class="chip warn">Retorno hoje</span></span></button>
+      <button class="kb-card" type="button" data-open="dl" data-l="acai"><b>Casa do Açaí</b><span class="s">12 empregados · WhatsApp</span><span class="meta"><span class="chip">WhatsApp</span></span></button></div>
     <div class="kb-col"><h3>Enquadramento <span>1</span></h3>
-      <article class="kb-card" data-open="dl"><b>Barbearia Ponta d'Areia</b><span class="s">9 empregados · conferindo CNAE</span><div class="meta"><span class="chip">Contador</span></div></article></div>
+      <button class="kb-card" type="button" data-open="dl" data-l="barbearia"><b>Barbearia Ponta d'Areia</b><span class="s">9 empregados · conferindo CNAE</span><span class="meta"><span class="chip">Contador</span></span></button></div>
     <div class="kb-col"><h3>Proposta <span>1</span></h3>
-      <article class="kb-card" data-open="dl"><b>Ótica Central</b><span class="s">31 empregados · enviada em 10/11</span><div class="meta"><span class="chip info">Aguardando resposta</span></div></article></div>
+      <button class="kb-card" type="button" data-open="dl" data-l="otica"><b>Ótica Central</b><span class="s">31 empregados · enviada em 10/11</span><span class="meta"><span class="chip info">Aguardando resposta</span></span></button></div>
     <div class="kb-col"><h3>Contrato <span>0</span></h3><p class="small muted" style="padding:8px">Nenhum lead aqui agora.</p></div>
     <div class="kb-col"><h3>Perdidos <span>1</span></h3>
       <article class="kb-card"><b>Mercado do Bairro</b><span class="s">Motivo: preço fora do orçamento</span></article></div>
@@ -26,11 +26,25 @@
   <p class="caption muted">Arraste de uma coluna para outra no sistema real (aqui o quadro é só ilustração). Valores e forma de pagamento ficam em <a href="interno-propostas.html">Propostas</a> (faixas de exemplo, a validar).</p>
 </main></div></div>
 <div class="scrim" data-close></div>
-<aside class="drawer" id="dl" aria-label="Lead"><div class="drawer-h"><div><span class="label muted">Lead · contato</span><h2 class="h4" style="margin-top:4px">Ateliê Maré Alta</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
-  <div class="drawer-b stack"><div class="grid2"><label class="field">Contato<input type="text" value="Luana Prado"></label><label class="field">WhatsApp<input type="text" value="(98) 00000-0000"></label><label class="field">Origem<select><option>Enquadramento grátis</option><option>Solicitação</option><option>Contador</option></select></label><label class="field">Etapa<select><option>Contato</option><option>Enquadramento</option><option>Proposta</option><option>Contrato</option><option>Perdido</option></select></label></div>
-    <div class="note"><i data-i="info"></i><span>Enquadramento estimado: CLT sim · 6 empregados · grau 2 estimado · Simples sim → AEP provável.</span></div>
-    <label class="field">Anotações<textarea rows="3">Pediu retorno hoje à tarde. Quer saber se precisa de PGR.</textarea></label></div>
-  <div class="drawer-f"><button class="btn btn-ghost" data-close>Fechar</button><button class="btn btn-secondary" data-toast="Lead marcado como perdido (exemplo)" data-close>Marcar perdido</button><a class="btn btn-primary" href="interno-novo-cliente.html">Iniciar enquadramento</a></div></aside>
+<aside class="drawer" id="dl" aria-label="Lead"><div class="drawer-h"><div><span class="label muted">Lead</span><h2 class="h4" id="lT" style="margin-top:4px">Ateliê Maré Alta</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><div class="grid2"><label class="field">Empresa<input type="text" id="lE" value="Ateliê Maré Alta"></label><label class="field">Contato<input type="text" id="lC" value="Luana Prado"></label><label class="field">WhatsApp ou e-mail<input type="text" id="lW" value="(98) 00000-0000"></label><label class="field">Origem<select id="lO"><option>Enquadramento grátis</option><option>Solicitação</option><option>WhatsApp</option><option>Contador</option></select></label><label class="field" id="lIw">Indicado por<input type="text" id="lI" placeholder="Nome do contador ou escritório"></label><label class="field">Etapa<select id="lS"><option>Contato</option><option>Enquadramento</option><option>Proposta</option><option>Contrato</option><option>Perdido</option></select></label></div>
+    <section id="lQ" aria-label="Respostas do enquadramento grátis" style="border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:grid;gap:14px"><div class="inline" style="justify-content:space-between"><b style="font-size:14px">O que respondeu no site</b><span class="chip dark">AEP e DIR · estimado</span></div>
+      <dl class="kv" style="grid-template-columns:1fr 1fr;margin:0"><div><span>Empregado CLT</span><b>Sim</b></div><div><span>Porte</span><b>Até 9 empregados</b></div><div><span>Atividade</span><b>Comércio ou escritório</b></div><div><span>ME ou EPP</span><b>Sim</b></div></dl>
+      <p class="small muted">Veio do quiz em 15/11/2026, junto com o contato. É estimativa: quem confirma é o responsável técnico.</p><p class="small"><b>Sem pesquisa:</b> com até 9 empregados, a proposta sai com conversa e observação do trabalho.</p></section>
+    <label class="field">Anotações<textarea rows="3" id="lA">Pediu retorno hoje à tarde. Quer saber se precisa de PGR.</textarea></label></div>
+  <div class="drawer-f" style="flex-wrap:wrap"><button class="btn btn-ghost" data-close>Fechar</button><button class="btn btn-secondary" data-toast="Lead marcado como perdido (exemplo)" data-close>Marcar perdido</button><a class="btn btn-primary" id="lN" href="interno-novo-cliente.html?c=atelie">Iniciar enquadramento</a></div></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* a gaveta mostra o lead clicado (dados de exemplo) */
+  const LD = { atelie: ['Ateliê Maré Alta', 'Luana Prado', '(98) 00000-0000', 0, 0, 'Pediu retorno hoje à tarde. Quer saber se precisa de PGR.'], acai: ['Casa do Açaí', 'A preencher', '(98) 00000-0000', 2, 0, '12 empregados. Chamou pelo WhatsApp.'], barbearia: ["Barbearia Ponta d'Areia", 'A preencher', '(98) 00000-0000', 3, 1, '9 empregados. Conferindo o CNAE com o contador.'], otica: ['Ótica Central', 'A preencher', '(98) 00000-0000', 3, 2, '31 empregados. Proposta enviada em 10/11.'], novo: ['', '', '', 0, 0, ''] };
+  const ind = () => { const o = document.getElementById('lO'); document.getElementById('lIw').hidden = o.value !== 'Contador'; document.getElementById('lIw').style.display = o.value === 'Contador' ? '' : 'none'; };
+  document.getElementById('lO').addEventListener('change', ind); ind();
+  document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.l, d = LD[k], g = id => document.getElementById(id);
+    g('lT').textContent = d[0] || 'Novo lead'; g('lE').value = d[0]; g('lC').value = d[1]; g('lW').value = d[2]; g('lO').selectedIndex = d[3]; g('lS').selectedIndex = d[4]; g('lA').value = d[5];
+    g('lI').value = { barbearia: 'Contador 1 (exemplo)', otica: 'Contador 2 (exemplo)' }[k] || ''; ind();
+    g('lQ').style.display = k === 'atelie' ? 'grid' : 'none'; g('lN').hidden = d[4] > 1; g('lN').href = 'interno-novo-cliente.html' + (k === 'novo' ? '' : '?c=' + k);
+  }));
+</script>
 </body>
 </html>

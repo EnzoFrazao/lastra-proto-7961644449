@@ -75,7 +75,7 @@
      Quando existir o vídeo real: trocar .vscreen por <video>, alimentar t com timeupdate e manter data-t0/data-t1 nos <li>. ---------- */
   (function () {
     const vid = $('#vid'); if (!vid) return;
-    const screen = $('#vscreen'), scenes = $$('.scene', screen), chs = $$('#chapters li'), play = $('#vPlay'), fill = $('#vFill'), time = $('#vTime');
+    const screen = $('#vscreen'), scenes = $$('.scene', screen), chs = $$('#chapters li'), play = $('#vPlay'), fill = $('#vBar'), time = $('#vTime');
     const T = 30, END = 31; let t = 0, playing = false, last = 0, raf = 0, cur = 0, userPaused = reduce, inView = false;
     function render() {
       let i = chs.findIndex(li => t >= +li.dataset.t0 && t < +li.dataset.t1); if (i < 0) i = chs.length - 1;
@@ -182,19 +182,23 @@
     bars.forEach(b => b.classList.add('on')); diag.classList.add('is-res');
     dStep.textContent = 'Enquadramento estimado · exemplo do fluxo'; dNum.textContent = '04'; dSrc.textContent = 'Fonte: NR-1 (MTE) · conferir redação';
     if (ans[0] === 1) {
-      dQ.textContent = 'Sem empregado CLT, a NR-1 não se aplica diretamente.';
-      dOpts.innerHTML = `<div class="qz-res"><p>Quando a empresa contratar, a regra passa a valer. Se há trabalho sem registro, vale conversar.</p><div class="qz-rbtns"><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
+      dQ.textContent = 'MEI sem empregados não precisa elaborar o PGR.';
+      dOpts.innerHTML = `<div class="qz-res"><p>A dispensa é só do PGR: as demais regras que valem para o MEI continuam. Se contratar, o caminho muda. Se há trabalho sem registro, vale conversar.</p><div class="qz-rbtns"><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
     } else {
+      const conf = ans[0] === 2;   // "Outros" no vínculo: não dá para afirmar que a NR-1 vale
       const me = ans[3], at = ans[2];
       const pgr = me === 1 || at === 1;   // média/grande ou com contato com agentes: PGR completo
       const aep = me === 0 && at === 0;   // ME/EPP sem exposição, atividade de baixo risco: AEP/DIR
       const via = pgr ? 'PGR completo' : aep ? 'AEP / DIR (grau de risco estimado 1–2)' : 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa';
-      const cipa = ans[1] >= 2 ? '<p>Com 20 ou mais empregados, a CIPA e a Lei 14.457/2022 (regras de conduta, canal de denúncia) entram na conta.</p>' : '';
-      dQ.textContent = 'A NR-1 vale para a sua empresa desde 26/05/2026.';
-      dOpts.innerHTML = `<div class="qz-res"><span class="qz-tag">Caminho provável: ${via}</span><p>O STF suspendeu as multas sobre riscos psicossociais por enquanto; a obrigação continua. Atualizado em 15/12/2026.</p>${cipa}<p class="cap">Enquadramento estimado: o responsável técnico confirma com os dados da empresa.</p><div class="qz-rbtns"><a class="qz-btn" href="contato.html">Falar com a Lastra</a><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
+      const cipa = ans[1] >= 2 ? '<p>Com 20 ou mais empregados, a CIPA e a Lei 14.457/2022 (regras de conduta, canal de denúncia) entram na conta.</p>' : ans[1] === 0 ? '<p>Com até 9 empregados, a equipe é ouvida em conversa e observação, sem pesquisa, para ninguém ser identificado.</p>' : '';
+      dQ.textContent = conf ? 'Falta confirmar se a NR-1 vale para a sua empresa.' : 'A NR-1 vale para a sua empresa desde 26/05/2026.';
+      dOpts.innerHTML = `<div class="qz-res">${conf ? '<p>Ela vale para quem tem pelo menos um empregado com carteira assinada (CLT).</p>' : `<span class="qz-tag">${pgr || aep ? 'Caminho provável: ' + via : 'Caminho a confirmar: PGR ou AEP'}</span>`}<p>O STF suspendeu as multas sobre riscos psicossociais por enquanto; a obrigação continua. Atualizado em 15/12/2026.</p>${cipa}<p class="cap">Enquadramento estimado: o responsável técnico confirma com os dados da empresa.</p><form class="qz-lead" id="dLead"><b>Quer que a Lastra confirme o seu caminho?</b><label>Seu nome<input type="text" autocomplete="name" required></label><label>WhatsApp ou e-mail<input type="text" placeholder="(98) 9 0000-0000" required></label><p class="cap">Suas respostas vão junto. Usamos o contato só para falar deste enquadramento. <a href="legais.html#privacidade">Privacidade</a></p><div class="qz-rbtns"><button class="qz-btn" type="submit">Quero a confirmação</button><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></form></div>`;
+      /* só visual: troca o formulário pelo aviso de recebido, nada é enviado */
+      $('#dLead').onsubmit = e => { e.preventDefault(); $('#dLead').innerHTML = '<b role="status">Recebemos seu contato.</b><p>A Lastra vai falar com você para confirmar o caminho.</p><p class="cap">Protótipo: nada foi enviado.</p><div class="qz-rbtns"><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div>'; $('#dRe').onclick = refazer; };
     }
-    $('#dRe').onclick = () => { step = 0; ans.length = 0; renderQ(); };
+    $('#dRe').onclick = refazer;
   }
+  function refazer() { step = 0; ans.length = 0; renderQ(); }
   dNext.onclick = next;
   dBack.onclick = () => { step = Math.max(0, step - 1); renderQ(); };
   renderQ();

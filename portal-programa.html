@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Meu programa (P02–P04, P12) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-16b"><link rel="stylesheet" href="assets/portal.css?v=2026-12-16b"><link rel="stylesheet" href="assets/ui.css">
 <style>
   .stp { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:24px; align-items:start; }
   .stp-list { padding:8px; display:grid; gap:4px; }
@@ -19,7 +19,7 @@
   @media (max-width:900px) { .stp { grid-template-columns:1fr; } }
 </style>
 </head>
-<body data-shell="portal" data-page="programa" data-crumb="Meu programa">
+<body data-shell="portal" data-papeis="socia rh" data-page="programa" data-crumb="Meu programa">
 <div class="app"><div class="app-main"><main>
   <section class="head">
     <div><h1 class="h2">Meu programa</h1><p>Programa Lastra NR-1 · contrato anual com 2 ciclos. Aqui você vê onde está e quando vence cada coisa.</p></div>
@@ -28,7 +28,7 @@
 
   <div data-tabs>
     <div class="tabs" role="tablist" aria-label="Seções de Meu programa">
-      <button role="tab" data-tab="etapas">Etapas</button><button role="tab" data-tab="cronograma">Cronograma</button><button role="tab" data-tab="contrato">Contrato e pagamento</button><button role="tab" data-tab="historico" data-p12>Ciclos anteriores</button>
+      <button role="tab" data-tab="etapas">Etapas</button><button role="tab" data-tab="cronograma">Cronograma</button><button role="tab" data-tab="contrato" data-papel="socia">Contrato e pagamento</button><button role="tab" data-tab="historico" data-p12>Ciclos anteriores</button>
     </div>
 
     <!-- P03 etapas -->
@@ -41,7 +41,7 @@
         <div class="grid2">
           <div class="inline"><span class="avatar soft" aria-hidden="true">RT</span><div><b class="small">Responsável técnico de SST</b><span class="muted-s" style="display:block">Parceiro habilitado · assina enquadramento, PGR e inventário</span></div></div>
           <div class="inline"><span class="avatar soft" aria-hidden="true">PS</span><div><b class="small">Psicólogo · CRP-22/MA</b><span class="muted-s" style="display:block">Parceiro habilitado · assina o relatório psicossocial</span></div></div>
-          <div class="inline"><span class="avatar soft" aria-hidden="true">JR</span><div><b class="small">Jurídico da Lastra · OAB/MA</b><span class="muted-s" style="display:block">Revisa contrato, termo de dados e dossiê · assina o parecer de risco do ciclo</span></div></div>
+          <div class="inline"><span class="avatar soft" aria-hidden="true">JR</span><div><b class="small">Jurídico da Lastra · OAB/MA</b><span class="muted-s" style="display:block">Revisa contrato, termo de dados e dossiê</span></div></div>
         </div></div>
       <div class="note"><i data-i="info"></i><span>Fora do escopo do programa (NR-15/16, LTCAT, PCMSO, atendimento clínico), a Lastra avisa aqui quando surgir e indica o caminho. Dúvidas sobre uma etapa: <a href="portal-ajuda.html#contato">fale com a Lastra</a>.</span></div>
     </section>
@@ -54,11 +54,11 @@
     </section>
 
     <!-- P02 contrato -->
-    <section role="tabpanel" hidden>
+    <section role="tabpanel" hidden data-papel="socia">
       <p class="who"><i data-i="lock"></i> Só a sócia-administradora vê esta aba.</p>
       <div class="grid3">
         <div class="card"><span class="label muted">Plano</span><p class="h4" style="margin-top:6px">Programa Lastra NR-1</p><p class="small muted" style="margin-top:6px">2 ciclos por ano · atendimento em São Luís</p></div>
-        <div class="card"><span class="label muted">Vigência</span><p class="h4" style="margin-top:6px">02/10/2026 – 01/10/2027</p><p class="small muted" style="margin-top:6px">Renovação em 01/10/2027 · aviso 60 dias antes</p></div>
+        <div class="card"><span class="label muted">Vigência</span><p class="h4" style="margin-top:6px">02/10/2026 – 01/10/2027</p><p class="small muted" style="margin-top:6px">Não renova sozinho · aviso em 02/08/2027</p></div>
         <div class="card"><span class="label muted">Pagamento</span><p class="h4" style="margin-top:6px">Parcelado em 12×, todo dia 25</p><p class="small muted" style="margin-top:6px">À vista ou parcelado, escolhido no contrato · boleto ou Pix · nota fiscal a cada pagamento · valores de exemplo</p></div>
       </div>
       <div class="card flat">
@@ -79,7 +79,7 @@
         </tbody></table></div>
         <div class="pager"><span>Mostrando <span data-n="par">4</span> de 12</span><button class="link" data-more="par">Ver todas</button></div>
       </div>
-      <div class="card stack"><h2 style="margin:0">Contrato e renovação</h2><p class="small muted">Contrato assinado em 02/10/2026. Os dois ciclos do ano já estão contratados; a renovação para o 2º ano é decidida no mês 6 do 2º ciclo, com aviso 60 dias antes de 01/10/2027.</p><div class="inline"><a class="btn btn-secondary btn-sm" href="portal-documentos.html">Ver contrato (PDF)</a><a class="btn btn-secondary btn-sm" href="portal-documentos.html">Termo de dados (LGPD)</a><button class="btn btn-ghost btn-sm" data-toast="Pedido de alteração enviado (exemplo)">Pedir alteração</button></div></div>
+      <div class="card stack"><h2 style="margin:0">Contrato e renovação</h2><p class="small muted">Contrato assinado em 02/10/2026. Os dois ciclos do ano já estão contratados: o 2º começa em 02/04/2027, com uma nova pesquisa em maio. O contrato não renova sozinho. A proposta do próximo ano chega em 02/08/2027 e você decide até 01/09/2027.</p><div class="proto-bar"><span class="state-cap">Só no protótipo</span><a class="small" href="portal-renovacao.html">Ver a tela de renovação</a></div><div class="inline"><a class="btn btn-secondary btn-sm" href="portal-documentos.html">Ver contrato (PDF)</a><a class="btn btn-secondary btn-sm" href="portal-documentos.html">Termo de dados (LGPD)</a><button class="btn btn-ghost btn-sm" data-toast="Pedido de alteração enviado (exemplo)">Pedir alteração</button></div></div>
     </section>
 
     <!-- P12 histórico: a aba só existe depois do 1º ciclo encerrado (no protótipo: ?ciclos=encerrados) -->
@@ -94,16 +94,16 @@
 </main></div></div>
 <script>/* sem ciclo encerrado, a aba "Ciclos anteriores" não existe (antes do portal.js montar as abas) */
   if (new URLSearchParams(location.search).get('ciclos') !== 'encerrados') document.querySelectorAll('[data-p12]').forEach(e => e.remove());</script>
-<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/empresa-mercadinho.js?v=2026-12-16b"></script><script src="assets/portal.js?v=2026-12-16b"></script><script src="assets/logo.js"></script>
 <script>
   const PEND = 'portal-pendencias.html';
   const ST = [
-    { n: 'Levantamento', m: 'Mês 1', k: 'done', r: 'Lastra e empresa', d: '02/10 – 01/11', c: [['ok', 'Dados da empresa e setores confirmados', 'Empresa · 05/10'], ['ok', 'Levantamento preliminar de perigos', 'Lastra · 18/10'], ['ok', 'Consulta aos trabalhadores agendada', 'Empresa · 20/10'], ['ok', 'Enquadramento: porte, grau de risco 3 (NR-4) e caminho PGR', 'RT · 30/10'], ['ok', 'Ciência no enquadramento', 'Empresa · 31/10']], e: ['Enquadramento e grau de risco (assinado)'] },
+    { n: 'Levantamento', m: 'Mês 1', k: 'done', r: 'Lastra e empresa', d: '02/10 – 01/11', c: [['ok', 'Dados da empresa e setores confirmados', 'Empresa · 05/10'], ['ok', 'Levantamento preliminar de perigos', 'Lastra · 18/10'], ['ok', 'Consulta aos trabalhadores feita, com 38 pessoas', 'Lastra · 20/10'], ['ok', 'Enquadramento: porte, grau de risco 3 (NR-4) e caminho PGR', 'RT · 30/10'], ['ok', 'Ciência no enquadramento', 'Empresa · 31/10']], e: ['Enquadramento e grau de risco (assinado)'] },
     { n: 'Avaliação', m: 'Mês 2', k: 'now', r: 'Lastra, empresa e psicólogo', d: '02/11 – 01/12', c: [['ok', 'Pesquisa anônima aberta em 07/11 (62% de adesão em 13/11)', 'Lastra'], ['pend', 'Mandar o lembrete final da pesquisa', 'Empresa · 20/11', PEND], ['pend', 'Informar jornadas, metas e escalas', 'Empresa · 27/11', PEND], ['pend', 'Liberar horário para entrevistas e grupos', 'Empresa · 28/11', PEND], ['', 'Análise da organização do trabalho (jornadas, metas, escalas)', 'Lastra'], ['', 'Inventário de riscos psicossociais (em revisão)', 'RT']], e: ['Inventário de riscos (v0.3, em revisão)'] },
     { n: 'Entrega', m: 'Mês 3', k: '', r: 'RT, psicólogo e Lastra', d: '02/12 – 01/01', c: [['', 'PGR com plano de ação, assinado pelo RT', 'RT'], ['', 'Relatório psicossocial, só dados agregados, assinado pelo psicólogo', 'Psicólogo'], ['', 'Dar ciência nos documentos', 'Empresa'], ['', 'Devolutiva coletiva com direção e trabalhadores', 'Lastra + empresa']], e: ['PGR', 'Relatório psicossocial', 'Plano de ação'] },
     { n: 'Acompanhamento', m: 'Mês 4', k: '', r: 'Empresa, com apoio da Lastra', d: '02/01 – 01/02', c: [['', 'Executar as medidas do plano de ação', 'Empresa'], ['', 'Anexar a evidência de cada medida (foto, ata, treinamento, comunicado)', 'Empresa'], ['', 'Lastra valida e orienta', 'Lastra']], e: ['Dossiê de evidências (parcial)'] },
     { n: 'Ajustes', m: 'Mês 5', k: '', r: 'Empresa, com apoio da Lastra', d: '02/02 – 01/03', c: [['', 'Concluir medidas pendentes', 'Empresa'], ['', 'Corrigir apontamentos da validação', 'Empresa']], e: ['Dossiê de evidências'] },
-    { n: 'Revisão', m: 'Mês 6', k: '', r: 'Lastra, psicólogo e empresa', d: '02/03 – 01/04', c: [['', 'Reavaliação com os colaboradores', 'Empresa'], ['', 'Avaliação de eficácia e comparação ciclo × ciclo', 'Psicólogo'], ['', 'Confirmar o início do 2º ciclo', 'Empresa']], e: ['Relatório de eficácia', 'Dossiê fechado do ciclo'] }
+    { n: 'Revisão', m: 'Mês 6', k: '', r: 'Psicólogo, RT e empresa', d: '02/03 – 01/04', c: [['', 'Enviar as provas que faltam', 'Empresa'], ['', 'Conversa em grupo com os trabalhadores sobre as medidas', 'Psicólogo'], ['', 'Ver se cada medida funcionou', 'Psicólogo e RT'], ['', 'Dar ciência na revisão', 'Empresa'], ['', 'Conferir dados e setores para o 2º ciclo', 'Empresa']], e: ['Revisão das medidas', 'Dossiê fechado do ciclo'] }
   ];
   let sel = 1;
   const list = document.getElementById('stpList'), det = document.getElementById('stpDet');
@@ -121,7 +121,7 @@
   const EV = [
     [7, 'Pesquisa aberta', 'Lastra', ''], [13, '62% de adesão', 'Lastra · automático', ''], [20, 'Lembrete final da pesquisa', 'Empresa', 'co'], [20, 'Prazo próximo', 'Atenção', 'al'],
     [25, 'Parcela 2 vence', 'Contrato', ''], [27, 'Jornadas, metas e escalas', 'Empresa', 'co'], [28, 'Entrevistas e grupos', 'Empresa', 'co'], [30, 'Coleta encerra', 'Lastra · fecha com ou sem meta', '']
-  ];
+  ].filter(e => PORTAL.papel === 'socia' || e[2] !== 'Contrato');
   let h = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<div class="dh">${d}</div>`).join('');
   for (let d = 1; d <= 30; d++) h += `<div>${d === 15 ? `<b style="background:var(--fg);color:var(--bg-page);width:22px;height:22px;border-radius:50%;display:grid;place-items:center">${d}</b>` : d}${EV.filter(e => e[0] === d).map(e => `<span class="ev ${e[3]}">${e[1]}</span>`).join('')}</div>`;
   h += '<div class="mut"></div>'.repeat(5);

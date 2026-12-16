@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Plano de ação (P08) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-16b"><link rel="stylesheet" href="assets/portal.css?v=2026-12-16b"><link rel="stylesheet" href="assets/ui.css">
 </head>
-<body data-shell="portal" data-page="plano" data-crumb="Plano de ação">
+<body data-shell="portal" data-papeis="socia rh" data-page="plano" data-crumb="Plano de ação">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Plano de ação</h1><p>As medidas combinadas para reduzir os riscos encontrados. Nos meses 4 e 5 é aqui que a empresa trabalha: executa, anexa a prova e a Lastra valida.</p></div>
+  <section class="head"><div><h1 class="h2">Plano de ação</h1><p>As medidas combinadas para reduzir os riscos encontrados. Nos meses 4 e 5 é aqui que a empresa trabalha: executa, anexa a prova e a Lastra valida. No mês 6, você vê quais medidas funcionaram.</p></div>
     <span class="chip">Publicado na entrega, mês 3</span></section>
 
-  <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver o plano em:</span><div class="seg" data-seg="pl"><button data-v="hoje" aria-pressed="true">Hoje (mês 2)</button><button data-v="m5">Simular mês 5</button></div></div>
+  <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver o plano em:</span><div class="seg" data-seg="pl"><button data-v="hoje" aria-pressed="true">Hoje (mês 2)</button><button data-v="m5">Mês 5</button><button data-v="m6">Mês 6 (revisão)</button></div></div>
 
   <!-- hoje (15/11/2026, mês 2): o plano ainda não foi publicado -->
   <section data-seg-panel="pl:hoje"><div class="card"><div class="empty"><svg class="scene-ill" viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 74h100"/><rect x="14" y="56" width="92" height="14"/><rect x="28" y="38" width="64" height="14"/><rect x="42" y="20" width="36" height="14" stroke-dasharray="4 4" opacity=".6"/></svg><b>O plano de ação é publicado na entrega, no mês 3.</b><span>Até lá o responsável técnico monta as medidas com os resultados da pesquisa.</span><a class="btn btn-secondary btn-sm" href="portal-programa.html#etapas">Ver etapas</a></div></div></section>
@@ -36,10 +36,10 @@
           <div class="scroll-x"><table class="t pad rows t-cards"><thead><tr><th>Medida</th><th>Risco que reduz</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Prova</th></tr></thead><tbody>
             <tr data-fr="m" data-st="atraso"><td data-l="Medida"><button class="link" data-open="dm" data-med="0">Revisar metas e prazos da produção</button></td><td data-l="Risco">Sobrecarga de trabalho</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">15/01</td><td data-l="Status"><span class="chip warn">Em atraso</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
             <tr data-fr="m" data-st="andamento"><td data-l="Medida"><button class="link" data-open="dm" data-med="1">Criar escala de folgas do turno da manhã</button></td><td data-l="Risco">Jornada prolongada</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">20/02</td><td data-l="Status"><span class="chip dark">Em andamento</span></td><td data-l="Prova"><span class="muted-s">1 anexo</span></td></tr>
-            <tr data-fr="m" data-st="aguardando"><td data-l="Medida"><button class="link" data-open="dm" data-med="2">Treinar chefias em comunicação respeitosa</button></td><td data-l="Risco">Relacionamentos</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">15/02</td><td data-l="Status"><span class="chip info">Aguardando validação</span></td><td data-l="Prova"><span class="muted-s">2 anexos</span></td></tr>
+            <tr data-fr="m" data-st="aguardando"><td data-l="Medida"><button class="link" data-open="dm" data-med="2">Treinar chefias em comunicação respeitosa</button></td><td data-l="Risco">Relações com a chefia</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">15/02</td><td data-l="Status"><span class="chip info">Aguardando validação</span></td><td data-l="Prova"><span class="muted-s">2 anexos</span></td></tr>
             <tr data-fr="m" data-st="andamento"><td data-l="Medida"><button class="link" data-open="dm" data-med="3">Definir descrição de funções do atendimento</button></td><td data-l="Risco">Clareza de função</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">28/02</td><td data-l="Status"><span class="chip dark">Em andamento</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
-            <tr data-fr="m" data-st="naoiniciada"><td data-l="Medida"><button class="link" data-open="dm" data-med="4">Comunicar mudanças de cardápio com antecedência</button></td><td data-l="Risco">Mudanças no trabalho</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">28/02</td><td data-l="Status"><span class="chip ghost">Não iniciada</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
-            <tr data-fr="m" data-st="concluidas"><td data-l="Medida"><button class="link" data-open="dm" data-med="5">Divulgar canal interno de escuta</button></td><td data-l="Risco">Apoio da liderança</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">10/01</td><td data-l="Status"><span class="chip ok">Validada</span></td><td data-l="Prova"><button class="link" data-toast="Ata 09/01 aberta (exemplo)">Ata 09/01</button></td></tr></tbody></table></div>
+            <tr data-fr="m" data-st="naoiniciada"><td data-l="Medida"><button class="link" data-open="dm" data-med="4">Comunicar mudanças de cardápio com antecedência</button></td><td data-l="Risco">Mudanças sem aviso</td><td data-l="Responsável">Carlos Sousa (gestor/RH)</td><td data-l="Prazo">28/02</td><td data-l="Status"><span class="chip ghost">Não iniciada</span></td><td data-l="Prova"><span class="muted-s">Nenhuma</span></td></tr>
+            <tr data-fr="m" data-st="concluidas"><td data-l="Medida"><button class="link" data-open="dm" data-med="5">Divulgar canal interno de escuta</button></td><td data-l="Risco">Relações com a chefia</td><td data-l="Responsável">Marina Costa</td><td data-l="Prazo">10/01</td><td data-l="Status"><span class="chip ok">Validada</span></td><td data-l="Prova"><button class="link" data-toast="Ata 09/01 aberta (exemplo)">Ata 09/01</button></td></tr></tbody></table></div>
           <div class="empty" data-empty="m" hidden style="padding:28px"><b>Nenhuma medida neste filtro.</b><span>Escolha outro filtro para ver as demais.</span></div>
           <div class="pager"><span><span data-n="m">6</span> medidas</span><span>Atualizado em 10/02/2027 (simulação)</span></div>
         </div>
@@ -53,9 +53,29 @@
             <tr><td data-l="Perigo"><b>Relações com a chefia</b></td><td data-l="Fonte">Comunicação em picos de demanda</td><td data-l="Exposição">Atendimento</td><td data-l="Severidade">2</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip info">Moderado</span></td></tr>
             <tr><td data-l="Perigo"><b>Clareza de função</b></td><td data-l="Fonte">Tarefas acumuladas sem definição</td><td data-l="Exposição">Atendimento</td><td data-l="Severidade">2</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip info">Moderado</span></td></tr>
             <tr><td data-l="Perigo"><b>Mudanças sem aviso</b></td><td data-l="Fonte">Alterações de cardápio</td><td data-l="Exposição">Todos</td><td data-l="Severidade">1</td><td data-l="Probabilidade">2</td><td data-l="Nível"><span class="chip ok">Baixo</span></td></tr></tbody></table></div>
-          <div class="pager"><span>Nível = severidade × probabilidade · método do RT</span><a href="portal-documentos.html">Abrir documento</a></div></div>
+          <div class="pager"><span>Nível = severidade × probabilidade: 1 a 3 baixo · 4 a 5 moderado · 6 a 14 alto · 15 a 25 muito alto (faixas de exemplo, quem define é o RT). O índice da pesquisa ajuda, mas não define o nível sozinho.</span><a href="portal-documentos.html">Abrir documento</a></div></div>
       </section>
     </div>
+  </section>
+  <!-- simulação: mês 6, revisão das medidas (26/03/2027) -->
+  <section data-seg-panel="pl:m6" hidden class="stack" style="gap:24px">
+    <div class="note"><i data-i="info"></i><span><b>As medidas funcionaram?</b> O psicólogo e o responsável técnico avaliaram em 26/03/2027, com as provas enviadas e uma conversa em grupo com os trabalhadores.</span></div>
+    <div class="kpi-4">
+      <article class="card kpi"><span class="label">Funcionaram</span><p class="v num">3</p><p>continuam</p></article>
+      <article class="card kpi"><span class="label">Em parte</span><p class="v num">1</p><p>será ajustada</p></article>
+      <article class="card kpi"><span class="label">Não funcionou</span><p class="v num">1</p><p>foi trocada</p></article>
+      <article class="card kpi"><span class="label">Sem prova</span><p class="v num">1</p><p>não foi avaliada</p></article>
+    </div>
+    <div class="card flat"><div class="card-head"><h2>Resultado de cada medida</h2><span class="chip warn" id="rvC">Aguardando ciência</span></div>
+      <div class="scroll-x"><table class="t pad t-cards"><thead><tr><th>Medida</th><th>Risco que reduz</th><th>Resultado</th><th>Por quê</th><th>Próximo passo</th></tr></thead><tbody>
+          <tr><td data-l="Medida"><b>Criar escala de folgas do turno da manhã</b></td><td data-l="Risco">Jornada prolongada</td><td data-l="Resultado"><span class="chip ok">Funcionou</span></td><td data-l="Por quê">A folga alternada foi cumprida em 8 semanas seguidas.</td><td data-l="Próximo passo">Manter</td></tr>
+          <tr><td data-l="Medida"><b>Treinar chefias em comunicação respeitosa</b></td><td data-l="Risco">Relações com a chefia</td><td data-l="Resultado"><span class="chip ok">Funcionou</span></td><td data-l="Por quê">Todas as chefias participaram e a equipe notou diferença.</td><td data-l="Próximo passo">Repetir a cada ano</td></tr>
+          <tr><td data-l="Medida"><b>Divulgar canal interno de escuta</b></td><td data-l="Risco">Relações com a chefia</td><td data-l="Resultado"><span class="chip ok">Funcionou</span></td><td data-l="Por quê">A equipe sabe onde falar e como funciona.</td><td data-l="Próximo passo">Manter</td></tr>
+          <tr><td data-l="Medida"><b>Revisar metas e prazos da produção</b></td><td data-l="Risco">Sobrecarga de trabalho</td><td data-l="Resultado"><span class="chip info">Em parte</span></td><td data-l="Por quê">As metas mudaram, mas às sextas o horário ainda passa.</td><td data-l="Próximo passo">Ajustar a escala da sexta até 30/05</td></tr>
+          <tr><td data-l="Medida"><b>Comunicar mudanças de cardápio com antecedência</b></td><td data-l="Risco">Mudanças sem aviso</td><td data-l="Resultado"><span class="chip warn">Não funcionou</span></td><td data-l="Por quê">O aviso continuou chegando no mesmo dia.</td><td data-l="Próximo passo">Trocar: aviso fixo toda segunda-feira</td></tr>
+          <tr><td data-l="Medida"><b>Definir descrição de funções do atendimento</b></td><td data-l="Risco">Clareza de função</td><td data-l="Resultado"><span class="chip ">Sem prova</span></td><td data-l="Por quê">Nada foi enviado, então não dá para avaliar.</td><td data-l="Próximo passo">Novo prazo: 30/04</td></tr></tbody></table></div></div>
+    <div class="note"><i data-i="chart"></i><span><b>Por que não tem pesquisa agora?</b> A próxima é em maio de 2027, no 2º ciclo, com as mesmas perguntas. Aí dá para comparar os números. Repetir antes cansaria o time.</span></div>
+    <div class="form-actions"><button class="btn btn-primary" id="rvB"><i data-i="check"></i> Dar ciência</button><button class="btn btn-secondary" data-toast="Revisão do ciclo 1 baixada em PDF (exemplo)"><i data-i="download"></i> Baixar revisão</button><span class="muted-s">Ciência é dizer que leu. As medidas seguem para o plano do 2º ciclo.</span></div>
   </section>
 </main></div></div>
 
@@ -70,17 +90,20 @@
     <div><span class="label muted">Histórico</span><div class="tl" style="margin-top:10px" id="dmH"></div></div>
   </div>
   <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Enviado para validação (exemplo)" data-close>Enviar para validação</button></div></aside>
-<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+<script src="assets/icons.js"></script><script src="assets/empresa-mercadinho.js?v=2026-12-16b"></script><script src="assets/portal.js?v=2026-12-16b"></script><script src="assets/logo.js"></script>
 <script>
   /* a gaveta mostra a medida que foi aberta (dados de exemplo da simulação do mês 5) */
+  /* ?ver=m5 ou ?ver=m6 abre direto; a ciência só muda esta tela */
+  (function () { const v = new URLSearchParams(location.search).get('ver'), b = document.querySelector(`[data-seg=pl] [data-v="${v}"]`); if (b) b.click();
+    document.getElementById('rvB').onclick = e => { const c = document.getElementById('rvC'); c.className = 'chip ok'; c.textContent = 'Ciência dada'; e.currentTarget.disabled = true; toast('Ciência registrada no dossiê (exemplo)'); }; })();
   const CRIADA = ['Criada no plano de ação', '05/12 · RT', ''];
   const MED = [
     { k: 'Sobrecarga de trabalho', t: 'Revisar metas e prazos da produção', c: 'warn', s: 'Em atraso desde 15/01', r: 'Marina Costa', d: 'redistribuir as metas semanais da produção para que ninguém precise trabalhar além do horário para cumpri-las.', sel: 0, h: [CRIADA, ['Prazo vencido', '15/01 · automático', 'alert']] },
     { k: 'Jornada prolongada', t: 'Criar escala de folgas do turno da manhã', c: 'dark', s: 'Em andamento · prazo 20/02', r: 'Marina Costa', d: 'montar uma escala de folgas alternadas para o turno da manhã.', sel: 0, h: [CRIADA] },
-    { k: 'Relacionamentos', t: 'Treinar chefias em comunicação respeitosa', c: 'info', s: 'Aguardando validação · prazo 15/02', r: 'Carlos Sousa (gestor/RH)', d: 'treinar as chefias em comunicação respeitosa, com lista de presença.', sel: 1, h: [CRIADA, ['Enviada para validação', '03/02 · Carlos Sousa', '']] },
+    { k: 'Relações com a chefia', t: 'Treinar chefias em comunicação respeitosa', c: 'info', s: 'Aguardando validação · prazo 15/02', r: 'Carlos Sousa (gestor/RH)', d: 'treinar as chefias em comunicação respeitosa, com lista de presença.', sel: 1, h: [CRIADA, ['Enviada para validação', '03/02 · Carlos Sousa', '']] },
     { k: 'Clareza de função', t: 'Definir descrição de funções do atendimento', c: 'dark', s: 'Em andamento · prazo 28/02', r: 'Marina Costa', d: 'descrever as funções de cada pessoa do atendimento e conferir com a equipe.', sel: 0, h: [CRIADA] },
-    { k: 'Mudanças no trabalho', t: 'Comunicar mudanças de cardápio com antecedência', c: 'ghost', s: 'Não iniciada · prazo 28/02', r: 'Carlos Sousa (gestor/RH)', d: 'avisar a equipe sobre mudanças de cardápio com antecedência definida.', sel: 2, h: [CRIADA] },
-    { k: 'Apoio da liderança', t: 'Divulgar canal interno de escuta', c: 'ok', s: 'Validada em 09/01', r: 'Marina Costa', d: 'divulgar a todos o canal interno de escuta e como usá-lo.', sel: 1, h: [CRIADA, ['Validada pela Lastra', '09/01 · Ata 09/01', '']] }
+    { k: 'Mudanças sem aviso', t: 'Comunicar mudanças de cardápio com antecedência', c: 'ghost', s: 'Não iniciada · prazo 28/02', r: 'Carlos Sousa (gestor/RH)', d: 'avisar a equipe sobre mudanças de cardápio com antecedência definida.', sel: 2, h: [CRIADA] },
+    { k: 'Relações com a chefia', t: 'Divulgar canal interno de escuta', c: 'ok', s: 'Validada em 09/01', r: 'Marina Costa', d: 'divulgar a todos o canal interno de escuta e como usá-lo.', sel: 1, h: [CRIADA, ['Validada pela Lastra', '09/01 · Ata 09/01', '']] }
   ];
   document.querySelectorAll('[data-med]').forEach(b => b.addEventListener('click', () => {
     const m = MED[+b.dataset.med], g = id => document.getElementById(id);

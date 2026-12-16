@@ -34,6 +34,8 @@
 </div>
 <script src="assets/logo.js"></script>
 <script>
+  /* o mapa sempre recomeça o portal pela sócia da Padaria, hoje */
+  try { ['papel', 'empresa', 'fase'].forEach(k => localStorage.removeItem('lastra-' + k)); } catch (e) {}
   const G = [
     ['Site público', 'Vitrine, educação e captação', [
       ['S01','Home','home.html','Página de vendas: não é promessa, é piso'],
@@ -41,22 +43,23 @@
       ['S06','Por que a Lastra (seção de Sobre)','sobre.html#por-que','Benefícios e diferenciais'],['S07','Enquadramento grátis','enquadramento.html','4 perguntas'],['S08','Resultado do enquadramento estimado','enquadramento.html?resultado=aep','Variantes aep, pgr, mei'],
       ['S09','Conteúdos','conteudos.html',''],['S10','Artigos (6)','artigo-pgr-aep-dir.html','Seis guias com fontes; artigo.html redireciona'],['S11','FAQ','faq.html',''],['S12','Contato','contato.html',''],
       ['S13','Solicitar atendimento','solicitar.html','Em 3 passos'],['S14','Planos e contratação','planos.html','Faixas sem preço'],['S15','Para contadores','contadores.html','Proposta'],['S16','Verificar documento','verificar.html','Proposta'],
-      ['S18','Legais','legais.html','Privacidade, termos, cookies, aviso de limites'],['S19','404 / 500 / manutenção','erro.html','Três estados']]],
-    ['Portal do cliente', 'Login e área do cliente · cliente de exemplo: Padaria Sol Nascente', [
+      ['S20','Proposta e contrato','proposta.html','Aceite, ajuste, assinatura, vencida'],['S18','Legais','legais.html','Privacidade, termos, cookies, aviso de limites'],['S19','404 / 500 / manutenção','erro.html','Três estados']]],
+    ['Portal do cliente', 'Login e área do cliente · começa pela sócia da Padaria Sol Nascente; troque em "Ver como", no menu', [
       ['P00 / S17','Login e primeiro acesso','portal-login.html','Entrar, convite, esqueci senha, 2FA, erros'],
       ['P01','Dashboard','portal-dashboard.html','Enxuto, com simulador de mês (1–6)'],['P02–P04, P12','Meu programa','portal-programa.html','Etapas, cronograma, contrato; ciclos anteriores só depois do 1º ciclo'],
       ['P05','Pendências','portal-pendencias.html',''],['P06–P07','Pesquisa e resultados','portal-resultados.html','Mapa de calor e estados'],['P08, P15','Plano de ação','portal-plano.html','Medidas, inventário, registros'],
       ['P09–P11','Documentos e dossiê','portal-documentos.html','Biblioteca, visualizador'],['P14','Notificações','portal-notificacoes.html','Só a lista; preferências em Conta'],
-      ['P16','Minha empresa','portal-empresa.html','Dados e usuários'],['P17','Conta e privacidade','portal-conta.html',''],['P18','Ajuda','portal-ajuda.html',''],['P19','Estados globais','portal-estados.html','Tour, vazio, erro, manutenção']]],
+      ['P16','Minha empresa','portal-empresa.html','Dados e usuários'],['P17','Conta e privacidade','portal-conta.html',''],['P18','Ajuda','portal-ajuda.html',''],['P19','Estados globais','portal-estados.html','Tour, vazio, erro, manutenção'],['P20','Renovação e encerramento','portal-renovacao.html','Aviso, assinar, renovado, não renovar'],
+      ['P21','Portal visto pelo gestor/RH','portal-dashboard.html?empresa=padaria&papel=rh','Tudo, menos contrato e pagamento'],['P22','Portal visto pelo contador','portal-dashboard.html?empresa=padaria&papel=contador','Só leitura, quatro documentos'],['P23','Segundo cliente, em AEP','portal-dashboard.html?papel=socia&empresa=mercadinho','Mercadinho Bom Preço, meses 1 e 3']]],
     ['Pesquisa anônima', 'Funcionário responde pelo celular, sem login', [
-      ['F01–F08','Fluxo da pesquisa','pesquisa.html','Interativo, um celular'],['F01–F08','Todas as telas','pesquisa.html?ver=todas','Lado a lado']]],
+      ['F01–F09','Fluxo da pesquisa','pesquisa.html','Interativo, um celular'],['F01–F09','Todas as telas','pesquisa.html?ver=todas','Lado a lado']]],
     ['Painel interno', 'Equipe Lastra e parceiros', [
-      ['A00','Entrar','interno-login.html',''],['A01','Visão geral da carteira','interno-carteira.html',''],['A02','Clientes','interno-clientes.html',''],['A03','Ficha do cliente','interno-cliente.html','Sete abas'],['A04','Novo cliente e enquadramento','interno-novo-cliente.html',''],
-      ['A05','Leads','interno-leads.html','Funil em colunas'],['A06','Gestão do ciclo','interno-ciclo.html',''],['A07–A08','Pesquisa e análise','interno-pesquisa.html','Coleta e leitura agregada'],['A09','Inventário e plano','interno-inventario.html',''],
+      ['A00','Entrar','interno-login.html',''],['A01','Visão geral da carteira','interno-carteira.html',''],['A02','Clientes','interno-clientes.html',''],['A03','Ficha do cliente','interno-cliente.html','Quatro abas'],['A03','Ficha de cliente em AEP','interno-cliente.html?c=mercadinho','Mercadinho Bom Preço'],['A04','Novo cliente e enquadramento','interno-novo-cliente.html','Em 4 passos, com setores e datas'],
+      ['A05','Leads','interno-leads.html','Funil em colunas'],['A06','Gestão do ciclo','interno-ciclo.html',''],['A07–A08','Pesquisa e análise','interno-pesquisa.html','Coleta, comunicado e leitura por grupo'],['A09','Inventário e plano','interno-inventario.html',''],
       ['A10','Revisão e assinatura','interno-revisao.html',''],['A11','Documentos','interno-documentos.html',''],['A13','Banca e parceiros','interno-parceiros.html','Psicólogo, RT e advogado da Lastra'],
       ['A14','Usuários e perfis','interno-usuarios.html','Seis perfis; chave Ver como'],['A15','Financeiro','interno-cobranca.html','Recebimentos, repasses, margem'],['A16','Auditoria','interno-auditoria.html',''],['A17–A18','Modelos e regras normativas','interno-config.html',''],
-      ['A19','Meu trabalho (RT, psicólogo, advogado)','interno-meu-trabalho.html','Abre conforme o perfil'],['A20','Provas, pendências e pedidos','interno-acompanhamento.html',''],['A21','Escuta e devolutiva','interno-escuta.html','Registros, devolutiva, comunicado'],
-      ['A22','Relatório psicossocial','interno-relatorio.html','Só o perfil Psicólogo'],['A23','Jurídico','interno-juridico.html','Contrato, DPA, dossiê, parecer'],['A24','Propostas','interno-propostas.html','Faixas, pagamento, capacidade']]]
+      ['A19','Meu trabalho (RT, psicólogo, advogado)','interno-meu-trabalho.html','Abre conforme o perfil'],['A20','Provas, pendências e pedidos','interno-acompanhamento.html',''],['A21','Escuta e devolutiva','interno-escuta.html','Registros e devolutiva'],
+      ['A22','Relatório psicossocial','interno-relatorio.html','Só o perfil Psicólogo'],['A23','Jurídico','interno-juridico.html','Contrato, DPA, dossiê, notas internas'],['A24','Propostas','interno-propostas.html','Faixas, pagamento, capacidade']]]
   ];
   document.getElementById('out').innerHTML = G.map(([t, s, items]) => `<section><h2 class="h3">${t}<small>${s}</small></h2><div class="grid" style="margin-top:16px">${items.map(([id, n, h, d]) => `<a class="c" href="${h}"><span class="id">${id}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</a>`).join('')}</div></section>`).join('');
   document.getElementById('tema').onclick = () => { const r = document.documentElement, n = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('lastra-tema', n); } catch (e) {} };

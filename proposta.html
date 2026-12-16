@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastra — Proposta e contrato (S20) · protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
+<style>
+  :root { --control-line:#7A958D; } .field input, .field select, .field textarea { border-color:var(--control-line); }
+  .duas .stack, .duas form, aside.stack { grid-template-columns:minmax(0,1fr); } .btn.full { white-space:normal; padding-left:16px; padding-right:16px; }
+  .pbar { background:var(--bg-page); border-bottom:1px solid var(--line); } .pbar > div { max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  main.pr { max-width:1120px; padding:28px 24px 64px; }
+  .trilha { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; list-style:none; margin:0; padding:0; } .trilha li { border-top:4px solid var(--line); padding-top:10px; font-size:14px; font-weight:500; color:var(--fg-2); } .trilha li.on { border-color:var(--fg); color:var(--fg); font-weight:600; }
+  .duas { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:24px; align-items:start; } .duas > aside { position:sticky; top:24px; }
+  .lista { display:grid; gap:12px; list-style:none; margin:0; padding:0; font-size:15px; line-height:1.5; } .lista li { display:grid; grid-template-columns:20px 1fr; gap:12px; } .lista svg.i { margin-top:3px; } .lista span.small { color:var(--fg-2); display:block; }
+  .kv.duo { grid-template-columns:1fr 1fr; }
+  .rc { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1.5px solid var(--control-line); border-radius:var(--r-md); cursor:pointer; font-size:15px; } .rc input { margin-top:3px; accent-color:var(--fg); } .rc:has(input:checked) { border-color:var(--fg); background:var(--bg-surface); } .rc b { display:block; font-weight:600; } .rc span span { font-size:13px; color:var(--fg-2); }
+  fieldset { border:0; padding:0; margin:0; } .btn.full { width:100%; } .card h2.grande { font-size:22px; justify-content:flex-start; }
+  .fim { max-width:680px; } .fim .big { width:60px; height:60px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; }
+  @media (max-width:960px) { .duas { grid-template-columns:minmax(0,1fr); } .duas > aside { position:static; } }
+  @media (max-width:560px) { .pbar > div { padding:14px 16px; } main.pr { padding:20px 16px 48px; } .trilha li { font-size:12px; } .card { padding:20px; } .kv.duo { grid-template-columns:1fr; gap:14px; } }
+</style>
+</head>
+<body>
+<header class="pbar"><div><a class="logo" data-logo="horizontal" style="height:28px" href="home.html" aria-label="Lastra — site"></a><a class="small" href="contato.html">Falar com a Lastra</a></div></header>
+<main class="pr">
+  <div class="proto-bar"><span class="label muted">Só no protótipo · ver como fica:</span><div class="seg" id="est" role="group" aria-label="Estados da proposta"><button data-v="proposta">Proposta</button><button data-v="ajuste">Pedir ajuste</button><button data-v="ajuste-ok">Ajuste enviado</button><button data-v="contrato">Contrato</button><button data-v="pronto">Assinado</button><button data-v="vencida">Vencida</button></div></div>
+
+  <ol class="trilha" id="trilha" aria-label="Etapas da contratação"><li>1. Proposta</li><li>2. Contrato</li><li>3. Começar</li></ol>
+
+  <!-- 1 · PROPOSTA -->
+  <section data-p="proposta" class="stack" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Proposta para a Padaria Sol Nascente</h1><p>Enviada para Marina Costa em 29/09/2026. Vale até 29/10/2026.</p></div><button class="btn btn-ghost btn-sm" type="button" data-t="PDF da proposta baixado (exemplo)"><i data-i="download"></i> Baixar PDF</button></div>
+    <div class="duas">
+      <div class="stack" style="gap:24px">
+        <article class="card stack"><div class="between"><h2 class="grande" style="margin:0">O caminho da sua empresa</h2><span class="chip ok">Conferido pelo responsável técnico</span></div>
+          <dl class="kv duo" style="margin:0"><div><span>Caminho</span><b>PGR completo</b></div><div><span>Grau de risco da atividade</span><b>3 · padaria e confeitaria</b></div><div><span>Empregados CLT</span><b>50</b></div><div><span>Conferido em</span><b>28/09/2026</b></div></dl>
+          <div class="note"><i data-i="info"></i><span>No primeiro mês, o responsável técnico confere os dados no local e assina o enquadramento. Se algo mudar o caminho, a Lastra explica o motivo, e o preço só muda com o seu aceite.</span></div></article>
+
+        <article class="card"><h2 class="grande">O que está incluído</h2>
+          <ul class="lista"><li><i data-i="check"></i><span><b>Dois ciclos de seis meses</b><span class="small">Contrato de 12 meses, com uma pesquisa em cada ciclo para comparar.</span></span></li><li><i data-i="check"></i><span><b>Pesquisa anônima com os funcionários</b><span class="small">Grupos com menos de 5 respostas nunca aparecem.</span></span></li><li><i data-i="check"></i><span><b>Escuta além do questionário</b><span class="small">Entrevistas, grupos de conversa e observação do trabalho.</span></span></li><li><i data-i="check"></i><span><b>PGR com inventário e plano de ação</b><span class="small">Assinado pelo responsável técnico.</span></span></li><li><i data-i="check"></i><span><b>Relatório psicossocial</b><span class="small">Assinado pelo psicólogo, só com dados de grupo.</span></span></li><li><i data-i="check"></i><span><b>Devolutiva e acompanhamento</b><span class="small">Reunião com a liderança e conferência das medidas.</span></span></li><li><i data-i="check"></i><span><b>Portal com o dossiê</b><span class="small">Documentos e provas com data, por 12 meses.</span></span></li></ul></article>
+
+        <div class="grid2"><article class="card"><h2>O que a sua empresa faz</h2><ul class="lista small"><li><i data-i="arrow"></i><span>Confirma os dados e os setores</span></li><li><i data-i="arrow"></i><span>Assina o comunicado e divulga a pesquisa</span></li><li><i data-i="arrow"></i><span>Informa jornadas, metas e escalas</span></li><li><i data-i="arrow"></i><span>Executa as medidas e envia as provas</span></li></ul></article>
+        <article class="card"><h2>O que fica de fora</h2><ul class="lista small"><li><i data-i="x"></i><span>Defesa em processo ou fiscalização</span></li><li><i data-i="x"></i><span>Insalubridade e periculosidade (NR-15 e NR-16)</span></li><li><i data-i="x"></i><span>LTCAT e PCMSO</span></li><li><i data-i="x"></i><span>Atendimento clínico ou laudo individual</span></li></ul></article></div>
+      </div>
+
+      <aside class="card stack"><div><span class="label muted">Valor anual · faixa de 50 a 99 empregados</span><p class="h2" style="margin-top:6px">R$ •••</p><p class="small muted">Valor de exemplo, ainda não definido.</p></div>
+        <fieldset class="stack-s"><legend class="label muted" style="margin-bottom:8px">Como prefere pagar?</legend><label class="rc"><input type="radio" name="pg" checked><span><b>Em até 12 vezes</b><span>Parcelas mensais</span></span></label><label class="rc"><input type="radio" name="pg"><span><b>À vista</b><span>Pagamento único</span></span></label></fieldset>
+        <label class="field">Meio de pagamento<select><option>Boleto</option><option>Pix</option></select></label>
+        <button class="btn btn-primary full" type="button" data-ir="contrato">Aceitar e ver o contrato</button><button class="btn btn-secondary full" type="button" data-ir="ajuste">Pedir ajuste</button>
+        <p class="small muted">Aceitar ainda não é assinar. Você lê o contrato antes.</p></aside>
+    </div>
+  </section>
+
+  <!-- PEDIR AJUSTE -->
+  <section data-p="ajuste" hidden class="stack" style="gap:24px;max-width:680px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">O que você quer ajustar?</h1><p>A Lastra analisa e manda a proposta de novo. Nada é assinado até lá.</p></div></div>
+    <form class="card stack" id="faj"><label class="field">Assunto<select><option>Forma ou data de pagamento</option><option>Número de empregados ou setores</option><option>Uma cláusula do contrato</option><option>Incluir um opcional</option><option>Outro assunto</option></select></label><label class="field">Conte o que precisa mudar<textarea rows="4" required></textarea></label>
+      <div class="form-actions"><button class="btn btn-secondary" type="button" data-ir="proposta">Voltar</button><button class="btn btn-primary" type="submit">Enviar pedido</button></div></form>
+  </section>
+  <section data-p="ajuste-ok" hidden><div class="card stack fim"><span class="big"><i data-i="check"></i></span><h1 class="h3" tabindex="-1">Recebemos o seu pedido de ajuste.</h1><p class="muted">A Lastra responde por e-mail com a proposta revista. O prazo de resposta ainda será definido.</p><div class="form-actions"><button class="btn btn-secondary" type="button" data-ir="proposta">Ver a proposta atual</button></div></div></section>
+
+  <!-- 2 · CONTRATO -->
+  <section data-p="contrato" hidden class="stack" style="gap:24px">
+    <div class="head"><div><h1 class="h2" tabindex="-1">Leia e assine o contrato</h1><p>São dois documentos, revisados pelo jurídico da Lastra. O resumo ajuda a ler, mas o que vale é o texto completo.</p></div></div>
+    <div class="duas">
+      <div class="stack" style="gap:24px">
+        <article class="card stack"><div class="between"><h2 class="grande" style="margin:0">Contrato de prestação de serviço</h2><button class="btn btn-secondary btn-sm" type="button" data-t="Contrato aberto (exemplo)">Abrir texto completo</button></div>
+          <ul class="lista"><li><i data-i="clock"></i><span><b>Dura 12 meses</b><span class="small">De 02/10/2026 a 01/10/2027, com dois ciclos.</span></span></li><li><i data-i="refresh"></i><span><b>Não renova sozinho</b><span class="small">Avisamos 60 dias antes e você decide.</span></span></li><li><i data-i="card"></i><span><b>Pagamento em até 12 vezes, no boleto</b><span class="small">Você recebe nota fiscal a cada pagamento.</span></span></li><li><i data-i="flag"></i><span><b>Se precisar encerrar antes</b><span class="small">A multa é proporcional ao que falta executar.</span></span></li><li><i data-i="shield"></i><span><b>O que a Lastra não promete</b><span class="small">Resultado de fiscalização ou de processo.</span></span></li></ul></article>
+        <article class="card stack"><div class="between"><h2 class="grande" style="margin:0">Termo de tratamento de dados</h2><button class="btn btn-secondary btn-sm" type="button" data-t="Termo aberto (exemplo)">Abrir texto completo</button></div>
+          <ul class="lista"><li><i data-i="building"></i><span><b>A empresa decide sobre os dados</b><span class="small">Ela é a controladora. A Lastra trata os dados em nome dela, como operadora.</span></span></li><li><i data-i="lock"></i><span><b>Nem a empresa vê quem respondeu</b><span class="small">A pesquisa é anônima e só mostra grupos com 5 respostas ou mais.</span></span></li><li><i data-i="download"></i><span><b>Os documentos são seus</b><span class="small">Ao encerrar, você leva uma cópia do dossiê.</span></span></li></ul></article>
+      </div>
+      <form class="card stack" id="fas"><h2 style="margin:0">Quem assina</h2><dl class="kv duo" style="margin:0;grid-template-columns:1fr"><div><span>Pela empresa</span><b>Marina Costa · sócia-administradora</b></div><div><span>Código enviado para</span><b>m•••@padariasolnascente.example</b></div></dl>
+        <label class="check"><input type="checkbox" required> Li e aceito o contrato de prestação de serviço</label><label class="check"><input type="checkbox" required> Li e aceito o termo de tratamento de dados</label>
+        <label class="field">Código de 6 dígitos<input type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label>
+        <button class="btn btn-primary full" type="submit"><i data-i="sig"></i> Assinar os dois documentos</button><button class="btn btn-ghost full" type="button" data-ir="ajuste">Tenho uma dúvida sobre uma cláusula</button>
+        <p class="small muted">A assinatura é eletrônica e fica registrada com data e hora.</p></form>
+    </div>
+  </section>
+
+  <!-- 3 · PRONTO -->
+  <section data-p="pronto" hidden><div class="card stack fim" style="gap:20px"><span class="big"><i data-i="check"></i></span><div><h1 class="h2" tabindex="-1">Contrato assinado.</h1><p class="muted" style="margin-top:8px">Assinado por Marina Costa em 02/10/2026. A cópia dos dois documentos foi para o seu e-mail.</p></div>
+      <div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Agora: crie o seu acesso ao portal</b><span>O convite também foi por e-mail e vale por 7 dias.</span></div></div><div class="tl-i"><span class="p"></span><div><b>Ana Ribeiro assume o seu atendimento</b><span>Ela já recebeu o que foi combinado na venda. Você não precisa explicar de novo.</span></div></div><div class="tl-i"><span class="p"></span><div><b>Mês 1: dados da empresa e levantamento</b><span>Você confirma dados e setores e responde cerca de 10 minutos de perguntas.</span></div></div></div>
+      <div class="form-actions"><a class="btn btn-primary" href="portal-login.html?estado=primeiro">Criar meu acesso <i data-i="arrow"></i></a><button class="btn btn-secondary" type="button" data-t="Documentos baixados (exemplo)"><i data-i="download"></i> Baixar documentos</button></div></div></section>
+
+  <!-- VENCIDA -->
+  <section data-p="vencida" hidden><div class="card stack fim"><h1 class="h3" tabindex="-1">Esta proposta venceu em 29/10/2026.</h1><p class="muted">O valor e a agenda da equipe podem ter mudado. Peça uma proposta atualizada: seus dados já estão com a Lastra.</p><div class="form-actions"><button class="btn btn-primary" type="button" data-ir="ajuste-ok">Pedir proposta atualizada</button><a class="btn btn-secondary" href="contato.html">Falar com a Lastra</a></div></div></section>
+
+  <p class="foot">Protótipo com dados de exemplo. Nada é enviado, assinado ou cobrado.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/icons.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* só visual: troca de estado, nada é enviado nem guardado */
+  const P = [...document.querySelectorAll('[data-p]')], B = [...document.querySelectorAll('#est button')], L = [...document.querySelectorAll('#trilha li')];
+  const PASSO = { proposta: 0, ajuste: 0, 'ajuste-ok': 0, contrato: 1, pronto: 2, vencida: 0 };
+  function ir(v, foco) {
+    P.forEach(p => p.hidden = p.dataset.p !== v); B.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    L.forEach((l, i) => { l.classList.toggle('on', i <= PASSO[v]); i === PASSO[v] ? l.setAttribute('aria-current', 'step') : l.removeAttribute('aria-current'); });
+    document.getElementById('trilha').hidden = v === 'vencida';
+    if (foco) { scrollTo(0, 0); document.querySelector(`[data-p="${v}"] h1`).focus({ preventScroll: true }); }
+  }
+  let tt; function toast(m) { const t = document.getElementById('toast'); t.innerHTML = ic('check') + m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+  B.forEach(b => b.onclick = () => ir(b.dataset.v));
+  document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir, true));
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => toast(b.dataset.t));
+  document.getElementById('faj').onsubmit = e => { e.preventDefault(); ir('ajuste-ok', true); };
+  document.getElementById('fas').onsubmit = e => { e.preventDefault(); ir('pronto', true); };
+  const q = new URLSearchParams(location.search).get('estado'); ir(q in PASSO ? q : 'proposta');
+</script>
+</body>
+</html>

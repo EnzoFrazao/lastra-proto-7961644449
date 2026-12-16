@@ -10,31 +10,57 @@
 </head>
 <body data-shell="interno" data-perfis="admin" data-page="usuarios" data-crumb="Usuários e perfis">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Usuários e perfis</h1><p>Quem entra no painel interno e com qual perfil. Cada perfil tem menu, tela inicial e permissões próprios.</p></div><button class="btn btn-primary" data-toast="Convite enviado (exemplo)"><i data-i="plus"></i> Convidar usuário</button></section>
-  <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Pessoa</th><th>Papel</th><th>Verificação em 2 etapas</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>
-    <tr><td><b>Ana Ribeiro</b><span class="muted-s" style="display:block">ana@lastra.example</span></td><td>Operação</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>Bruno Lima</b><span class="muted-s" style="display:block">bruno@lastra.example</span></td><td>Comercial</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>Sócio administrador</b><span class="muted-s" style="display:block">socio@lastra.example</span></td><td>Administração</td><td><span class="chip ok">Ativa</span></td><td>há 3 dias</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>RT 1</b><span class="muted-s" style="display:block">rt1@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>Psicólogo 2</b><span class="muted-s" style="display:block">psi2@parceiro.example</span></td><td>Psicólogo</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>Advogado da Lastra</b><span class="muted-s" style="display:block">juridico@lastra.example</span></td><td>Advogado</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td></tr>
-    <tr><td><b>RT 2</b><span class="muted-s" style="display:block">rt2@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip warn">Pendente</span></td><td>—</td><td><span class="chip info">Convite enviado</span></td></tr></tbody></table></div></div>
+  <section class="head"><div><h1 class="h2">Usuários e perfis</h1><p>Quem entra no painel interno e com qual perfil. Cada perfil tem menu, tela inicial e permissões próprios.</p></div><button class="btn btn-primary" data-open="dcv"><i data-i="plus"></i> Convidar usuário</button></section>
+  <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Pessoa</th><th>Papel</th><th>Verificação em 2 etapas</th><th>Último acesso</th><th>Situação</th><th>Ações</th></tr></thead><tbody>
+    <tr><td><b>Ana Ribeiro</b><span class="muted-s" style="display:block">ana@lastra.example</span></td><td>Operação</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="Ana Ribeiro" aria-label="Ver acesso de Ana Ribeiro">Acesso</button></td></tr>
+    <tr><td><b>Bruno Lima</b><span class="muted-s" style="display:block">bruno@lastra.example</span></td><td>Comercial</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="Bruno Lima" aria-label="Ver acesso de Bruno Lima">Acesso</button></td></tr>
+    <tr><td><b>Sócio administrador</b><span class="muted-s" style="display:block">socio@lastra.example</span></td><td>Administração</td><td><span class="chip ok">Ativa</span></td><td>há 3 dias</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="Sócio administrador" aria-label="Ver acesso de Sócio administrador">Acesso</button></td></tr>
+    <tr><td><b>RT 1</b><span class="muted-s" style="display:block">rt1@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="RT 1" aria-label="Ver acesso de RT 1">Acesso</button></td></tr>
+    <tr><td><b>Psicólogo 2</b><span class="muted-s" style="display:block">psi2@parceiro.example</span></td><td>Psicólogo</td><td><span class="chip ok">Ativa</span></td><td>hoje</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="Psicólogo 2" aria-label="Ver acesso de Psicólogo 2">Acesso</button></td></tr>
+    <tr><td><b>Advogado da Lastra</b><span class="muted-s" style="display:block">juridico@lastra.example</span></td><td>Advogado</td><td><span class="chip ok">Ativa</span></td><td>ontem</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="Advogado da Lastra" aria-label="Ver acesso de Advogado da Lastra">Acesso</button></td></tr>
+    <tr><td><b>RT 2</b><span class="muted-s" style="display:block">rt2@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip ok">Ativa</span></td><td>13/11</td><td><span class="chip ok">Ativo</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="RT 2" aria-label="Ver acesso de RT 2">Acesso</button></td></tr>
+    <tr><td><b>RT 3</b><span class="muted-s" style="display:block">rt3@parceiro.example</span></td><td>Responsável técnico</td><td><span class="chip warn">Pendente</span></td><td>—</td><td><span class="chip warn">Convite enviado · sem clientes</span></td><td><button class="btn btn-sm btn-ghost" data-open="dac" data-n="RT 3" aria-label="Ver acesso de RT 3">Acesso</button></td></tr></tbody></table></div></div>
   <section class="card"><h2>Perfis e permissões</h2><div class="scroll-x"><table class="t pad perm"><thead><tr><th>Ação</th><th>Administração</th><th>Operação</th><th>Comercial</th><th>RT</th><th>Psicólogo</th><th>Advogado</th></tr></thead><tbody>
     <tr><td>Tela inicial</td><td>Carteira</td><td>Carteira</td><td>Leads</td><td>Meu trabalho</td><td>Meu trabalho</td><td>Meu trabalho</td></tr>
     <tr><td>Ver clientes</td><td>✓</td><td>✓</td><td>✓</td><td>só os seus</td><td>só os seus</td><td>todos</td></tr>
+    <tr><td>Documentos técnicos do cliente</td><td>lê</td><td>lê</td><td>—</td><td>só dos seus</td><td>só dos seus</td><td>lê</td></tr>
+    <tr><td>Trocar RT ou psicólogo de um cliente</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Conferir o caminho antes da proposta</td><td>—</td><td>pede</td><td>pede</td><td>✓</td><td>—</td><td>—</td></tr>
     <tr><td>Leads e propostas</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>revisa cláusulas</td></tr>
-    <tr><td>Ciclos, provas, pendências e pedidos</td><td>✓</td><td>✓</td><td>—</td><td>provas técnicas</td><td>—</td><td>—</td></tr>
+    <tr><td>Ciclos, provas, pendências e pedidos</td><td>✓</td><td>✓</td><td>—</td><td>provas técnicas</td><td>lê o ciclo</td><td>—</td></tr>
+    <tr><td>Avaliar se a medida funcionou</td><td>lê</td><td>lê</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
     <tr><td>Escuta e devolutiva</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
     <tr><td>Ler análise agregada</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
     <tr><td>Respostas abertas e relatório psicossocial</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr>
     <tr><td>Registros individuais (decisão nº 6)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>a decidir</td><td>—</td></tr>
-    <tr><td>Editar inventário e plano</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>comenta</td><td>—</td></tr>
+    <tr><td>Editar inventário e plano</td><td>lê</td><td>lê</td><td>—</td><td>✓</td><td>comenta</td><td>—</td></tr>
     <tr><td>Contrato, termo de dados e revisão do dossiê</td><td>lê</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
-    <tr><td>Assinar documentos</td><td>—</td><td>—</td><td>—</td><td>enquadramento, PGR, AEP, inventário</td><td>relatório psicossocial</td><td>parecer</td></tr>
+    <tr><td>Assinar documentos</td><td>—</td><td>—</td><td>—</td><td>enquadramento, PGR, AEP, inventário</td><td>relatório psicossocial</td><td>libera contrato e termo</td></tr>
+    <tr><td>Nota jurídica interna</td><td>lê</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+    <tr><td>Regras normativas (STF, versão da NR-1)</td><td>publica</td><td>lê</td><td>—</td><td>—</td><td>—</td><td>confere antes</td></tr>
     <tr><td>Financeiro</td><td>✓ com repasses e margem</td><td>—</td><td>recebimentos</td><td>seus honorários</td><td>seus honorários</td><td>seus honorários</td></tr>
     <tr><td>Usuários, auditoria e banca</td><td>✓</td><td>banca (leitura)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
     <p class="small muted" style="margin-top:12px">No protótipo, a chave "Ver como", no fim do menu lateral, troca o perfil e mostra o que cada um vê.</p></section>
 </main></div></div>
+<div class="scrim" data-close></div>
+<aside class="drawer" id="dcv" aria-label="Convidar usuário"><div class="drawer-h"><h2 class="h4">Convidar usuário</h2><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="fcv" style="display:contents"><div class="drawer-b stack"><label class="field">Nome<input type="text" required></label><label class="field">E-mail<input type="email" required></label><label class="field">Perfil<select id="cvP"><option value="l">Operação</option><option value="l">Comercial</option><option value="b">Responsável técnico</option><option value="b">Psicólogo</option><option value="b">Advogado</option><option value="a">Administração</option></select></label>
+    <div class="note" id="cvN"></div><p class="small muted">O convite vale por 7 dias. A verificação em duas etapas é obrigatória no primeiro acesso.</p></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Enviar convite</button></div></form></aside>
+<aside class="drawer" id="dac" aria-label="Acesso"><div class="drawer-h"><div><span class="label muted">Acesso ao painel</span><h2 class="h4" style="margin-top:4px" id="acN">Ana Ribeiro</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><dl class="kv" style="grid-template-columns:1fr 1fr;margin:0"><div><span>Perfil</span><b id="acP"></b></div><div><span>Último acesso</span><b id="acU"></b></div></dl>
+    <div class="setting"><div><b>Sair de todos os aparelhos</b><span class="muted-s" style="display:block">Pede senha e código de novo.</span></div><button class="btn btn-secondary btn-sm" data-toast="Sessões encerradas (exemplo)">Encerrar sessões</button></div>
+    <div class="setting"><div><b>Suspender o acesso</b><span class="muted-s" style="display:block">A pessoa não entra mais. O que ela assinou continua registrado.</span></div><button class="btn btn-secondary btn-sm" data-toast="Acesso suspenso (exemplo)" data-close>Suspender</button></div>
+    <div class="note"><i data-i="info"></i><span>RT ou psicólogo com clientes: troque o responsável na <a href="interno-clientes.html">ficha de cada cliente</a> antes de suspender, para nenhum documento ficar parado.</span></div></div>
+  <div class="drawer-f"><a class="btn btn-ghost" href="interno-auditoria.html">Ver na auditoria</a><button class="btn btn-primary" data-close>Fechar</button></div></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  (function () {
+    const $ = id => document.getElementById(id), T = { l: 'Vê todos os clientes, dentro do que o perfil permite.', b: 'Só recebe clientes depois de registro profissional, contrato e termo de sigilo conferidos.', a: 'Vê tudo e gerencia acessos. Use para o menor número de pessoas.' };
+    const p = () => { $('cvN').innerHTML = ic('info') + '<span>' + T[$('cvP').value] + '</span>'; }; $('cvP').onchange = p; p();
+    $('fcv').onsubmit = e => { e.preventDefault(); e.target.reset(); p(); portalCloseAll(); toast('Convite enviado (exemplo)'); };
+    document.querySelectorAll('[data-open=dac]').forEach(b => b.addEventListener('click', () => { const c = b.closest('tr').cells; $('acN').textContent = b.dataset.n; $('acP').textContent = c[1].textContent; $('acU').textContent = c[3].textContent; }));
+  })();
+</script>
 </body>
 </html>

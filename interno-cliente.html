@@ -8,18 +8,21 @@
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
 <style>
   .kv { display:grid; grid-template-columns:180px 1fr; gap:10px 16px; font-size:14px; } .kv dt { color:var(--fg-2); } .kv dd { margin:0; font-weight:500; }
+  .card .kpi { min-height:0; } .cli { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; min-width:0; }
   .tabs-wrap section[role=tabpanel] { padding-top:24px; display:grid; gap:20px; }
   @media (max-width:720px) { .kv { grid-template-columns:1fr; gap:2px; } .kv dd { margin-bottom:10px; } }
 </style>
 </head>
-<body data-shell="interno" data-perfis="admin operacao comercial rt psicologo advogado" data-page="clientes" data-crumb="Padaria Sol Nascente">
+<body data-shell="interno" data-perfis="admin operacao comercial rt psicologo advogado" data-page="clientes" data-alt="meu" data-crumb="Padaria Sol Nascente">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><p class="crumbs"><a href="interno-clientes.html">Clientes</a> / Padaria Sol Nascente</p><h1 class="h2" style="margin-top:6px">Padaria Sol Nascente</h1><p>EPP · 50 empregados · CNAE 10.91-1/02 · grau de risco 3 · caminho PGR completo</p></div>
-    <div class="inline"><span class="chip dark">Mês 2 · Avaliação</span><button class="btn btn-secondary" data-toast="Aberto como cliente no portal (exemplo)"><i data-i="eye"></i> Ver como o cliente</button><a class="btn btn-primary" data-so="admin operacao" href="interno-ciclo.html">Abrir ciclo</a></div></section>
+  <div class="proto-bar" id="avFicha" hidden><span class="state-cap">Só no protótipo</span><span class="small muted">Você escolheu <b id="avNome"></b>. Só as fichas da Padaria Sol Nascente (PGR) e do <a href="interno-cliente.html?c=mercadinho">Mercadinho Bom Preço</a> (AEP) estão montadas. Abaixo, a da Padaria.</span></div>
+<div class="cli" data-cli="padaria">
+  <section class="head"><div><p class="crumbs"><a data-so="admin operacao comercial advogado" href="interno-clientes.html">Clientes</a><a data-so="rt psicologo" href="interno-meu-trabalho.html">Meu trabalho</a> / Padaria Sol Nascente</p><h1 class="h2" style="margin-top:6px">Padaria Sol Nascente</h1><p>EPP · 50 empregados · CNAE 10.91-1/02 · grau de risco 3 · caminho PGR completo</p></div>
+    <div class="inline"><span class="chip dark">Mês 2 · Avaliação</span><a class="btn btn-secondary" data-so="admin operacao" href="portal-dashboard.html?papel=socia&empresa=padaria"><i data-i="eye"></i> Ver como o cliente</a><a class="btn btn-primary" data-so="admin operacao" href="interno-ciclo.html">Abrir ciclo</a></div></section>
 
   <div data-tabs class="tabs-wrap">
     <div class="tabs" role="tablist" aria-label="Seções da ficha">
-      <button role="tab" data-tab="dados">Dados</button><button role="tab" data-tab="enquadramento">Enquadramento</button><button role="tab" data-tab="contrato" data-so="admin operacao comercial advogado">Contrato</button><button role="tab" data-tab="documentos">Documentos</button><button role="tab" data-tab="guarda">Lista de guarda</button>
+      <button role="tab" data-tab="dados">Dados</button><button role="tab" data-tab="enquadramento">Enquadramento</button><button role="tab" data-tab="contrato" data-so="admin operacao comercial advogado">Contrato</button><button role="tab" data-tab="documentos" data-alias="guarda">Documentos e guarda</button>
     </div>
 
     <section role="tabpanel">
@@ -28,17 +31,17 @@
         <p class="small muted" style="margin-top:12px">Pesquisa com 62% de adesão (31 de 50). Coleta termina em 30/11.</p></article>
       <div class="cols even">
         <article class="card"><h2>Empresa</h2><dl class="kv"><dt>Razão social</dt><dd>Padaria Sol Nascente Ltda.</dd><dt>CNPJ</dt><dd>00.000.000/0001-00</dd><dt>Endereço</dt><dd>São Luís — MA (dado de exemplo)</dd><dt>Setores</dt><dd>Produção, Atendimento, Entrega, Administrativo</dd><dt>Empregados CLT</dt><dd>50</dd></dl></article>
-        <article class="card"><h2>Contato e usuários</h2><dl class="kv"><dt>Responsável</dt><dd>Marina Costa · sócia-administradora</dd><dt>E-mail</dt><dd>marina@solnascente.example</dd><dt>Gestor / RH</dt><dd>Carlos Sousa · convite aceito</dd><dt>Contador</dt><dd>Escritório Faro · leitura · convite pendente</dd></dl></article>
+        <article class="card"><h2>Contato e usuários</h2><dl class="kv"><dt>Responsável</dt><dd>Marina Costa · sócia-administradora</dd><dt>E-mail</dt><dd>marina@padariasolnascente.example</dd><dt>Gestor / RH</dt><dd>Carlos Sousa · convite aceito</dd><dt>Contador</dt><dd>Júlia Almeida · só leitura · convite enviado</dd></dl></article>
       </div>
-      <article class="card"><h2>Equipe responsável</h2><div class="grid3"><div><span class="label muted">Lastra</span><p class="h5" style="margin-top:4px">Ana Ribeiro</p></div><div><span class="label muted">Responsável técnico</span><p class="h5" style="margin-top:4px">RT 1</p></div><div><span class="label muted">Psicólogo</span><p class="h5" style="margin-top:4px">Psicólogo 2</p></div><div><span class="label muted">Advogado</span><p class="h5" style="margin-top:4px">Advogado da Lastra</p></div></div><p class="small muted" style="margin-top:12px">A banca não fala com o cliente: tudo passa pela operação.</p></article>
+      <article class="card" id="equipe"><div class="between" style="margin-bottom:16px"><h2 style="margin:0">Equipe responsável</h2><button class="btn btn-secondary btn-sm" data-so="admin operacao" data-open="dtr">Trocar responsável</button></div><div class="grid3"><div><span class="label muted">Lastra</span><p class="h5" style="margin-top:4px">Ana Ribeiro</p></div><div><span class="label muted">Responsável técnico</span><p class="h5" style="margin-top:4px" id="eqRT">RT 1</p></div><div><span class="label muted">Psicólogo</span><p class="h5" style="margin-top:4px" id="eqPS">Psicólogo 2</p></div><div><span class="label muted">Advogado</span><p class="h5" style="margin-top:4px">Advogado da Lastra</p></div></div><p class="small muted" style="margin-top:12px">A banca não fala com o cliente: tudo passa pela operação.</p><div style="margin-top:16px"><span class="label muted">Histórico</span><div class="tl" id="eqH" style="margin-top:10px"><div class="tl-i"><span class="p dark"></span><div><b>RT 1 e Psicólogo 2 desde o início</b><span>02/10/2026 · definidos na passagem do comercial</span></div></div></div></div></article>
       <p class="small" data-so="admin"><a href="interno-auditoria.html?cliente=padaria">Ver quem mexeu nesta ficha, na Auditoria</a></p>
     </section>
 
     <section role="tabpanel" hidden>
       <article class="card stack"><div class="card-head" style="padding:0"><h2>Enquadramento assinado em 30/10/2026</h2><span class="chip ok">Vigente</span></div>
         <div class="grid3"><div class="kpi"><span class="label">Caminho</span><p class="v" style="font-size:22px">PGR completo</p></div><div class="kpi"><span class="label">Grau de risco (NR-4)</span><p class="v" style="font-size:22px">3</p></div><div class="kpi"><span class="label">Motor de regras</span><p class="v" style="font-size:22px">2026-10-30</p></div></div>
-        <div class="note"><i data-i="info"></i><span>Se a empresa passar de 50 empregados ou mudar de atividade, o enquadramento precisa ser refeito. O sistema avisa a equipe.</span></div>
-        <div class="inline"><button class="btn btn-secondary" data-so="admin operacao rt" data-toast="Nova versão do enquadramento iniciada (exemplo)">Refazer enquadramento</button><a class="btn btn-ghost" data-so="admin operacao comercial rt" href="interno-novo-cliente.html">Ver critérios</a></div></article>
+        <div class="note"><i data-i="info"></i><span>Se a empresa mudar de atividade ou de porte, ou se aparecer agente físico, químico ou biológico, o enquadramento precisa ser refeito. O sistema avisa a equipe.</span></div>
+        <div class="inline"><button class="btn btn-secondary" data-so="rt" data-open="dre">Refazer enquadramento</button><button class="btn btn-secondary" data-so="admin operacao" data-open="dre">Pedir nova conferência ao RT</button><a class="btn btn-ghost" data-so="admin operacao comercial rt" href="interno-novo-cliente.html">Ver critérios</a></div></article>
     </section>
 
     <section role="tabpanel" hidden data-so="admin operacao comercial advogado">
@@ -49,30 +52,127 @@
     </section>
 
     <section role="tabpanel" hidden>
-      <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Documento</th><th>Versão</th><th>Situação</th><th>Atualizado</th></tr></thead><tbody>
+      <div class="card flat" data-so="admin operacao rt psicologo advogado"><div class="card-head"><h2>Documentos</h2></div><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Documento</th><th>Versão</th><th>Situação</th><th>Atualizado</th></tr></thead><tbody>
         <tr><td><b>Enquadramento</b></td><td>v1</td><td><span class="chip ok">Assinado</span></td><td>30/10</td></tr>
         <tr><td><b>Contrato e termo de dados</b></td><td>v1</td><td><span class="chip ok">Assinado</span></td><td>02/10</td></tr>
         <tr><td><b>Comunicado aos trabalhadores</b></td><td>v1</td><td><span class="chip ok">Assinado pela empresa</span></td><td>06/11</td></tr>
         <tr><td><b>Inventário de riscos</b></td><td>v0.3</td><td><span class="chip warn">Em revisão do RT</span></td><td>há 2 dias</td></tr></tbody></table></div></div>
+      <article class="card stack"><div class="card-head" style="padding:0"><div><h2>O que precisa estar guardado</h2><span class="muted-s">Se o auditor, o advogado do autor ou a empresa pedir. Não é certificado de conformidade.</span></div><span class="chip warn">5 de 10</span></div>
+        <div class="gaveta">
+          <label class="check"><input type="checkbox" checked disabled> Enquadramento assinado (grau 3, PGR completo) <span class="chip ok">no dossiê</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Registro de que os trabalhadores foram ouvidos (consulta, entrevista, observação) <span class="chip ok">4 registros</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">06/11</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Instrumento, período e taxa de resposta <span class="chip ok">automático</span></label>
+          <label class="check"><input type="checkbox" disabled> PGR com o inventário incluindo os fatores psicossociais <span class="chip">mês 3</span></label>
+          <label class="check"><input type="checkbox" disabled> Critérios usados para classificar os riscos <span class="chip">mês 3, junto do PGR</span></label>
+          <label class="check"><input type="checkbox" disabled> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip">meses 3 a 6</span></label>
+          <label class="check"><input type="checkbox" disabled> CIPA: regras de conduta sobre assédio divulgadas (Lei 14.457) <span class="chip warn">com a empresa</span></label>
+          <label class="check"><input type="checkbox" checked disabled> CIPA: canal de denúncia com anonimato <span class="chip ok">informado em 05/11</span></label>
+          <label class="check"><input type="checkbox" disabled> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip warn">com a empresa</span></label></div>
+        <div class="note"><i data-i="info"></i><span>Com 50 empregados e grau 3, a padaria passa do limiar de CIPA usado no protótipo (a confirmar pelo RT). Os três itens da Lei 14.457 não estão no contrato: dá para oferecer o opcional "apoio ao canal de denúncia".</span></div>
+        <div class="inline"><button class="btn btn-secondary" data-so="admin operacao" data-toast="Pendência criada: enviar as regras de conduta e o canal (exemplo)">Pedir à empresa</button><a class="btn btn-ghost" data-so="admin comercial" href="interno-propostas.html">Oferecer opcional</a></div></article>
+    </section>
+  </div>
+</div>
+<div class="cli" data-cli="mercadinho">
+  <section class="head"><div><p class="crumbs"><a data-so="admin operacao comercial advogado" href="interno-clientes.html">Clientes</a><a data-so="rt psicologo" href="interno-meu-trabalho.html">Meu trabalho</a> / Mercadinho Bom Preço</p><h1 class="h2" style="margin-top:6px">Mercadinho Bom Preço</h1><p>ME · 17 empregados · minimercado · grau de risco 2 · caminho AEP com declaração digital</p></div>
+    <div class="inline"><span class="chip dark">Mês 1 · Levantamento</span><span class="chip warn">1 atraso</span><a class="btn btn-secondary" data-so="admin operacao" href="portal-dashboard.html?papel=socia&empresa=mercadinho&fase=m1"><i data-i="eye"></i> Ver como o cliente</a></div></section>
+
+  <div data-tabs class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Seções da ficha">
+      <button role="tab" data-tab="dados">Dados</button><button role="tab" data-tab="enquadramento">Enquadramento</button><button role="tab" data-tab="contrato" data-so="admin operacao comercial advogado">Contrato</button><button role="tab" data-tab="documentos" data-alias="guarda">Documentos e guarda</button>
+    </div>
+
+    <section role="tabpanel">
+      <article class="card"><h2>Ciclo 1 · mês 1 de 6</h2>
+        <div class="steps"><div class="step now"><span class="node"></span><b>1 Levantamento</b></div><div class="step"><span class="node"></span><b>2 Avaliação</b></div><div class="step"><span class="node"></span><b>3 Entrega</b></div><div class="step"><span class="node"></span><b>4 Acompanhamento</b></div><div class="step"><span class="node"></span><b>5 Ajustes</b></div><div class="step"><span class="node"></span><b>6 Revisão</b></div></div>
+        <p class="small muted" style="margin-top:12px">Pesquisa prevista para 07/12, depois do termo de dados assinado.</p></article>
+      <article class="card flat"><div class="card-head"><h2>O que está segurando</h2></div>
+        <div class="item"><span class="chip warn">1 dia de atraso</span><div><b>Responder o levantamento</b><span class="s">com a empresa · prazo 14/11</span></div><a class="btn btn-ghost btn-sm" data-so="admin operacao" href="interno-acompanhamento.html#pendencias">Abrir</a></div>
+        <div class="item"><span class="chip warn">hoje</span><div><b>Assinar o enquadramento</b><span class="s">com o RT 1</span></div><a class="btn btn-ghost btn-sm" data-so="admin operacao rt" href="interno-revisao.html?doc=enq">Abrir</a></div>
+        <div class="item"><span class="chip warn">hoje</span><div><b>Revisar o termo de dados</b><span class="s">com o advogado · a pesquisa só abre com ele assinado</span></div><a class="btn btn-ghost btn-sm" data-so="admin operacao advogado" href="interno-revisao.html?doc=dpa">Abrir</a></div></article>
+      <div class="cols even">
+        <article class="card"><h2>Empresa</h2><dl class="kv"><dt>Razão social</dt><dd>Mercadinho Bom Preço Ltda.</dd><dt>CNPJ</dt><dd>00.000.000/0003-00</dd><dt>Endereço</dt><dd>São Luís — MA (dado de exemplo)</dd><dt>Setores</dt><dd>Loja e caixa (11), Estoque e entrega (6)</dd><dt>Empregados CLT</dt><dd>17</dd></dl><div class="note" style="margin-top:16px"><i data-i="lock"></i><span>Com só dois setores, se um tiver menos de 5 respostas aparece apenas o total da empresa.</span></div></article>
+        <article class="card"><h2>Contato e usuários</h2><dl class="kv"><dt>Responsável</dt><dd>Paulo Mendes · sócio-administrador</dd><dt>E-mail</dt><dd>paulo@mercadinhobompreco.example</dd><dt>Gestora / RH</dt><dd>Rita Nunes · convite aceito</dd><dt>Contador</dt><dd>Davi Rocha · só leitura · convite enviado</dd><dt>Combinado na venda</dt><dd>Reuniões só à tarde</dd></dl></article>
+      </div>
+      <article class="card" id="equipe"><div class="between" style="margin-bottom:16px"><h2 style="margin:0">Equipe responsável</h2><button class="btn btn-secondary btn-sm" data-so="admin operacao" data-open="dtr">Trocar responsável</button></div><div class="grid3"><div><span class="label muted">Lastra</span><p class="h5" style="margin-top:4px">Ana Ribeiro</p></div><div><span class="label muted">Responsável técnico</span><p class="h5" style="margin-top:4px" id="eqRT">RT 1</p></div><div><span class="label muted">Psicólogo</span><p class="h5" style="margin-top:4px" id="eqPS">A definir até a pesquisa</p></div><div><span class="label muted">Advogado</span><p class="h5" style="margin-top:4px">Advogado da Lastra</p></div></div><div style="margin-top:16px"><span class="label muted">Histórico</span><div class="tl" id="eqH" style="margin-top:10px"><div class="tl-i"><span class="p dark"></span><div><b>RT 1 desde o início</b><span>04/11/2026 · definido na passagem do comercial</span></div></div></div></div></article>
+      <p class="small" data-so="admin"><a href="interno-auditoria.html?cliente=mercadinho">Ver quem mexeu nesta ficha, na Auditoria</a></p>
     </section>
 
     <section role="tabpanel" hidden>
-      <article class="card stack"><div class="card-head" style="padding:0"><div><h2>O que precisa estar guardado</h2><span class="muted-s">Se o auditor, o advogado do autor ou a empresa pedir. Não é certificado de conformidade.</span></div><span class="chip warn">4 de 9</span></div>
+      <article class="card stack"><div class="card-head" style="padding:0"><h2>Caminho conferido em 30/10/2026</h2><span class="chip warn">Falta assinar a v1</span></div>
+        <div class="grid3"><div class="kpi"><span class="label">Caminho</span><p class="v" style="font-size:22px">AEP + declaração</p></div><div class="kpi"><span class="label">Grau de risco (NR-4)</span><p class="v" style="font-size:22px">2</p></div><div class="kpi"><span class="label">Motor de regras</span><p class="v" style="font-size:22px">2026-10-29</p></div></div>
+        <div><h3 style="font-size:15px;margin-bottom:4px">Por que pode ser AEP</h3><div class="gaveta">
+          <label class="check"><input type="checkbox" checked disabled> É ME ou EPP <span class="chip ok">ME</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Grau de risco 1 ou 2 <span class="chip ok">grau 2</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Sem agente físico, químico ou biológico <span class="chip ok">conferido no local em 12/11</span></label>
+</div></div>
+        <div class="note"><i data-i="info"></i><span><b>O que tira a empresa deste caminho:</b> abrir açougue, padaria ou câmara fria, mudar de atividade ou deixar de ser ME ou EPP. Aí o enquadramento é refeito e passa a ser o PGR completo.</span></div>
+        <div class="inline"><a class="btn btn-primary" data-so="rt" href="interno-revisao.html?doc=enq">Revisar e assinar</a><button class="btn btn-secondary" data-so="rt" data-open="dre">Refazer enquadramento</button><button class="btn btn-secondary" data-so="admin operacao" data-open="dre">Pedir nova conferência ao RT</button><a class="btn btn-ghost" data-so="admin operacao comercial rt" href="interno-novo-cliente.html?c=mercadinho">Ver critérios</a></div></article>
+      <article class="card flat"><div class="card-head"><h2>AEP e PGR, lado a lado</h2></div><div class="scroll-x"><table class="t pad"><thead><tr><th>Item</th><th>Mercadinho (AEP)</th><th>Padaria (PGR)</th></tr></thead><tbody>
+        <tr><td><b>Documento do RT</b></td><td>AEP com os fatores psicossociais</td><td>PGR completo</td></tr>
+        <tr><td><b>Declaração digital (DIR)</b></td><td>A empresa faz e guarda o comprovante</td><td>Não se aplica</td></tr>
+        <tr><td><b>Pesquisa e relatório psicossocial</b></td><td>Iguais</td><td>Iguais</td></tr>
+        <tr><td><b>Inventário e plano de ação</b></td><td>Dentro da AEP</td><td>Dentro do PGR</td></tr>
+        <tr><td><b>CIPA na lista de guarda</b></td><td>Não entra, com 17 empregados (RT confirma)</td><td>Três itens</td></tr></tbody></table></div></article>
+    </section>
+
+    <section role="tabpanel" hidden data-so="admin operacao comercial advogado">
+      <div class="cols even">
+        <article class="card"><h2>Contrato anual</h2><dl class="kv"><dt>Vigência</dt><dd>03/11/2026 a 02/11/2027</dd><dt>Ciclos</dt><dd>2 por ano (ciclo 1 em andamento)</dd><dt>Valor</dt><dd>Valor de exemplo — faixa a definir</dd><dt>Pagamento</dt><dd>Parcelado 12× no boleto</dd><dt>Termo de dados (DPA)</dt><dd>Em revisão · o cliente pediu mudança em uma cláusula</dd><dt>Renovação</dt><dd>Aviso 60 dias antes</dd></dl></article>
+        <article class="card"><h2>Parcelas</h2><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>1/12 · paga em 03/11</b><span>Exemplo</span></div></div><div class="tl-i"><span class="p"></span><div><b>2/12 · vence 03/12</b><span>Em aberto</span></div></div><div class="tl-i"><span class="p"></span><div><b>3/12 · vence 03/01</b><span>Em aberto</span></div></div></div></article>
+      </div>
+    </section>
+
+    <section role="tabpanel" hidden>
+      <div class="card flat" data-so="admin operacao rt psicologo advogado"><div class="card-head"><h2>Documentos</h2></div><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Documento</th><th>Versão</th><th>Situação</th><th>Atualizado</th></tr></thead><tbody>
+        <tr><td><b>Enquadramento</b></td><td>v1</td><td><span class="chip warn">Aguarda o RT</span></td><td>hoje</td></tr>
+        <tr><td><b>Contrato</b></td><td>v1</td><td><span class="chip ok">Assinado</span></td><td>03/11</td></tr>
+        <tr><td><b>Termo de dados</b></td><td>v1</td><td><span class="chip warn">Em revisão do jurídico</span></td><td>ontem</td></tr>
+        <tr><td><b>Comunicado aos trabalhadores</b></td><td>v1</td><td><span class="chip">Enviado à empresa</span></td><td>14/11</td></tr></tbody></table></div></div>
+      <article class="card stack"><div class="card-head" style="padding:0"><div><h2>O que precisa estar guardado</h2><span class="muted-s">A mesma lista que a empresa vê no portal. Não é certificado de conformidade.</span></div><span class="chip warn">0 de 8</span></div>
         <div class="gaveta">
-          <div class="check"><input type="checkbox" checked disabled> Enquadramento assinado (grau 3, PGR completo) <span class="chip ok">no dossiê</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Registro de que os trabalhadores foram ouvidos (consulta, entrevista, observação) <span class="chip ok">4 registros</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">06/11</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Instrumento, período e taxa de resposta <span class="chip ok">automático</span></div>
-          <div class="check"><input type="checkbox" disabled> PGR com o inventário incluindo os fatores psicossociais <span class="chip">mês 3</span></div>
-          <div class="check"><input type="checkbox" disabled> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip">meses 3 a 6</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: regras de conduta sobre assédio divulgadas (Lei 14.457) <span class="chip warn">com a empresa</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: canal de denúncia com anonimato <span class="chip warn">com a empresa</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip warn">com a empresa</span></div></div>
-        <div class="note"><i data-i="info"></i><span>Com 50 empregados e grau 3, a padaria passa do limiar de CIPA usado no protótipo (a confirmar pelo RT). Os três itens da Lei 14.457 não estão no contrato: dá para oferecer o opcional "apoio ao canal de denúncia".</span></div>
-        <div class="inline"><button class="btn btn-secondary" data-toast="Pendência criada: enviar as regras de conduta e o canal (exemplo)">Pedir à empresa</button><a class="btn btn-ghost" data-so="admin comercial" href="interno-propostas.html">Oferecer opcional</a></div></article>
+          <label class="check"><input type="checkbox" disabled> Enquadramento assinado (grau 2, AEP) <span class="chip warn">com o RT</span></label>
+          <label class="check"><input type="checkbox" disabled> Registro de que os trabalhadores foram ouvidos <span class="chip">a agendar</span></label>
+          <label class="check"><input type="checkbox" disabled> Comunicado aos trabalhadores assinado pela empresa <span class="chip">mês 2</span></label>
+          <label class="check"><input type="checkbox" disabled> Instrumento, período e taxa de resposta da pesquisa <span class="chip">mês 2</span></label>
+          <label class="check"><input type="checkbox" disabled> AEP com o inventário incluindo os fatores psicossociais <span class="chip">mês 3</span></label>
+          <label class="check"><input type="checkbox" disabled> Critérios usados para classificar os riscos <span class="chip">mês 3, junto da AEP</span></label>
+          <label class="check"><input type="checkbox" disabled> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip">meses 3 a 6</span></label>
+          <label class="check"><input type="checkbox" disabled> Comprovante da declaração digital (DIR) <span class="chip">mês 3, com a empresa</span></label>
+</div>
+        <div class="note"><i data-i="info"></i><span>São 8 itens, e não 10: com 17 empregados, a empresa fica abaixo do limiar de CIPA usado no protótipo (a confirmar pelo RT). Entra o comprovante da declaração digital.</span></div></article>
     </section>
   </div>
+</div>
 </main></div></div>
+<script>/* duas fichas montadas: fica na página só a do cliente escolhido (antes de portal.js montar as abas) */
+  (function () { const m = new URLSearchParams(location.search).get('c') === 'mercadinho'; document.querySelector(`[data-cli=${m ? 'padaria' : 'mercadinho'}]`).remove(); if (m) document.body.dataset.crumb = 'Mercadinho Bom Preço'; })();</script>
+<div class="scrim" data-close></div>
+<aside class="drawer" id="dre" aria-label="Refazer enquadramento"><div class="drawer-h"><div><span class="label muted" data-emp>Padaria Sol Nascente · v1 vigente</span><h2 class="h4" style="margin-top:4px">Refazer enquadramento</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="fre" style="display:contents"><div class="drawer-b stack"><label class="field">O que mudou<select required><option value="">Selecione</option><option>Surgiu agente físico, químico ou biológico</option><option>Deixou de ser ME ou EPP</option><option>Mudou a atividade principal</option><option>Mudou o número de empregados</option></select></label><label class="field">Desde quando<input type="text" placeholder="Ex.: 10/11/2026" required></label>
+    <div><h3 style="font-size:15px;margin-bottom:8px">O que acontece</h3><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>O RT confere e assina a v2</b><span>A v1 continua guardada, marcada como substituída.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Se a AEP virar PGR, os documentos são refeitos</b><span>O que já foi assinado não é apagado.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>O contrato é revisto antes de seguir</b><span>Se o preço ou o escopo mudar, a empresa recebe um aditivo para assinar.</span></div></div><div class="tl-i"><span class="p"></span><div><b>A empresa recebe um aviso no portal</b><span>Com o motivo e o novo caminho.</span></div></div></div></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit"><span data-so="rt">Começar a v2</span><span data-so="admin operacao">Enviar ao RT</span></button></div></form></aside>
+<aside class="drawer" id="dtr" aria-label="Trocar responsável"><div class="drawer-h"><div><span class="label muted" data-emp>Padaria Sol Nascente</span><h2 class="h4" style="margin-top:4px">Trocar responsável</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="ftr" style="display:contents"><div class="drawer-b stack"><div class="grid2"><label class="field">Quem sai<select id="trS"><option>RT 1</option><option>Psicólogo 2</option></select></label><label class="field">Quem entra<select id="trE"><option>RT 2 · 4 de 8 clientes</option></select></label></div>
+    <div class="grid2"><label class="field">A partir de<input type="text" value="17/11/2026" required></label><label class="field">Motivo<select required><option value="">Selecione</option><option>Saiu da banca</option><option>Afastamento</option><option>Sem vaga na agenda</option><option>Registro, seguro ou contrato vencido</option><option>Pedido do cliente</option></select></label></div>
+    <div><h3 style="font-size:15px;margin-bottom:4px">Quem entra está apto</h3><div class="gaveta"><label class="check"><input type="checkbox" checked disabled aria-label="Registro profissional"> Registro profissional em dia <span class="chip ok">ok</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Contrato e sigilo"> Contrato e termo de sigilo assinados <span class="chip ok">ok</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Vaga"> Tem vaga na agenda <span class="chip ok">ok</span></label></div></div>
+    <div><h3 style="font-size:15px;margin-bottom:8px">O que acontece</h3><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Documentos já assinados não mudam</b><span>Continuam com a assinatura de quem assinou.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Rascunhos passam para quem entra</b><span>A pessoa precisa revisar antes de assinar.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Quem sai perde o acesso a este cliente</b><span>Na data escolhida. O histórico fica na auditoria.</span></div></div><div class="tl-i"><span class="p"></span><div><b>A empresa recebe um aviso no portal</b><span>Diz que o responsável mudou, sem o motivo.</span></div></div></div></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Confirmar troca</button></div></form></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* fichas navegáveis: Padaria e Mercadinho; avisa quando a pessoa veio de outro cliente */
+  (function () { const n = { clinica: 'Clínica Vida Plena', pousada: 'Pousada Beira-Mar', oficina: 'Oficina Rota 135', escola: 'Escola Pequeno Mundo', studio: 'Studio Aurora' }[new URLSearchParams(location.search).get('c')]; if (n) { document.getElementById('avNome').textContent = n; document.getElementById('avFicha').hidden = false; } })();
+  document.getElementById('fre').onsubmit = e => { e.preventDefault(); e.target.reset(); portalCloseAll(false); toast(document.body.dataset.perfil === 'rt' ? 'Versão 2 do enquadramento iniciada (exemplo)' : 'Pedido enviado ao RT (exemplo)'); };
+  /* só visual: mostra a equipe trocada nesta tela, nada é guardado */
+  (function () {
+    const $ = id => document.getElementById(id), s = $('trS'), e = $('trE');
+    if (document.querySelector('[data-cli=mercadinho]')) { document.querySelectorAll('[data-emp]').forEach((x, i) => x.textContent = 'Mercadinho Bom Preço' + (i ? '' : ' · v1 em assinatura')); s.innerHTML = '<option>RT 1</option>'; }
+    s.onchange = () => { e.innerHTML = s.value === 'RT 1' ? '<option>RT 2 · 4 de 8 clientes</option>' : '<option>Psicólogo 3 · 2 de 8 clientes</option>'; };
+    $('ftr').onsubmit = v => { v.preventDefault(); const n = e.value.split(' · ')[0]; $(s.value === 'RT 1' ? 'eqRT' : 'eqPS').textContent = n + ' · a partir de 17/11';
+      $('eqH').insertAdjacentHTML('afterbegin', `<div class="tl-i"><span class="p dark"></span><div><b>${n} entra no lugar de ${s.value}</b><span>17/11/2026 · registrado na auditoria</span></div></div>`);
+      portalCloseAll(); toast('Responsável trocado (exemplo)'); };
+  })();
+</script>
 </body>
 </html>

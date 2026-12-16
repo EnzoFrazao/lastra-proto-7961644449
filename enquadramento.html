@@ -17,8 +17,10 @@
   .blocks { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; } .blk { border:1px solid var(--line); border-radius:var(--r-md); padding:22px; display:grid; gap:8px; align-content:start; background:var(--bg-card); } .blk h3 { font-size:16px; font-weight:600; } .blk p { font-size:14px; color:var(--fg-2); line-height:1.5; } .blk .src { font-size:12px; color:var(--fg-2); margin-top:4px; padding:0; }
   .blk.alert { border-left:4px solid var(--alert); }
   .share { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; padding-top:24px; border-top:1px solid var(--line); align-items:center; }
+  .lead-box { margin-top:28px; padding:28px; border-radius:var(--r-md); background:var(--bg-surface); border:1.5px solid var(--fg); display:grid; gap:16px; } .lead-box h3 { font-size:20px; font-weight:600; line-height:1.3; } .lead-box p { font-size:15px; line-height:1.5; color:var(--fg-2); } .lead-box .small { font-size:13px; }
+  .lead-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .lead-ok { display:flex; gap:16px; align-items:flex-start; } .lead-ok .big { width:44px; height:44px; flex:none; border-radius:50%; background:var(--tint); display:grid; place-items:center; }
   .previewbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:28px; justify-content:center; font-size:13px; color:var(--fg-2); }
-  @media (max-width:700px) { .dg .card { padding:24px; } .blocks { grid-template-columns:1fr; } }
+  @media (max-width:700px) { .dg .card { padding:24px; } .blocks, .lead-row { grid-template-columns:1fr; } .lead-box { padding:20px; } }
 </style>
 </head>
 <body data-page="enquadramento">
@@ -31,7 +33,7 @@
 </div></section>
 
 <section class="sec tight" data-strata style="--sec:var(--bg-page)"><div class="wrap">
-  <div class="previewbar"><span>Ver resultado de exemplo:</span><div class="seg" id="ex"><button data-v="aep">Comércio (AEP)</button><button data-v="pgr">Alimentação/indústria (PGR)</button><button data-v="mei">Sem empregado CLT</button><button data-v="" aria-pressed="true">Fazer o enquadramento</button></div></div>
+  <div class="previewbar"><span>Ver resultado de exemplo:</span><div class="seg" id="ex"><button data-v="aep">Comércio (AEP)</button><button data-v="pgr">Alimentação/indústria (PGR)</button><button data-v="mei">Sem empregado CLT</button><button data-v="confirmar">"Outros" no vínculo</button><button data-v="" aria-pressed="true">Fazer o enquadramento</button></div></div>
   <div class="dg"><div class="card" id="box" aria-live="polite"></div></div>
 </div></section>
 </main>
@@ -44,7 +46,7 @@
     { q: 'Qual é a atividade principal?', o: [['Comércio ou serviços de escritório', 'Sem contato com ruído, produtos químicos ou material biológico'], ['Saúde, alimentação, construção ou indústria', 'Há contato com esses agentes'], ['Outros']] },
     { q: 'A empresa é ME ou EPP (pequeno porte)?', o: [['Sim'], ['Não, é média ou grande'], ['Outros']] }
   ];
-  const kindOf = () => ans[0] === 1 ? 'mei' : (ans[3] === 1 || ans[2] === 1) ? 'pgr' : (ans[3] === 0 && ans[2] === 0) ? 'aep' : 'estima';
+  const kindOf = () => ans[0] === 1 ? 'mei' : ans[0] === 2 ? 'confirmar' : (ans[3] === 1 || ans[2] === 1) ? 'pgr' : (ans[3] === 0 && ans[2] === 0) ? 'aep' : 'estima';
   const copiar = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } };
   const box = document.getElementById('box'); let step = 0; const ans = [];
   const prog = n => `<div class="draft" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
@@ -54,35 +56,43 @@
     [...box.querySelectorAll('.opt')].forEach((b, i) => b.onclick = () => { ans[step] = i; step++; (ans[0] === 1 || step >= 4) ? result(kindOf()) : ask(); });
     const bk = box.querySelector('#bk'); if (bk) bk.onclick = e => { e.preventDefault(); step--; ask(); };
   }
+  /* 2026-12-16 · captação: o resultado aparece primeiro; o contato é opcional e vem logo abaixo (só visual, nada é enviado) */
+  const lead = () => `<form class="lead-box" id="lead"><div><h3>Quer que a Lastra confirme o seu caminho?</h3><p style="margin-top:6px">Deixe seu contato. Suas respostas vão junto, então você não precisa repetir nada.</p></div>
+      <div class="lead-row"><label class="field">Seu nome<input type="text" autocomplete="name" required></label><label class="field">WhatsApp ou e-mail<input type="text" placeholder="(98) 9 0000-0000" required></label></div>
+      <div><button class="btn btn-primary" type="submit">Quero a confirmação <i data-i="arrow" class="arrow"></i></button></div>
+      <p class="small">Usamos seu contato só para falar deste enquadramento. Veja a <a href="legais.html#privacidade">Política de privacidade</a>. Prefere contar mais sobre a empresa? <a href="solicitar.html${ans.length ? '?porte=' + (ans[1] ?? '') + '&ativ=' + (ans[2] ?? '') : ''}">Pedir atendimento</a>.</p></form>`;
+  const leadOk = `<div class="lead-box" role="status"><div class="lead-ok"><span class="big">${ic('check')}</span><div><h3>Recebemos seu contato.</h3><p style="margin-top:6px">A Lastra vai falar com você para confirmar o caminho com os dados da empresa. <span class="small">Protótipo: nada foi enviado.</span></p></div></div></div>`;
   function line(pct) { return `<div class="lin" aria-hidden="true" style="--v:${pct - 14}%;--lim:${pct}%"><i></i><b></b></div>`; }
   function result(kind) {
-    const mei = kind === 'mei', pgr = kind === 'pgr', est = kind === 'estima';
+    const mei = kind === 'mei', pgr = kind === 'pgr', conf = kind === 'confirmar', est = kind === 'estima' || conf;
     const via = pgr ? 'PGR completo' : est ? 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa' : 'AEP e DIR (grau de risco estimado 1–2)';
     const url = new URL('enquadramento.html?resultado=' + kind, location.href).href;
-    const msg = `Fiz o enquadramento grátis da NR-1 no site da Lastra. ${mei ? 'Resultado: sem empregado CLT, a NR-1 não se aplica diretamente.' : est ? 'Caminho a confirmar: PGR ou AEP.' : 'Caminho provável: ' + via + '.'} É uma estimativa. Veja o resultado: ${url}`;
+    const msg = `Fiz o enquadramento grátis da NR-1 no site da Lastra. ${mei ? 'Resultado: MEI sem empregados, dispensado de elaborar o PGR.' : conf ? 'Falta confirmar se a empresa tem empregado CLT.' : est ? 'Caminho a confirmar: PGR ou AEP.' : 'Caminho provável: ' + via + '.'} É uma estimativa. Veja o resultado: ${url}`;
     const share = `<div class="share"><span class="small muted">Compartilhar com o contador:</span><button class="btn btn-secondary btn-sm" id="cp">${ic('copy')} Copiar link</button><a class="btn btn-secondary btn-sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa')} WhatsApp</a><a class="btn btn-secondary btn-sm" href="mailto:?subject=${encodeURIComponent('Enquadramento da NR-1')}&body=${encodeURIComponent(msg)}">${ic('mail')} E-mail</a></div>`;
-    box.innerHTML = mei ? `${prog(3)}<p class="qn">Resultado</p><h2 class="qq">Sem empregado CLT, a NR-1 não se aplica diretamente.</h2><p style="font-size:17px;line-height:1.6;color:var(--fg-2)">Quando a empresa contratar o primeiro empregado, a regra passa a valer. Se há trabalho sem registro, vale conversar com um contador ou advogado.</p>
-      <div class="blocks"><div class="blk"><h3>MEI sem empregados</h3><p>A NR-1 trata de empregadores com empregados regidos pela CLT.</p><p class="src">Fonte: NR-1 (MTE)</p></div><div class="blk"><h3>Se for contratar</h3><p>Antes do primeiro contrato, o enquadramento estimado já mostra o caminho. A Lastra explica sem compromisso.</p></div></div>${share}
+    box.innerHTML = mei ? `${prog(3)}<p class="qn">Resultado</p><h2 class="qq">MEI sem empregados não precisa elaborar o PGR.</h2><p style="font-size:17px;line-height:1.6;color:var(--fg-2)">A dispensa é só do PGR: as demais regras que valem para o MEI continuam. Se a empresa contratar o primeiro empregado, o caminho muda. Se há trabalho sem registro, vale conversar com um contador ou advogado.</p>
+      <div class="blocks"><div class="blk"><h3>MEI sem empregados</h3><p>Se você trabalha dentro de outra empresa, ela deve incluir você no PGR dela.</p><p class="src">Fonte: NR-1, itens 1.8.1, 1.8.1.1 e 1.8.5 (MTE)</p></div><div class="blk"><h3>Se for contratar</h3><p>Antes do primeiro contrato, o enquadramento estimado já mostra o caminho. A Lastra explica sem compromisso.</p></div></div>${share}
       <div class="cta-row" style="margin-top:24px"><button class="btn btn-secondary" id="re">Refazer</button><a class="btn btn-primary" href="contato.html">Falar com a Lastra</a></div>`
-    : `${prog(3)}<p class="qn">Resultado — <span class="chip warn sm">enquadramento estimado</span></p><h2 class="qq">A NR-1 vale para a sua empresa desde 26/05/2026.</h2>
-      <span class="chip ok" style="font-size:14px;padding:8px 14px">Caminho provável: ${via}</span>${est ? '' : line(pgr ? 70 : 38)}
+    : `${prog(3)}<p class="qn">Resultado — <span class="chip warn sm">enquadramento estimado</span></p><h2 class="qq">${conf ? 'Falta confirmar se a NR-1 vale para a sua empresa.' : 'A NR-1 vale para a sua empresa desde 26/05/2026.'}</h2>
+      ${conf ? '<p style="font-size:17px;line-height:1.6;color:var(--fg-2)">Ela vale para quem tem pelo menos um empregado com carteira assinada (CLT). Com a resposta "Outros", a Lastra confirma isso com você antes de indicar o caminho.</p>' : `<span class="chip ok" style="font-size:14px;padding:8px 14px">${est ? 'Caminho a confirmar: PGR ou AEP' : 'Caminho provável: ' + via}</span>`}${est ? '' : line(pgr ? 70 : 38)}
       ${est ? '' : '<p class="small muted" style="margin-top:-12px">A marca vermelha é um limite de atenção ilustrativo — não é um cálculo da sua empresa.</p>'}
+      ${lead()}
       <div class="blocks">
         <div class="blk"><h3>Riscos psicossociais</h3><p>Entram no gerenciamento de riscos: metas, jornada, autonomia, relações e clareza de função precisam ser identificados e tratados.</p><p class="src">Fonte: Portaria MTE 1.419/2024</p></div>
         <div class="blk"><h3>${pgr ? 'PGR completo' : est ? 'Caminho a confirmar' : 'AEP e DIR'}</h3><p>${pgr ? 'Pelo porte ou pela atividade informada, o caminho é o PGR, com inventário e plano de ação assinados pelo responsável técnico.' : est ? 'Com a resposta "Outros", o caminho depende da atividade e do grau de risco. A Lastra estima e o responsável técnico confirma com os dados da empresa.' : 'ME ou EPP de grau de risco 1 ou 2, sem exposição a agentes físicos, químicos e biológicos, fica dispensada de elaborar o PGR. Faz a AEP e a declaração digital que a Lastra chama de DIR. Os riscos psicossociais continuam valendo e entram na AEP.'}</p><p class="src">Fonte: NR-1 (item 1.8.4) e NR-4 (MTE) · grau confirmado pelo responsável técnico</p></div>
         <div class="blk"><h3>CIPA e prevenção ao assédio</h3><p>Se a empresa tem CIPA, ela passa a ter também ações de prevenção ao assédio (Lei 14.457/2022). Sem CIPA, indica-se um representante.</p><p class="src">Fonte: Lei 14.457/2022, art. 23</p></div>
-        <div class="blk alert"><h3>Multas e o STF</h3><p>O STF suspendeu por enquanto as multas sobre riscos psicossociais. O prazo atual vai até por volta de 23/12/2026. A <b>obrigação continua</b> e os registros podem ser usados em ação trabalhista.</p><p class="src">ADPF 1316 · prorrogada em 24/09/2026 por 90 dias · atualizado em 15/12/2026</p></div>
+        <div class="blk alert"><h3>Multas e o STF</h3><p>O STF suspendeu por enquanto as multas sobre riscos psicossociais. O prazo atual vai até por volta de 23/12/2026. A <b>obrigação continua</b>.</p><p class="src">ADPF 1316 · prorrogada em 24/09/2026 por 90 dias · atualizado em 15/12/2026</p></div>
       </div>
-      <p class="small muted" style="margin-top:18px">Este resultado é um <b>enquadramento estimado</b>, a partir de quatro respostas. O enquadramento confirmado é feito pelo responsável técnico, com os dados da empresa.</p>${share}
-      <div class="cta-row" style="margin-top:24px"><a class="btn btn-primary" href="solicitar.html">Pedir atendimento <i data-i="arrow" class="arrow"></i></a><button class="btn btn-secondary" id="re">Refazer</button></div>`;
+      <p class="small muted" style="margin-top:18px">Este resultado é um <b>enquadramento estimado</b>, a partir de quatro respostas. O enquadramento confirmado é feito pelo responsável técnico, com os dados da empresa.</p>${ans[1] === 0 ? '<p class="small muted" style="margin-top:12px"><b>Até 9 empregados:</b> a Lastra não usa pesquisa. Em grupo pequeno, daria para descobrir quem respondeu. A equipe é ouvida em conversa e na observação do trabalho.</p>' : ''}${share}
+      <div class="cta-row" style="margin-top:24px"><button class="btn btn-secondary" id="re">Refazer</button></div>`;
     expandIcons(box);
+    const lf = box.querySelector('#lead'); if (lf) lf.onsubmit = e => { e.preventDefault(); lf.outerHTML = leadOk; };
     const re = box.querySelector('#re'); if (re) re.onclick = () => { step = 0; ans.length = 0; setEx(''); ask(); };
     const cp = box.querySelector('#cp'); if (cp) cp.onclick = async () => { const ok = await copiar(url); cp.lastChild.textContent = ok ? ' Link copiado' : ' Não foi possível copiar'; };
   }
   const exb = [...document.querySelectorAll('#ex button')];
   function setEx(v) { exb.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
   exb.forEach(b => b.onclick = () => { setEx(b.dataset.v); if (b.dataset.v) result(b.dataset.v); else { step = 0; ans.length = 0; ask(); } });
-  const r = new URLSearchParams(location.search).get('resultado'); if (['aep', 'pgr', 'mei', 'estima'].includes(r)) { setEx(r); result(r); } else ask();
+  const r = new URLSearchParams(location.search).get('resultado'); if (['aep', 'pgr', 'mei', 'estima', 'confirmar'].includes(r)) { setEx(r); result(r); } else ask();
 </script>
 </body>
 </html>

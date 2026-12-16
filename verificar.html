@@ -33,9 +33,13 @@
 <script>
   const out = document.getElementById('out'), c = document.getElementById('c');
   const R = r => `<div class="vrow"><span>${r[0]}</span><div>${r[1]}</div></div>`;
+  /* códigos de exemplo: os mesmos que aparecem no portal do cliente */
+  const RT = 'Responsável técnico de SST · assinatura eletrônica avançada';
+  const DOC = { 'LST-2026-0388-9F3K': ['Enquadramento e grau de risco · v1', RT, '30/10/2026 14:02', 1], 'LST-2026-0001-4B7M': ['Contrato e termo de tratamento de dados', 'Lastra e Padaria Sol Nascente', '02/10/2026'], 'LST-2026-0398-1K5R': ['Comunicado aos trabalhadores', 'Marina Costa · Padaria Sol Nascente', '06/11/2026'], 'LST-2026-0432-6H1P': ['Relatório psicossocial · v1', 'Psicólogo · CRP-22/MA · assinatura eletrônica avançada', '05/12/2026 11:40', 1], 'LST-2026-0433-2C8D': ['PGR · v1', RT, '05/12/2026 15:20', 1] };
+  const vem = new URLSearchParams(location.search).get('codigo'); if (vem) c.value = vem;
   function check() {
     const v = c.value.trim().toUpperCase();
-    if (v === 'LST-2026-0388-9F3K') out.innerHTML = `<div class="res ok"><div class="big">${ic('check')}</div><h2 class="h3">Documento válido</h2></div><div style="margin-top:8px">${[['Documento', 'Enquadramento e grau de risco · v1'], ['Empresa', 'Padaria Sol Nascente Ltda. (fictícia)'], ['Assinado por', 'Responsável técnico de SST · assinatura eletrônica avançada'], ['Data', '30/10/2026 14:02'], ['Norma vigente na data', 'NR-1 · redação em vigor em 30/10/2026'], ['Integridade', 'Arquivo não alterado desde a assinatura']].map(R).join('')}</div>`;
+    if (DOC[v]) out.innerHTML = `<div class="res ok"><div class="big">${ic('check')}</div><h2 class="h3">Documento válido</h2></div><div style="margin-top:8px">${[['Documento', DOC[v][0]], ['Empresa', 'Padaria Sol Nascente Ltda. (fictícia)'], ['Assinado por', DOC[v][1]], ['Data', DOC[v][2]], ...(DOC[v][3] ? [['Norma vigente na data', 'NR-1 · redação em vigor em ' + DOC[v][2].slice(0, 10)]] : []), ['Integridade', 'Arquivo não alterado desde a assinatura']].map(R).join('')}</div>`;
     else if (v === 'LST-2026-0101-REV1') out.innerHTML = `<div class="res rev"><div class="big">${ic('refresh')}</div><h2 class="h3">Documento revogado</h2><p class="muted">Este documento foi substituído por uma versão mais nova em 20/10/2026. Peça a versão atual à empresa.</p></div>`;
     else out.innerHTML = `<div class="res no"><div class="big">${ic('x')}</div><h2 class="h3">Código não encontrado</h2><p class="muted">Confira se digitou o código completo. Se o código estiver certo e o documento não for encontrado, desconfie dele e fale com a Lastra.</p><a class="btn btn-secondary btn-sm" style="justify-self:start" href="contato.html">Falar com a Lastra</a></div>`;
     expandIcons(out);

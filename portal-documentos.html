@@ -5,62 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lastra — Portal · Documentos e dossiê (P09–P11) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css?v=2026-12-02a"><link rel="stylesheet" href="assets/portal.css?v=2026-12-02a"><link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-16b"><link rel="stylesheet" href="assets/portal.css?v=2026-12-16b"><link rel="stylesheet" href="assets/ui.css">
+<style>.contador .nao-cont, .contador [data-tab=dossie], .contador #dvCiencia, .contador [data-filter=d] { display:none !important; }</style>
 </head>
 <body data-shell="portal" data-page="documentos" data-crumb="Documentos e dossiê">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Documentos e dossiê</h1><p>Tudo o que a Lastra entrega e o que a sua empresa precisa guardar. Cada documento mostra quem assinou, quando e como conferir se é autêntico.</p></div>
-    <button class="btn btn-secondary" data-toast="Pacote do dossiê (ZIP) preparado — exemplo"><i data-i="download"></i> Exportar pacote</button></section>
+  <section class="head"><div><h1 class="h2">Documentos<span data-papel="socia rh"> e dossiê</span></h1><p data-papel="contador">Os documentos da empresa que você pode ler e baixar.</p><p data-papel="socia rh">Tudo o que a Lastra entrega e o que a sua empresa precisa guardar. Cada documento mostra quem assinou, quando e como conferir se é autêntico.</p></div>
+    <button class="btn btn-secondary nao-cont" data-toast="Pacote do dossiê (ZIP) preparado — exemplo"><i data-i="download"></i> Exportar pacote</button></section>
 
   <div data-tabs>
-    <div class="tabs" role="tablist" aria-label="Seções de Documentos e dossiê"><button role="tab" data-tab="biblioteca">Biblioteca</button><button role="tab" data-tab="dossie">Dossiê de evidências</button></div>
+    <div class="tabs" role="tablist" aria-label="Seções de Documentos e dossiê"><button role="tab" data-tab="biblioteca">Biblioteca</button><button role="tab" data-tab="dossie" data-papel="socia rh">Dossiê de evidências</button></div>
 
     <section role="tabpanel">
       <div class="proto-bar"><span class="state-cap">Só no protótipo</span><span class="small muted">Ver a biblioteca em:</span><div class="seg" id="mesSeg"><button data-v="2" aria-pressed="true">Hoje (mês 2)</button><button data-v="3" aria-pressed="false">Mês 3</button></div></div>
+      <div class="note" id="avCont" hidden><i data-i="lock"></i><span><b>Você vê quatro documentos:</b> contrato e termo de dados, enquadramento, PGR ou AEP e comunicado. Não vê relatório psicossocial, inventário, plano, resultados nem dossiê.</span></div>
       <div class="toolbar"><input class="inp" type="search" data-search="d" placeholder="Buscar documento" aria-label="Buscar documento" style="min-width:260px"><div class="pillrow" data-filter="d" role="group" aria-label="Filtrar documentos"><button data-f="all" aria-pressed="true">Todos</button><button data-f="assinados">Assinados</button><button data-f="ciencia" id="fCiencia" hidden>Aguardando ciência</button><button data-f="revisao">Em revisão</button><button data-f="rascunhos">Rascunhos</button></div></div>
       <div class="card flat">
         <div class="item" data-fr="d" data-st="assinados"><span class="doc">PDF</span><div><b>Enquadramento e grau de risco</b><span class="s">v1 · 30/10/2026 · assinado pelo responsável técnico</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="enq" aria-label="Abrir: enquadramento e grau de risco">Abrir</button></div></div>
-        <div class="item" data-fr="d" data-st="assinados"><span class="doc">PDF</span><div><b>Contrato e termo de tratamento de dados</b><span class="s">assinados em 02/10/2026 · revisados pelo jurídico da Lastra</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="contrato" aria-label="Abrir: contrato de prestação de serviço">Abrir</button></div></div>
+        <div class="item" data-papel="socia contador" data-fr="d" data-st="assinados"><span class="doc">PDF</span><div><b>Contrato e termo de tratamento de dados</b><span class="s">assinados em 02/10/2026 · revisados pelo jurídico da Lastra</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="contrato" aria-label="Abrir: contrato de prestação de serviço">Abrir</button></div></div>
         <div class="item" data-fr="d" data-st="ciencia assinados" data-mes="3" data-off id="rowPgr"><span class="doc">PDF</span><div><b>PGR</b><span class="s">v1 · assinado pelo responsável técnico em 05/12/2026</span></div><div class="inline"><span class="chip warn" id="chipPgr">Aguardando ciência</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="pgr" aria-label="Abrir: PGR">Abrir</button></div></div>
         <div class="item" data-fr="d" data-st="ciencia assinados" data-mes="3" data-off id="rowRel"><span class="doc">PDF</span><div><b>Relatório psicossocial</b><span class="s">v1 · só dados agregados · assinado pelo psicólogo em 05/12/2026</span></div><div class="inline"><span class="chip warn" id="chipRel">Aguardando ciência</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="rel" aria-label="Abrir: relatório psicossocial">Abrir</button></div></div>
-        <div class="item" data-fr="d" data-st="revisao"><span class="doc">PDF</span><div><b>Inventário de riscos psicossociais</b><span class="s">v0.3 · em revisão pelo responsável técnico</span></div><span class="chip warn">Em revisão</span></div>
+        <div class="item" data-fr="d" data-st="revisao" data-mes="2"><span class="doc">PDF</span><div><b>Inventário de riscos psicossociais</b><span class="s">v0.3 · em revisão pelo responsável técnico</span></div><span class="chip warn">Em revisão</span></div>
+        <div class="item" data-fr="d" data-st="assinados" data-mes="3" data-off><span class="doc">PDF</span><div><b>Inventário de riscos psicossociais</b><span class="s">v1 · assinado em 05/12/2026 · faz parte do PGR, com os critérios de classificação</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="pgr" aria-label="Abrir: inventário, dentro do PGR">Abrir</button></div></div>
         <div class="item" data-fr="d" data-st="rascunhos" data-mes="2"><span class="doc">PDF</span><div><b>Plano de ação</b><span class="s">rascunho · publica na entrega (mês 3)</span></div><span class="chip ghost">Rascunho</span></div>
         <div class="item" data-fr="d" data-st="" data-mes="3" data-off><span class="doc">PDF</span><div><b>Plano de ação</b><span class="s">publicado em 05/12/2026 · as medidas ficam em Plano de ação</span></div><div class="inline"><span class="chip ok">Publicado</span><a class="btn btn-secondary btn-sm" href="portal-plano.html" aria-label="Abrir: plano de ação">Abrir</a></div></div>
         <div class="item" data-fr="d" data-st="assinados"><span class="doc">PDF</span><div><b>Comunicado aos trabalhadores</b><span class="s">assinado pela empresa em 06/11/2026 · divulgado antes da pesquisa</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="com" aria-label="Abrir: comunicado aos trabalhadores">Abrir</button></div></div>
-        <div class="item" data-fr="d" data-st="assinados" data-mes="3" data-off><span class="doc">PDF</span><div><b>Parecer de risco trabalhista do ciclo</b><span class="s">v1 · assinado pelo jurídico da Lastra em 05/12/2026</span></div><div class="inline"><span class="chip ok">Assinado</span><button class="btn btn-secondary btn-sm" data-open="dv" data-doc="par" aria-label="Abrir: parecer de risco trabalhista">Abrir</button></div></div>
         <div class="empty" data-empty="d" hidden style="padding:28px"><b>Nenhum documento encontrado.</b><span>Tente outra palavra ou outro filtro.</span></div>
       </div>
       <div class="note"><i data-i="info"></i><span>A NR-1 pede guardar o histórico do inventário de riscos por 20 anos (item 1.5.7.3.3.1). O pacote do dossiê é a sua cópia. O relatório psicossocial traz só dados agregados e é assinado pelo psicólogo.</span></div>
     </section>
 
-    <section role="tabpanel" hidden>
+    <section role="tabpanel" hidden data-papel="socia rh">
       <div class="g-dossie">
         <div class="card"><h2>Linha do tempo auditável</h2>
           <div class="tl" id="tl">
+            <div class="tl-i" data-mes="3" data-off><span class="p dark"></span><div><b>PGR assinado pelo responsável técnico</b><span>05/12/2026 · registro #0433</span></div></div>
             <div class="tl-i" data-mes="3" data-off><span class="p dark"></span><div><b>Relatório psicossocial assinado pelo psicólogo</b><span>05/12/2026 · registro #0432</span></div></div>
-            <div class="tl-i" data-mes="3" data-off><span class="p dark"></span><div><b>PGR assinado pelo responsável técnico</b><span>05/12/2026 · registro #0431</span></div></div>
             <div class="tl-i"><span class="p dark"></span><div><b>Inventário v0.3 enviado para revisão do RT</b><span>15/11/2026 09:12 · Lastra · registro #0412</span></div></div>
             <div class="tl-i"><span class="p"></span><div><b>Pesquisa chegou a 62% de adesão</b><span>13/11/2026 · automático</span></div></div>
             <div class="tl-i"><span class="p"></span><div><b>Pesquisa anônima aberta</b><span>07/11/2026 · automático</span></div></div>
             <div class="tl-i"><span class="p dark"></span><div><b>Comunicado aos trabalhadores assinado pela empresa</b><span>06/11/2026 · registro #0398</span></div></div>
             <div class="tl-i"><span class="p dark"></span><div><b>Ciência do enquadramento dada por Marina Costa</b><span>31/10/2026 08:41 · registro #0389</span></div></div>
             <div class="tl-i"><span class="p dark"></span><div><b>Enquadramento assinado pelo responsável técnico</b><span>30/10/2026 · assinatura eletrônica avançada · registro #0388</span></div></div>
-            <div class="tl-i"><span class="p dark"></span><div><b>Contrato e termo de dados assinados pelas partes</b><span>02/10/2026 · registro #0001</span></div></div>
+            <div class="tl-i" data-papel="socia contador"><span class="p dark"></span><div><b>Contrato e termo de dados assinados pelas partes</b><span>02/10/2026 · registro #0001</span></div></div>
           </div></div>
         <div class="stack"><div class="card stack"><h2 style="margin:0">Guarda e integridade</h2><p class="small muted">Cada registro tem data, quem fez e um código que permite conferir se o arquivo não foi alterado.</p><span class="chip ok" style="justify-self:start">Integridade verificada</span><p class="small">A NR-1 pede guardar o histórico do inventário de riscos por 20 anos (item 1.5.7.3.3.1). O pacote do dossiê é a sua cópia.</p><a class="btn btn-secondary btn-sm" href="verificar.html" style="justify-self:start">Conferir um documento</a></div>
           <div class="card soft stack"><h3>Para uma auditoria</h3><p class="small">O pacote do botão <b>Exportar pacote</b>, no alto da página, reúne os documentos assinados, as atas, as evidências e a linha do tempo em um arquivo.</p></div></div>
       </div>
-      <div class="card stack"><div class="card-head" style="padding:0"><div><h2 style="margin:0">O que precisa estar guardado</h2><span class="muted-s">O que mostrar se o auditor fiscal, um advogado ou a própria empresa pedir. Não é certificado de conformidade.</span></div><span class="chip warn">4 de 9</span></div>
+      <div class="card stack"><div class="card-head" style="padding:0"><div><h2 style="margin:0">O que precisa estar guardado</h2><span class="muted-s">O que mostrar se o auditor fiscal, um advogado ou a própria empresa pedir. Não é certificado de conformidade.</span></div><span class="chip warn">5 de 10</span></div>
         <div class="gaveta">
-          <div class="check"><input type="checkbox" checked disabled> Enquadramento assinado <span class="chip ok">guardado</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Registro de que os trabalhadores foram ouvidos <span class="chip ok">4 registros</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">guardado</span></div>
-          <div class="check"><input type="checkbox" checked disabled> Instrumento, período e taxa de resposta da pesquisa <span class="chip ok">automático</span></div>
-          <div class="check"><input type="checkbox" disabled> PGR com o inventário incluindo os fatores psicossociais <span class="chip">na entrega (mês 3)</span></div>
-          <div class="check"><input type="checkbox" disabled> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip">meses 3 a 6</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: regras de conduta sobre assédio divulgadas <span class="chip warn">da empresa</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: canal de denúncia com anonimato <span class="chip warn">da empresa</span></div>
-          <div class="check"><input type="checkbox" disabled> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip warn">da empresa</span></div></div>
+          <label class="check"><input type="checkbox" checked disabled> Enquadramento assinado <span class="chip ok">guardado</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Registro de que os trabalhadores foram ouvidos <span class="chip ok">4 registros</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">guardado</span></label>
+          <label class="check"><input type="checkbox" checked disabled> Instrumento, período e taxa de resposta da pesquisa <span class="chip ok">automático</span></label>
+          <label class="check"><input type="checkbox" disabled> PGR com o inventário incluindo os fatores psicossociais <span class="chip">na entrega (mês 3)</span></label>
+          <label class="check"><input type="checkbox" disabled> Critérios usados para classificar os riscos <span class="chip">mês 3, junto do PGR</span></label>
+          <label class="check"><input type="checkbox" disabled> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip">meses 3 a 6</span></label>
+          <label class="check"><input type="checkbox" disabled> CIPA: regras de conduta sobre assédio divulgadas <span class="chip warn">da empresa</span></label>
+          <label class="check"><input type="checkbox" checked disabled> CIPA: canal de denúncia com anonimato <span class="chip ok">informado em 05/11</span></label>
+          <label class="check"><input type="checkbox" disabled> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip warn">da empresa</span></label></div>
         <div class="note"><i data-i="info"></i><span>Pelo número de empregados e pelo grau de risco, a sua empresa deve ter CIPA (a Lastra confirma com o responsável técnico). Os três itens da Lei 14.457/2022 são da empresa; se quiser apoio, a Lastra oferece o opcional "canal de denúncia e regras de conduta".</span></div>
         <div class="inline"><button class="btn btn-secondary btn-sm" data-toast="Arquivo anexado ao dossiê (exemplo)"><i data-i="upload"></i> Anexar o que a empresa já tem</button><a class="btn btn-ghost btn-sm" href="portal-ajuda.html">Saber mais</a></div></div>
       <div class="card flat"><div class="card-head"><h2>Registros de escuta e treinamentos</h2></div>
@@ -82,35 +85,35 @@
     <div><span class="label muted">Trilha de assinatura</span><div class="stack-s" style="margin-top:8px" id="dvTrilha"></div></div>
     <div class="note"><i data-i="shield"></i><span>Este documento é <b>insumo técnico</b> assinado por quem responde tecnicamente. Não é laudo emitido pela Lastra.</span></div>
   </div>
-  <div class="drawer-f"><a class="btn btn-ghost" href="verificar.html">Verificar autenticidade</a><button class="btn btn-secondary" id="dvCiencia" hidden><i data-i="check"></i> Dar ciência</button><button class="btn btn-primary" data-toast="PDF baixado — exemplo"><i data-i="download"></i> Baixar PDF</button></div></aside>
-<script src="assets/icons.js"></script><script src="assets/portal.js?v=2026-12-02a"></script><script src="assets/logo.js"></script>
+  <div class="drawer-f"><a class="btn btn-ghost" id="dvVerif" href="verificar.html">Verificar autenticidade</a><button class="btn btn-secondary" id="dvCiencia" hidden><i data-i="check"></i> Dar ciência</button><button class="btn btn-primary" data-toast="PDF baixado — exemplo"><i data-i="download"></i> Baixar PDF</button></div></aside>
+<script src="assets/icons.js"></script><script src="assets/empresa-mercadinho.js?v=2026-12-16b"></script><script src="assets/portal.js?v=2026-12-16b"></script><script src="assets/logo.js"></script>
 <script>
   const $ = id => document.getElementById(id);
   /* dados de exemplo dos documentos abertos no visualizador */
   const DOCS = {
     enq: { k: 'Documento · v1', t: 'Enquadramento e grau de risco', data: '30/10/2026', ver: 'v1 · norma vigente em 30/10/2026', cod: 'LST-2026-0388-9F3K', sig: ['Responsável técnico de SST', 'Assinou em 30/10/2026 14:02 · assinatura eletrônica avançada'], ciencia: 'Ciência dada em 31/10/2026 08:41', done: true },
     contrato: { k: 'Documento · assinado em 02/10/2026', t: 'Contrato de prestação de serviço', data: '02/10/2026', ver: 'Não se aplica', cod: 'LST-2026-0001-4B7M', sig: ['Lastra e Padaria Sol Nascente', 'Assinado pelas duas partes em 02/10/2026'], ciencia: null },
-    pgr: { k: 'Documento · v1', t: 'PGR', data: '05/12/2026', ver: 'v1 · norma vigente em 05/12/2026', cod: 'LST-2026-0431-2C8D', sig: ['Responsável técnico de SST', 'Assinou em 05/12/2026 10:15 · assinatura eletrônica avançada'], ciencia: 'Aguardando ciência da empresa', done: false, row: 'Pgr', nome: 'PGR' },
+    pgr: { k: 'Documento · v1', t: 'PGR', data: '05/12/2026', ver: 'v1 · norma vigente em 05/12/2026', cod: 'LST-2026-0433-2C8D', sig: ['Responsável técnico de SST', 'Assinou em 05/12/2026 15:20 · assinatura eletrônica avançada'], ciencia: 'Aguardando ciência da empresa', done: false, row: 'Pgr', nome: 'PGR' },
     com: { k: 'Documento · assinado em 06/11/2026', t: 'Comunicado aos trabalhadores', data: '06/11/2026', ver: 'Modelo v1.0', cod: 'LST-2026-0398-1K5R', sig: ['Padaria Sol Nascente', 'Assinado por Marina Costa em 06/11/2026'], ciencia: null },
-    par: { k: 'Documento · v1', t: 'Parecer de risco trabalhista do ciclo', data: '05/12/2026', ver: 'v1 · norma vigente em 05/12/2026', cod: 'LST-2026-0433-8N2T', sig: ['Jurídico da Lastra · OAB/MA', 'Assinou em 05/12/2026'], ciencia: null },
-    rel: { k: 'Documento · v1', t: 'Relatório psicossocial', data: '05/12/2026', ver: 'v1 · instrumento v1', taxa: '62% (31 de 50) · só dados agregados', cod: 'LST-2026-0432-6H1P', sig: ['Psicólogo · CRP-22/MA', 'Assinou em 05/12/2026 11:40 · assinatura eletrônica avançada'], ciencia: 'Aguardando ciência da empresa', done: false, row: 'Rel', nome: 'relatório psicossocial' }
+    rel: { k: 'Documento · v1', t: 'Relatório psicossocial', data: '05/12/2026', ver: 'v1 · instrumento v1.2', taxa: '62% (31 de 50) · só dados agregados', cod: 'LST-2026-0432-6H1P', sig: ['Psicólogo · CRP-22/MA', 'Assinou em 05/12/2026 11:40 · assinatura eletrônica avançada'], ciencia: 'Aguardando ciência da empresa', done: false, row: 'Rel', nome: 'relatório psicossocial' }
   };
-  let cur = 'enq', ctr = 433;
+  let cur = 'enq', ctr = 434;
   function paint() {
     const d = DOCS[cur];
-    $('dvK').textContent = d.k; $('dvT').textContent = d.t; $('dvData').textContent = d.data; $('dvVer').textContent = d.ver; $('dvCod').textContent = d.cod;
+    $('dvK').textContent = d.k; $('dvT').textContent = d.t; $('dvData').textContent = d.data; $('dvVer').textContent = d.ver; $('dvCod').textContent = d.cod; $('dvVerif').href = 'verificar.html?codigo=' + d.cod;
     $('dvTaxaW').hidden = !d.taxa; if (d.taxa) $('dvTaxa').textContent = d.taxa;
     $('dvTrilha').innerHTML = `<div class="sigline"><i data-i="sig"></i><div><b>${d.sig[0]}</b><span class="muted-s" style="display:block">${d.sig[1]}</span></div><span class="chip ok spacer-auto">Válida</span></div>` +
-      (d.ciencia ? `<div class="sigline"><i data-i="eye"></i><div><b>Marina Costa — ciência da empresa</b><span class="muted-s" style="display:block">${d.ciencia}</span></div>${d.done ? '<span class="chip ok spacer-auto">Ciência dada</span>' : ''}</div>` : '');
+      (d.ciencia ? `<div class="sigline"><i data-i="eye"></i><div><b>${d.done ? d.quem || 'Marina Costa' : 'Empresa'} — ciência</b><span class="muted-s" style="display:block">${d.ciencia}</span></div>${d.done ? '<span class="chip ok spacer-auto">Ciência dada</span>' : ''}</div>` : '');
     expandIcons($('dvTrilha'));
     $('dvCiencia').hidden = !(d.ciencia && !d.done);
+    if (PORTAL.papel === 'contador') { const s = $('dvTrilha').querySelectorAll('.sigline')[1]; if (s) s.remove(); }
   }
   document.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.doc; paint(); }));
   $('dvCiencia').addEventListener('click', () => {
-    const d = DOCS[cur]; d.done = true; d.ciencia = 'Ciência dada por Marina Costa em 07/12/2026 09:30'; paint();
+    const d = DOCS[cur]; d.done = true; d.quem = PORTAL.nome; d.ciencia = 'Ciência dada por ' + PORTAL.nome + ' em 07/12/2026 09:30'; paint();
     const chip = $('chip' + d.row); chip.className = 'chip ok'; chip.textContent = 'Ciência dada';
     const row = $('row' + d.row); row.dataset.st = 'assinados'; window.portalApply_d && window.portalApply_d();
-    $('tl').insertAdjacentHTML('afterbegin', `<div class="tl-i"><span class="p dark"></span><div><b>Ciência dada por Marina Costa: ${d.nome}</b><span>07/12/2026 09:30 · registro #0${ctr++}</span></div></div>`);
+    $('tl').insertAdjacentHTML('afterbegin', `<div class="tl-i"><span class="p dark"></span><div><b>Ciência dada por ${PORTAL.nome}: ${d.nome}</b><span>07/12/2026 09:30 · registro #0${ctr++}</span></div></div>`);
     toast('Ciência registrada no dossiê (exemplo)');
   });
   /* chave do protótipo: hoje (mês 2) ou mês 3 */
@@ -121,7 +124,11 @@
     if (v !== '3' && $('fCiencia').getAttribute('aria-pressed') === 'true') window.portalFilter_d('all');
     window.portalApply_d();
   }));
+  /* o contador só vê os documentos da lista dele (papel escolhido em "Ver como", no menu) */
+  if (PORTAL.papel === 'contador') { document.body.classList.add('contador'); $('avCont').hidden = false; }
+  document.querySelectorAll('.item[data-fr=d]').forEach(r => { if (/Relatório psicossocial|Inventário|Plano de ação/.test(r.querySelector('b').textContent)) r.classList.add('nao-cont'); });
   document.querySelectorAll('[data-mes]').forEach(r => { if (r.dataset.mes === '2') r.removeAttribute('data-off'); });
+  if (PORTAL.papel === 'contador') { const c = $('chipPgr'); c.className = 'chip ok'; c.textContent = 'Assinado'; }
   window.portalApply_d();
   paint();
 </script>

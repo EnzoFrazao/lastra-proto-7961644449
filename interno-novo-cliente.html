@@ -7,34 +7,120 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
 <style>
-  .wiz { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:24px; align-items:start; } .wsteps { display:flex; gap:6px; margin-bottom:6px; } .wsteps i { flex:1; height:6px; border-radius:3px; background:var(--line); } .wsteps i.on { background:var(--fg); }
+  .wiz { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:24px; align-items:start; } .wiz > * { min-width:0; } [data-passo] h2 { margin:0; }
+  .wz { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; } .wz button { width:100%; min-height:44px; display:flex; align-items:center; gap:8px; padding:8px 4px; border:0; border-top:4px solid var(--line); background:transparent; font-size:13px; font-weight:500; color:var(--fg-2); text-align:left; } .wz button i { font-style:normal; width:22px; height:22px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--bg-surface-strong); font-size:12px; font-weight:700; } .wz .feito, .wz [aria-current] { border-top-color:var(--fg); color:var(--fg); } .wz [aria-current] { font-weight:700; } .wz [aria-current] i { background:var(--fg); color:var(--bg-page); }
+  .set-l, .set-h { display:grid; grid-template-columns:minmax(0,1fr) 84px minmax(0,160px) 40px; gap:8px; align-items:center; } .set-l .inp { width:100%; min-width:0; } .set-h { font-size:12px; color:var(--fg-2); }
+  @media (max-width:560px) { .wz button { flex-direction:column; align-items:flex-start; gap:4px; font-size:12px; } .set-h { display:none; } .set-l { grid-template-columns:minmax(0,1fr) 64px 40px; padding-bottom:8px; border-bottom:1px solid var(--line); } .set-l select { grid-column:1 / -1; grid-row:2; } }
   .rule { display:grid; gap:10px; font-size:14px; } .rule .r { display:grid; grid-template-columns:20px 1fr; gap:10px; align-items:start; } .rule .r i { width:20px; height:20px; border-radius:50%; background:var(--tint); display:grid; place-items:center; } .rule .r i svg { width:11px; height:11px; stroke-width:3; }
   code.k { font-size:12px; background:var(--bg-surface-strong); padding:2px 6px; border-radius:3px; }
   @media (max-width:1100px) { .wiz { grid-template-columns:1fr; } }
 </style>
 </head>
-<body data-shell="interno" data-perfis="admin operacao comercial rt" data-alt="novo" data-page="clientes" data-crumb="Novo cliente e enquadramento">
+<body data-shell="interno" data-perfis="admin operacao comercial rt" data-alt="meu" data-page="clientes" data-crumb="Novo cliente e enquadramento">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><p class="crumbs"><a href="interno-clientes.html">Clientes</a> / Novo</p><h1 class="h2" style="margin-top:6px">Novo cliente e enquadramento</h1><p>O sistema sugere o caminho (PGR, AEP ou DIR) a partir do CNAE e do porte. O responsável técnico confirma.</p></div></section>
+  <section class="head"><div><p class="crumbs"><a data-so="admin operacao comercial" href="interno-clientes.html">Clientes</a><a data-so="rt" href="interno-meu-trabalho.html">Meu trabalho</a> / Novo</p><h1 class="h2" style="margin-top:6px">Novo cliente e enquadramento</h1><p>Quatro passos. O sistema sugere o caminho (PGR ou AEP com DIR) e o responsável técnico confere <b>antes</b> de a proposta sair.</p></div></section>
+  <div class="proto-bar" id="avNovo" hidden><span class="state-cap">Só no protótipo</span><span class="small muted">Você veio de <b id="avNome"></b>. O formulário está preenchido com a Padaria Sol Nascente, como exemplo.</span></div>
   <div class="wiz">
-    <section class="card stack">
-      <div class="wsteps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div><p class="label muted">Passo 2 de 4 · enquadramento</p>
-      <div class="grid2"><label class="field">CNPJ<input type="text" value="00.000.000/0001-00"></label><label class="field">Razão social<input type="text" value="Padaria Sol Nascente Ltda."></label>
-        <label class="field">CNAE principal<select><option>10.91-1/02 · Padaria e confeitaria</option><option>47.11-3/02 · Comércio varejista</option></select></label><label class="field">Empregados CLT<input type="text" value="50"></label>
-        <label class="field">Porte<select><option>EPP</option><option>ME</option></select></label><label class="field">Optante pelo Simples<select><option>Sim</option><option>Não</option></select></label></div>
-      <div class="note"><i data-i="info"></i><span>Grau de risco lido da tabela da NR-4 pelo CNAE: <b>3</b>. Confirme com o cartão do CNPJ e com o responsável técnico.</span></div>
-      <div class="grid2"><label class="field">Existe algum agente de risco que exija PGR completo?<select><option>Não identificado</option><option>Sim — agentes físicos</option><option>Sim — agentes químicos</option></select></label><label class="field">Possibilidade de DIR<select><option>Não (grau 3)</option><option>Possível (grau 1–2, sem agentes físicos, químicos e biológicos)</option></select></label></div>
-      <div class="grid2"><label class="field">Responsável técnico<select><option>RT 1</option><option>RT 2</option></select></label><label class="field">Psicólogo<select><option>Psicólogo 2</option><option>Psicólogo 1 (no limite)</option></select></label></div>
-      <div class="form-actions" style="justify-content:space-between"><a class="btn btn-secondary" href="interno-clientes.html">Cancelar</a><div class="inline"><button class="btn btn-ghost" data-toast="Rascunho salvo (exemplo)">Salvar rascunho</button><button class="btn btn-primary" data-toast="Enquadramento enviado ao RT para assinar (exemplo)">Gerar enquadramento <i data-i="arrow"></i></button></div></div>
-    </section>
+    <form class="card stack" id="fnc" novalidate>
+      <ol class="wz" id="wz" aria-label="Passos do cadastro"><li><button type="button" data-p="1"><i>1</i> Empresa</button></li><li><button type="button" data-p="2"><i>2</i> Caminho</button></li><li><button type="button" data-p="3"><i>3</i> Setores</button></li><li><button type="button" data-p="4"><i>4</i> Equipe e datas</button></li></ol>
+      <div class="note"><i data-i="clock"></i><span id="ncEx"></span></div>
+
+      <section data-passo="1" class="stack"><h2 tabindex="-1">Passo 1 de 4 · Empresa e contato</h2>
+        <div class="grid2"><label class="field">CNPJ<input type="text" data-k="cnpj"></label><label class="field">Razão social<input type="text" data-k="razao"></label>
+          <label class="field">Atividade principal (CNAE)<select data-k="cnae"><option>10.91-1/02 · Padaria e confeitaria</option><option>47.12-1/00 · Minimercado</option></select></label><label class="field">Empregados CLT<input type="text" inputmode="numeric" data-k="n" id="ncN"></label>
+          <label class="field">Porte<select data-k="porte"><option>EPP</option><option>ME</option><option>MEI</option><option>Média ou grande</option></select></label><label class="field">Optante pelo Simples<select><option>Sim</option><option>Não</option></select></label>
+          <label class="field">Quem responde pela empresa<input type="text" data-k="contato"></label><label class="field">WhatsApp ou e-mail<input type="text" data-k="email"></label></div></section>
+
+      <section data-passo="2" class="stack" hidden><h2 tabindex="-1">Passo 2 de 4 · Conferência do caminho</h2>
+        <div class="note"><i data-i="info"></i><span>Grau de risco lido da tabela da NR-4 pelo CNAE: <b data-t="grau"></b>. Confirme com o cartão do CNPJ e com o responsável técnico.</span></div>
+        <div class="grid2"><label class="field">Existe agente físico, químico ou biológico?<select data-k="agente"><option>Não identificado</option><option>Sim, físico</option><option>Sim, químico</option><option>Sim, biológico</option></select></label><label class="field">Possibilidade de DIR<select data-k="dir"><option>Não (grau 3 ou 4)</option><option>Possível (ME ou EPP, grau 1 ou 2, sem agentes)</option></select></label></div>
+        <div class="note"><i data-i="lock"></i><span>Só o responsável técnico confirma o caminho. A proposta sai depois disso.</span></div>
+        <p class="small muted">Os passos 1 e 2 bastam para a proposta. O 3 e o 4 ficam com a operação, depois do contrato assinado.</p></section>
+
+      <section data-passo="3" class="stack" hidden><h2 tabindex="-1">Passo 3 de 4 · Setores e pessoas</h2>
+        <p class="small muted">Servem só para agrupar resultados. Nada de nomes.</p>
+        <div class="set-h" aria-hidden="true"><span>Setor</span><span>Pessoas</span><span>Jornada</span><span></span></div><div id="ncS" class="stack-s"></div>
+        <div class="inline"><button type="button" class="btn btn-secondary btn-sm" id="ncAdd"><i data-i="plus"></i> Adicionar setor</button><span class="chip" id="ncSoma" role="status"></span></div>
+        <div class="note" id="ncAv"></div></section>
+
+      <section data-passo="4" class="stack" hidden><h2 tabindex="-1">Passo 4 de 4 · Equipe e datas</h2>
+        <div class="grid2"><label class="field">Operação<select><option>Ana Ribeiro</option></select></label><label class="field">Responsável técnico<select><option>RT 1 · 8 de 10 clientes</option><option>RT 2 · 4 de 8 clientes</option></select></label><label class="field">Psicólogo<select data-k="psi"><option>Psicólogo 2 · 3 de 10 clientes</option><option>Psicólogo 1 (no limite)</option><option>A definir até a pesquisa</option></select></label><label class="field">Início do contrato<input type="date" id="ncIni" data-k="ini"></label>
+          <label class="field">Pesquisa abre em<input type="date" id="ncA" data-k="abre"></label><label class="field">Pesquisa encerra em<input type="date" id="ncB" data-k="fecha"></label></div>
+        <div class="note" id="ncDt" role="status"></div>
+        <div><h3 style="font-size:15px;margin-bottom:8px">Calendário que sai daí</h3><div class="scroll-x"><table class="t"><thead><tr><th>Etapa</th><th>De</th><th>Até</th></tr></thead><tbody id="ncCal"></tbody></table></div></div></section>
+
+      <div class="form-actions" style="justify-content:space-between"><div class="inline"><a class="btn btn-secondary" id="ncSair" data-so="admin operacao comercial" href="interno-clientes.html">Cancelar</a><a class="btn btn-secondary" data-so="rt" href="interno-meu-trabalho.html">Voltar ao meu trabalho</a><button type="button" class="btn btn-ghost" id="ncAnt">Passo anterior</button></div>
+        <div class="inline"><button type="button" class="btn btn-ghost" data-so="admin operacao comercial" data-toast="Rascunho salvo (exemplo)">Salvar rascunho</button>
+          <span data-em="2" class="inline"><button type="button" class="btn btn-secondary" data-so="admin operacao comercial" data-toast="Enviado ao RT para conferir (exemplo)">Pedir conferência ao RT</button><button type="button" class="btn btn-secondary" data-so="rt" data-toast="Pedido de dados enviado ao comercial (exemplo)">Pedir mais dados</button><button type="button" class="btn btn-primary" data-so="rt" data-toast="Caminho conferido; a proposta pode sair (exemplo)">Confirmar o caminho</button></span>
+          <button type="button" class="btn btn-primary" id="ncProx">Próximo passo <i data-i="arrow"></i></button><button type="button" class="btn btn-primary" id="ncFim" data-so="admin operacao">Concluir cadastro</button></div></div>
+    </form>
     <aside class="stack">
-      <section class="card deep stack"><span class="label" style="color:var(--fg-on-deep-2)">Sugestão do sistema</span><p class="h4">PGR completo · grau de risco 3</p>
-        <div class="rule"><div class="r"><i data-i="check" style="background:var(--neon);color:var(--green)"></i><span>CNAE 10.91-1/02 é de grau de risco 3 na NR-4 → PGR completo</span></div><div class="r"><i data-i="check" style="background:var(--neon);color:var(--green)"></i><span>A dispensa do item 1.8.4 da NR-1 vale só para grau 1 ou 2, então não se aplica aqui</span></div><div class="r"><i data-i="check" style="background:var(--neon);color:var(--green)"></i><span>Sem DIR neste caminho; o responsável técnico confirma o enquadramento</span></div></div>
-        <p class="caption" style="color:var(--fg-on-deep-2)">Motor de regras versão 2026-11-15 · parâmetro <code class="k" style="background:rgba(255,255,255,.14);color:var(--fg-on-deep)">SUSPENSAO_STF_ATIVA = true</code> 🔎</p></section>
-      <section class="card stack-s"><h3>Antes de contratar</h3><div class="check"><input type="checkbox" checked> Proposta enviada e aceita</div><div class="check"><input type="checkbox" checked> Contrato assinado</div><div class="check"><input type="checkbox"> Convite ao portal enviado</div></section>
+      <section class="card deep stack"><span class="label" style="color:var(--fg-on-deep-2)">Sugestão do sistema</span><p class="h4" data-t="sug"></p>
+        <div class="rule" id="ncR"></div>
+        <p class="caption" style="color:var(--fg-on-deep-2)">Motor de regras versão <span data-t="motor"></span> · parâmetro <code class="k" style="background:rgba(255,255,255,.14);color:var(--fg-on-deep)">SUSPENSAO_STF_ATIVA = true</code> 🔎</p></section>
+      <section class="card stack-s"><h3>Até o cliente começar</h3><label class="check"><input type="checkbox" disabled> RT conferiu o caminho</label><label class="check"><input type="checkbox" disabled> Proposta enviada e aceita</label><label class="check"><input type="checkbox" disabled> Contrato e termo de dados assinados</label><label class="check"><input type="checkbox" disabled> Passagem recebida pela operação</label><p class="small muted">Nesta ordem. O documento de enquadramento é assinado depois, no mês 1, com os dados conferidos no local.</p></section>
     </aside>
   </div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* dois exemplos: Padaria (PGR) e ?c=mercadinho (AEP). ?passo=1 a 4 abre direto no passo. Só visual: nada é guardado. */
+  (function () {
+    const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), c = q.get('c'), eu = document.body.dataset.perfil;
+    if (!$('fnc')) return;   // perfil sem acesso
+    const outro = { atelie: 'Ateliê Maré Alta', acai: 'Casa do Açaí', barbearia: "Barbearia Ponta d'Areia", otica: 'Ótica Central' }[c];
+    if (outro) { $('avNome').textContent = outro; $('avNovo').hidden = false; }
+    const X = c === 'mercadinho' ? { ex: 'Exemplo: Mercadinho Bom Preço, conferido em 30/10/2026, antes da proposta.', grau: '2', sug: 'AEP com DIR · grau de risco 2', motor: '2026-10-29',
+        r: ['A atividade de minimercado é de grau de risco 2 na NR-4', 'É ME, de grau 1 ou 2: pode entrar na dispensa do item 1.8.4 da NR-1', 'Só vale sem agente físico, químico ou biológico; o responsável técnico confere no local'],
+        v: { cnpj: '00.000.000/0003-00', razao: 'Mercadinho Bom Preço Ltda.', cnae: 1, n: '17', porte: 1, contato: 'Paulo Mendes · sócio-administrador', email: 'paulo@mercadinhobompreco.example', agente: 0, dir: 1, psi: 2, ini: '2026-11-03', abre: '2026-12-07', fecha: '2026-12-22' }, s: [['Loja e caixa', 11, 'Escala 6×1'], ['Estoque e entrega', 6, 'Escala 6×1']] }
+      : { ex: 'Exemplo: Padaria Sol Nascente em 28/09/2026, antes da proposta.', grau: '3', sug: 'PGR completo · grau de risco 3', motor: '2026-09-28',
+        r: ['CNAE 10.91-1/02 é de grau de risco 3 na NR-4 → PGR completo', 'A dispensa do item 1.8.4 da NR-1 vale só para grau 1 ou 2, então não se aplica aqui', 'Sem DIR neste caminho; o responsável técnico confirma o enquadramento'],
+        v: { cnpj: '00.000.000/0001-00', razao: 'Padaria Sol Nascente Ltda.', cnae: 0, n: '50', porte: 0, contato: 'Marina Costa · sócia-administradora', email: 'marina@padariasolnascente.example', agente: 0, dir: 0, psi: 0, ini: '2026-10-02', abre: '2026-11-07', fecha: '2026-11-30' }, s: [['Produção', 20, 'Escala 6×1'], ['Atendimento', 15, 'Escala 6×1'], ['Entrega', 11, 'Escala 6×1'], ['Administrativo', 4, 'Segunda a sexta']] };
+    document.querySelectorAll('#fnc [data-k]').forEach(e => { const v = X.v[e.dataset.k]; if (e.tagName === 'SELECT') e.selectedIndex = v; else e.value = v; });
+    document.querySelectorAll('[data-t]').forEach(e => e.textContent = X[e.dataset.t]); $('ncEx').textContent = X.ex;
+    $('ncR').innerHTML = X.r.map(t => `<div class="r"><i style="background:var(--neon);color:var(--green)">${ic('check')}</i><span>${t}</span></div>`).join('');
+
+    /* passo 3: a soma dos setores tem de bater com o número de empregados */
+    const J = ['Escala 6×1', 'Segunda a sexta', 'Escala 12×36', 'Meio período'];
+    const linha = ([s, n, j]) => `<div class="set-l"><input type="text" class="inp" value="${s}" placeholder="Nome do setor" aria-label="Setor"><input type="text" inputmode="numeric" class="inp" value="${n}" aria-label="Pessoas"><select class="inp" aria-label="Jornada">${J.map(x => `<option ${x === j ? 'selected' : ''}>${x}</option>`).join('')}</select><button type="button" class="iconbtn" aria-label="Retirar setor">${ic('x')}</button></div>`;
+    $('ncS').innerHTML = X.s.map(linha).join('');
+    function soma() {
+      const ls = [...document.querySelectorAll('.set-l')].map(l => [l.children[0].value.trim() || 'Setor sem nome', parseInt(l.children[1].value, 10) || 0]), t = ls.reduce((a, l) => a + l[1], 0), n = parseInt($('ncN').value, 10) || 0, peq = ls.filter(l => l[1] < 5).map(l => l[0]);
+      const ok = t === n && n > 0; $('ncSoma').className = 'chip ' + (ok ? 'ok' : 'warn'); $('ncSoma').textContent = `${t} de ${n} pessoas` + (ok ? '' : t < n ? ` · faltam ${n - t}` : ` · sobram ${t - n}`);
+      const av = document.createElement('span'); av.textContent = n < 10 ? 'Com menos de 10 empregados não há pesquisa: a escuta é só por conversa e observação.' : peq.length ? `Com menos de 5 pessoas: ${peq.join(', ')}. O resultado aparece junto com outro setor.` : ls.length < 3 ? 'São só dois setores: se um tiver menos de 5 respostas, aparece apenas o total da empresa.' : 'Todos os setores têm 5 pessoas ou mais. Na pesquisa, o que conta é ter 5 respostas.';
+      $('ncAv').innerHTML = ic('lock'); $('ncAv').append(av); return ok;
+    }
+    $('ncS').addEventListener('input', soma); $('ncN').addEventListener('input', soma);
+    $('ncS').addEventListener('click', e => { const b = e.target.closest('.iconbtn'); if (!b) return; b.closest('.set-l').remove(); soma(); $('ncAdd').focus(); });
+    $('ncAdd').onclick = () => { $('ncS').insertAdjacentHTML('beforeend', linha(['', '', J[0]])); soma(); $('ncS').lastElementChild.children[0].focus(); };
+
+    /* passo 4: os seis meses do ciclo saem da data de início */
+    const dt = v => { const [a, m, d] = v.split('-').map(Number); return new Date(a, m - 1, d); }, br = d => d.toLocaleDateString('pt-BR');
+    const mais = (d, m) => { const r = new Date(d.getFullYear(), d.getMonth() + m, 1), u = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(d.getDate(), u)); return r; }, vesp = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    function datas() {
+      const ok = $('ncIni').value && $('ncA').value && $('ncB').value; if (!ok) { $('ncDt').innerHTML = ic('info') + '<span>Preencha as três datas.</span>'; $('ncCal').innerHTML = ''; return false; }
+      const i = dt($('ncIni').value), a = dt($('ncA').value), b = dt($('ncB').value), m2 = mais(i, 1), m3 = mais(i, 2);
+      const erro = b <= a ? 'A pesquisa precisa encerrar depois de abrir.' : a < m2 || b >= m3 ? `A pesquisa fica no mês 2, entre ${br(m2)} e ${br(vesp(m3))}.` : '';
+      $('ncDt').className = 'note' + (erro ? ' warn' : ''); $('ncDt').innerHTML = ic(erro ? 'warn' : 'check') + `<span>${erro || 'A pesquisa está dentro do mês 2. Ela só abre com o termo de dados e o comunicado assinados.'}</span>`;
+      $('ncCal').innerHTML = ['Levantamento', 'Avaliação', 'Entrega', 'Acompanhamento', 'Ajustes', 'Revisão'].map((n, k) => `<tr><td><b>${k + 1}. ${n}</b></td><td>${br(mais(i, k))}</td><td>${br(vesp(mais(i, k + 1)))}</td></tr>`).join('') + `<tr><td><b>Ciclo 2</b></td><td>${br(mais(i, 6))}</td><td>${br(vesp(mais(i, 12)))}</td></tr>`;
+      return !erro;
+    }
+    ['ncIni', 'ncA', 'ncB'].forEach(k => $(k).addEventListener('input', datas));
+
+    let p = 1;
+    function ir(n, foco) {
+      p = n; document.querySelectorAll('[data-passo]').forEach(s => s.hidden = +s.dataset.passo !== p); document.querySelectorAll('[data-em]').forEach(s => s.hidden = +s.dataset.em !== p);
+      document.querySelectorAll('#wz button').forEach(b => { const k = +b.dataset.p; b.className = k < p ? 'feito' : ''; if (k === p) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      $('ncAnt').hidden = p === 1; $('ncSair').style.display = p === 1 ? '' : 'none'; $('ncProx').hidden = p === 4 || eu === 'rt' && p === 2; $('ncFim').hidden = p !== 4 || $('ncFim').hasAttribute('data-off');
+      if (foco) { const h = document.querySelector(`[data-passo="${p}"] h2`); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest' }); }
+    }
+    document.querySelectorAll('#wz button').forEach(b => b.onclick = () => ir(+b.dataset.p, true));
+    $('ncAnt').onclick = () => ir(p - 1, true);
+    $('ncProx').onclick = () => { if (p === 3 && !soma()) { toast('A soma dos setores precisa bater com o número de empregados'); return; } ir(p + 1, true); };
+    $('ncFim').onclick = () => { if (!soma()) { ir(3, true); toast('Acerte a soma dos setores'); return; } if (!datas()) { toast('Acerte as datas da pesquisa'); return; } toast('Cadastro concluído; a empresa entra no mês 1 (exemplo)'); };
+    $('fnc').onsubmit = e => e.preventDefault();
+    soma(); datas(); const ini = +q.get('passo'); ir(ini >= 1 && ini <= 4 ? ini : eu === 'rt' ? 2 : 1);
+  })();
+</script>
 </body>
 </html>

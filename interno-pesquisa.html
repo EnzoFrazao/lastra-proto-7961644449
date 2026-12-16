@@ -9,39 +9,82 @@
 <style>
   .tabs-wrap section[role=tabpanel] { padding-top:24px; display:grid; gap:20px; }
   .qr { width:120px; height:120px; background:conic-gradient(var(--fg) 0 25%, var(--bg-surface-strong) 0 50%, var(--fg) 0 75%, var(--bg-surface-strong) 0); border-radius:8px; border:6px solid var(--bg-card); outline:1px solid var(--line); }
+  .cols > .card.stack { align-content:start; } [data-seg-panel] { grid-template-columns:minmax(0,1fr); }
 </style>
 </head>
 <body data-shell="interno" data-perfis="admin operacao rt psicologo" data-page="pesquisa" data-crumb="Pesquisa e análise">
 <div class="app"><div class="app-main"><main>
   <section class="head"><div><h1 class="h2">Pesquisa e análise</h1><p>Instrumento, coleta anônima e leitura agregada. Nunca mostra quem respondeu.</p></div>
-    <label class="field" style="min-width:260px">Cliente<select><option>Padaria Sol Nascente</option><option>Pousada Beira-Mar</option></select></label></section>
+    <label class="field" style="min-width:260px">Cliente<select id="pc"><option value="padaria">Padaria Sol Nascente</option><option value="pousada" data-so="admin operacao psicologo">Pousada Beira-Mar</option></select></label></section>
   <div data-tabs class="tabs-wrap">
-    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="coleta">Coleta (A07)</button><button role="tab" data-tab="analise">Análise agregada (A08)</button></div>
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="coleta">Coleta</button><button role="tab" data-tab="analise">Análise por grupo</button></div>
 
     <section role="tabpanel">
-      <div class="kpis"><article class="card kpi"><span class="label">Adesão</span><p class="v num">62%</p><p>31 de 50 empregados</p></article><article class="card kpi"><span class="label">Encerra em</span><p class="v num">15 dias</p><p>30/11/2026</p></article><article class="card kpi"><span class="label">Instrumento</span><p class="v num" style="font-size:22px">v1.2</p><p>Versão do questionário</p></article></div>
+      <div class="kpis"><article class="card kpi"><span class="label">Adesão</span><p class="v num" data-x="ad">62%</p><p data-x="adt">31 de 50 empregados</p></article><article class="card kpi"><span class="label">Encerra em</span><p class="v num" data-x="dias">15 dias</p><p><span data-x="fim">30/11</span>/2026</p></article><article class="card kpi"><span class="label">Instrumento</span><p class="v num" style="font-size:22px">v1.2</p><p>Versão do questionário</p></article></div>
       <div class="cols even">
-        <article class="card stack"><h2>Link e QR da coleta</h2><div class="inline" style="gap:20px;align-items:flex-start"><div class="qr" role="img" aria-label="QR code de exemplo"></div><div class="stack-s"><label class="field">Link<input type="text" value="https://pesquisa.lastra.example/sn-7K2P" readonly></label><div class="inline"><button class="btn btn-secondary btn-sm" data-toast="Link copiado (exemplo)"><i data-i="copy"></i> Copiar</button><button class="btn btn-secondary btn-sm" data-toast="QR baixado (exemplo)"><i data-i="download"></i> QR</button></div></div></div>
-          <div class="note"><i data-i="lock"></i><span>O link é igual para todos: o sistema não registra quem abriu nem liga resposta a pessoa.</span></div></article>
-        <article class="card stack"><h2>Controle da coleta</h2><div class="setting"><div><b>Coleta aberta</b><span class="muted-s" style="display:block">Fechar impede novas respostas</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div>
-          <div class="setting"><div><b>Lembrete automático ao cliente</b><span class="muted-s" style="display:block">Se a adesão ficar abaixo de 50% a 5 dias do fim</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div>
-          <div class="inline"><button class="btn btn-secondary" data-toast="Prazo prorrogado em 7 dias (exemplo)">Prorrogar prazo</button><button class="btn btn-danger" data-toast="Coleta encerrada (exemplo)">Encerrar coleta</button></div></article>
+        <article class="card stack"><h2>Link e códigos da coleta</h2><div class="inline" style="gap:20px;align-items:flex-start"><div class="qr" role="img" aria-label="QR code de exemplo"></div><div class="stack-s"><label class="field">Link<input type="text" value="lastra.example/p/sol-nascente-7Q4K" id="pcL" readonly></label><div class="inline"><button class="btn btn-secondary btn-sm" data-toast="Link copiado (exemplo)"><i data-i="copy"></i> Copiar</button><button class="btn btn-secondary btn-sm" data-toast="QR baixado (exemplo)"><i data-i="download"></i> QR</button></div></div></div>
+          <div class="setting"><div><b>Códigos de uso único</b><span class="muted-s" style="display:block" data-x="cod">50 gerados · 31 usados · não mostra quais</span></div><button class="btn btn-secondary btn-sm" data-toast="Folha de papéis para recortar baixada (exemplo)"><i data-i="download"></i> Papéis</button></div>
+          <div class="note"><i data-i="lock"></i><span>O link é igual para todos. A Lastra imprime, dobra e mistura os papéis; a empresa só põe a caixa. O código impede resposta repetida e não fica junto da resposta. Vários empregados podem usar o mesmo celular.</span></div></article>
+        <article class="card stack"><h2>Controle da coleta</h2><div class="setting"><div><b>Aberta desde <span data-x="ini">07/11</span></b><span class="muted-s" style="display:block">Depois de encerrada, não reabre. Só então aparecem os setores.</span></div><span class="chip ok">Aberta</span></div>
+          <div class="setting"><div><b>Lembrete automático ao cliente</b><span class="muted-s" style="display:block">Se a adesão ficar abaixo de 50% a 5 dias do fim</span></div><label class="sw"><input type="checkbox" checked aria-label="Lembrete automático ao cliente"><i></i></label></div>
+          <div class="inline"><button class="btn btn-secondary" data-open="dpz">Prorrogar prazo</button><button class="btn btn-danger" data-toast="Coleta encerrada (exemplo)">Encerrar coleta</button></div></article>
+      </div>
+      <article class="card stack"><div class="between"><h2 style="margin:0">Conferido antes de abrir</h2><span class="chip ok">6 de 6</span></div>
+        <div class="gaveta"><label class="check"><input type="checkbox" checked disabled aria-label="Dez empregados ou mais"> Empresa com 10 empregados ou mais <span class="chip ok" data-x="n">50</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Termo de dados assinado"> Termo de dados assinado <span class="chip ok" data-x="dpa">02/10</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Comunicado divulgado"> Comunicado assinado e divulgado <span class="chip ok">06/11</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Canal de denúncia informado"> Canal de denúncia da empresa informado <span class="chip ok">05/11</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Setores pequenos agrupados"> Setores pequenos já agrupados <span class="chip ok" data-x="set">Entrega + Administrativo</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Papéis entregues"> Papéis com código entregues na caixa <span class="chip ok" data-x="cx">06/11</span></label></div>
+        <p class="small muted">Com menos de 10 empregados não há pesquisa: a escuta é por conversa e observação do trabalho.</p></article>
+      <div class="cols" id="comunicado" data-so="admin operacao">
+        <article class="card stack" data-so-pad><div class="between"><h2 style="margin:0">Comunicado da empresa aos trabalhadores</h2><span class="chip ok">Divulgado em 06/11</span></div><p class="small muted">Sai do modelo, a empresa assina e divulga antes de a coleta abrir. Explica o que é, que é voluntário e anônimo, e quem vê o quê.</p>
+          <div class="editor"><h3>A Padaria Sol Nascente quer ouvir você</h3><p>Entre 07/11 e 30/11 vamos fazer uma pesquisa sobre como está o trabalho aqui: ritmo, apoio, clareza do que cada um faz. Ela é voluntária, anônima e leva 3 minutos. Ninguém da empresa vê quem respondeu, e grupos com menos de 5 pessoas não aparecem nos resultados.</p><p>Depois, a empresa vai apresentar o que foi encontrado e o que será feito.</p><p class="muted-s">Marina Costa · sócia-administradora</p></div>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Comunicado baixado em PDF (exemplo)">Baixar</button><button class="btn btn-secondary" data-toast="Rascunho criado a partir do modelo (exemplo)">Preparar para outro cliente</button></div></article>
+        <article class="card flat"><div class="card-head"><h2>Situação por cliente</h2></div>
+          <div class="item"><span class="chip ok">Divulgado</span><div><b>Padaria Sol Nascente</b><span class="s">Assinado em 06/11 · no dossiê</span></div><span></span></div>
+          <div class="item"><span class="chip warn">Aguardando</span><div><b>Mercadinho Bom Preço</b><span class="s">Enviado em 14/11 · coleta prevista para 07/12, depois do termo de dados assinado</span></div><span></span></div>
+          <div class="item"><span class="chip ok">Divulgado</span><div><b>Pousada Beira-Mar</b><span class="s">Assinado em 06/11 · no dossiê</span></div><span></span></div>
+          <div class="item"><span class="chip ok">Divulgado</span><div><b>Clínica Vida Plena</b><span class="s">Assinado em 01/10</span></div><span></span></div></article>
       </div>
     </section>
 
     <section role="tabpanel" hidden>
+      <div class="proto-bar" data-so-pad><span class="state-cap">Só no protótipo</span><span class="small muted">Ver como fica:</span><div class="seg" data-seg="a" role="group" aria-label="Momento da coleta"><button data-v="aberta" aria-pressed="true">Coleta aberta</button><button data-v="fechada">Após o encerramento</button></div></div>
+      <div data-seg-panel="a:aberta"><div class="card"><div class="empty"><i data-i="lock" class="xl"></i><b>A análise abre depois de <span data-x="fim">30/11</span>, com a coleta encerrada.</b><span>Vale para todos os perfis da Lastra, inclusive o psicólogo. Ver resultado parcial permitiria comparar um dia com o outro e descobrir quem respondeu.</span></div></div></div>
+      <div data-seg-panel="a:fechada" hidden class="stack" style="gap:20px">
       <div class="note"><i data-i="shield"></i><span>Leitura agregada: recortes com menos de 5 respostas ficam protegidos. O acesso a registros individuais depende da decisão nº 6 e, se liberado, é só do psicólogo e fica na auditoria.</span></div>
       <article class="card"><h2>Mapa de calor por setor e fator</h2>
-        <div class="heat" role="table" aria-label="Mapa de calor">
+        <div class="scroll-x"><div class="heat" role="table" aria-label="Mapa de calor">
           <div class="hr"><span></span><span class="hh">Demandas</span><span class="hh">Autonomia</span><span class="hh">Apoio</span><span class="hh">Relações</span><span class="hh">Clareza</span><span class="hh">Mudanças</span></div>
           <div class="hr"><b>Produção · 15</b><span class="hc l5">78</span><span class="hc l2">44</span><span class="hc l1">31</span><span class="hc l3">55</span><span class="hc l2">46</span><span class="hc l4">64</span></div>
           <div class="hr"><b>Atendimento · 9</b><span class="hc l4">66</span><span class="hc l3">52</span><span class="hc l2">38</span><span class="hc l3">57</span><span class="hc l2">42</span><span class="hc l3">55</span></div>
-          <div class="hr"><b>Entrega · 4</b><span class="hc na" style="grid-column:2 / -1"><i data-i="lock" class="s"></i>&nbsp;Dados protegidos: menos de 5 respostas</span></div></div></article>
+          <div class="hr"><b>Entrega + Administrativo · 7</b><span class="hc l4">60</span><span class="hc l2">45</span><span class="hc l2">36</span><span class="hc l3">54</span><span class="hc l2">43</span><span class="hc l3">57</span></div></div></div><p class="small muted" style="margin-top:10px">Setores pequenos aparecem juntos. A contagem de cada um não é mostrada.</p></article>
       <div class="cols even"><article class="card"><h2>Ressalvas</h2><p class="small">Adesão de 62%: acima do mínimo de 50%. Texto livre não é exibido ao cliente; só o psicólogo revisa e resume, na tela Relatório psicossocial do perfil dele.</p></article>
         <article class="card"><h2>Próximo passo</h2><p class="small">Psicólogo 2 conclui a leitura e o RT cruza com o inventário.</p><a class="btn btn-secondary" data-so="admin operacao rt" href="interno-inventario.html" style="margin-top:12px">Ir ao inventário</a></article></div>
+      </div>
     </section>
   </div>
 </main></div></div>
+<div class="scrim" data-close></div>
+<aside class="drawer" id="dpz" aria-label="Prorrogar prazo"><div class="drawer-h"><div><span class="label muted">Coleta · <span data-x="nome">Padaria Sol Nascente</span></span><h2 class="h4" style="margin-top:4px">Prorrogar prazo</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><dl class="kv" style="grid-template-columns:1fr 1fr;margin:0"><div><span>Termina hoje em</span><b data-x="fim">30/11</b></div><div><span>Novo prazo</span><b><span data-x="novo">07/12</span> · mais 7 dias</b></div><div><span>Prorrogações usadas</span><b>0 de 2</b></div><div><span>Adesão</span><b data-x="ad">62%</b></div></dl>
+    <div><h3 style="font-size:15px;margin-bottom:8px">Se a adesão continuar abaixo de 50%</h3><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Até 2 prorrogações de 7 dias</b><span>Com lembrete ao time todo, nunca a um setor.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Depois disso, a coleta encerra</b><span>O relatório sai com a ressalva escrita.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>A escuta aumenta</b><span>Mais conversas em grupo e observação do trabalho.</span></div></div><div class="tl-i"><span class="p"></span><div><b>Menos de 5 respostas no total</b><span>Nenhum resultado da pesquisa é mostrado. Vale só a escuta.</span></div></div></div></div>
+    <p class="small muted">O limite de 2 prorrogações é exemplo, a validar com o psicólogo.</p></div>
+  <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" id="pcP" data-toast="Prazo prorrogado até 07/12; cliente avisado (exemplo)" data-close>Prorrogar 7 dias</button></div></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* troca o cliente mostrado (exemplo); ?c=pousada abre direto na coleta com adesão baixa */
+  (function () {
+    const s = document.getElementById('pc'); if (!s) return;
+    const PO = { nome: 'Pousada Beira-Mar', ad: '36%', adt: '9 de 25 empregados · abaixo de 50%', dias: '7 dias', fim: '22/11', novo: '29/11', cod: '25 gerados · 9 usados · não mostra quais', ini: '08/11', n: '25', dpa: '08/10', set: 'Recepção + Manutenção', cx: '07/11' }, PA = {};
+    const xs = [...document.querySelectorAll('[data-x]')]; xs.forEach(e => PA[e.dataset.x] = e.textContent);
+    const ver = () => {
+      const p = s.value === 'pousada', D = p ? PO : PA;
+      xs.forEach(e => e.textContent = D[e.dataset.x]);
+      document.getElementById('pcL').value = 'lastra.example/p/' + (p ? 'beira-mar-3K8D' : 'sol-nascente-7Q4K');
+      document.getElementById('pcP').dataset.toast = 'Prazo prorrogado até ' + D.novo + '; cliente avisado (exemplo)';
+      document.querySelectorAll('[data-so-pad]').forEach(e => e.hidden = p);
+      if (p) document.querySelector('[data-seg=a] [data-v=aberta]').click();
+    };
+    if (new URLSearchParams(location.search).get('c') === 'pousada' && !s.options[1].hidden) s.value = 'pousada';
+    s.addEventListener('change', ver); ver();
+  })();
+</script>
 </body>
 </html>

@@ -6,57 +6,88 @@
 <title>Lastra — Painel interno · Revisão e assinatura (A10) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
-<style> .rv { display:grid; grid-template-columns:360px minmax(0,1fr); gap:20px; align-items:start; } .rv .docview { min-height:420px; } @media (max-width:1100px) { .rv { grid-template-columns:1fr; } } </style>
+<style>
+  .rv { display:grid; grid-template-columns:360px minmax(0,1fr); gap:20px; align-items:start; } @media (max-width:1100px) { .rv { grid-template-columns:minmax(0,1fr); } }
+  .rv button.item { width:100%; border:0; border-top:1px solid var(--line); background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; } .rv button.item:first-child { border-top:0; } .rv button.item[aria-pressed=true] { background:var(--bg-surface); box-shadow:inset 3px 0 0 var(--fg); }
+  .folha { background:#fff; color:#013D31; border:1px solid var(--line); border-radius:4px; padding:28px; box-shadow:var(--shadow); display:grid; gap:14px; font-size:14px; line-height:1.55; } .folha h3 { font-size:18px; margin:0; } .folha h4 { font-size:13px; margin:0 0 4px; } .folha p { margin:0; } .folha .cab { display:flex; justify-content:space-between; gap:12px; font-size:12px; border-bottom:1px solid #D9DEDB; padding-bottom:10px; }
+  #det { scroll-margin-top:80px; } #det .stack { grid-template-columns:minmax(0,1fr); }
+  @media (max-width:560px) { .folha { padding:18px; } }
+</style>
 </head>
 <body data-shell="interno" data-perfis="admin operacao rt psicologo advogado" data-page="revisao" data-crumb="Revisão e assinatura">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Revisão e assinatura</h1><p>Fila de documentos antes de chegar ao cliente. Cada perfil vê a própria fila: o RT assina enquadramento, PGR, AEP e inventário; o psicólogo, o relatório; o advogado revisa contrato e termo de dados e assina o parecer.</p></div></section>
+  <section class="head"><div><h1 class="h2">Revisão e assinatura</h1><p>Clique em um documento para ler e conferir. Só assina o profissional responsável por ele; os outros perfis acompanham.</p></div></section>
   <div class="rv">
-    <section class="card flat">
-      <div class="item sel" data-so="admin operacao rt"><span class="chip warn">3 dias</span><div><b>Inventário de riscos v0.3</b><span class="s">Padaria Sol Nascente · RT 1</span></div><i data-i="arrow"></i></div>
-      <div class="item" data-so="admin operacao"><span class="chip warn">4 dias</span><div><b>PGR v1</b><span class="s">Clínica Vida Plena · RT 2</span></div><i data-i="arrow"></i></div>
-      <div class="item" data-so="admin operacao rt"><span class="chip">hoje</span><div><b>Enquadramento v1</b><span class="s">Mercadinho Bom Preço · RT 1</span></div><i data-i="arrow"></i></div>
-      <div class="item sel" data-so="psicologo"><span class="chip">1 dia</span><div><b>Relatório psicossocial v1</b><span class="s">Clínica Vida Plena · Psicólogo 2</span></div><i data-i="arrow"></i></div>
-      <div class="item" data-so="admin operacao"><span class="chip">1 dia</span><div><b>Relatório psicossocial v1</b><span class="s">Clínica Vida Plena · Psicólogo 2</span></div><i data-i="arrow"></i></div>
-      <div class="item sel" data-so="advogado"><span class="chip">hoje</span><div><b>Termo de tratamento de dados v1</b><span class="s">Mercadinho Bom Preço · Advogado da Lastra</span></div><i data-i="arrow"></i></div>
-      <div class="item" data-so="admin operacao advogado"><span class="chip">10/12</span><div><b>Parecer de risco trabalhista</b><span class="s">Clínica Vida Plena · Advogado da Lastra</span></div><i data-i="arrow"></i></div></section>
-
-    <section class="card stack" data-so="admin operacao rt"><div class="card-head" style="padding:0"><div><h2>Inventário de riscos v0.3</h2><span class="muted-s">Padaria Sol Nascente · instrumento v1.2 · norma 2026-10-29</span></div><span class="chip warn">Em revisão</span></div>
-      <div class="docview" aria-label="Pré-visualização (ilustração)"><i class="h"></i><i class="s"></i><i></i><i class="m"></i><i></i><i class="m"></i><i class="s"></i><i></i><i class="m"></i><i></i></div>
-      <div><span class="label muted">Comentários</span><div class="thread" style="margin-top:8px"><div class="them"><p class="who">Psicólogo 2 · ontem</p><p class="bubble">Conferir o texto do fator "Relações": amostra pequena na Entrega.</p></div></div></div>
-      <label class="field">Novo comentário<textarea rows="2" placeholder="Escreva aqui"></textarea></label>
-      <article class="card stack-s"><h2>Antes de assinar</h2>
-        <label class="check"><input type="checkbox" data-gate> Jornadas, metas e escalas recebidas de todos os setores <span class="muted-s">· Falta: Administrativo</span></label>
-        <label class="check"><input type="checkbox" data-gate checked> Escuta registrada (entrevista, grupo ou observação)</label>
-        <label class="check"><input type="checkbox" data-gate> Todo risco tem origem além do questionário <span class="muted-s">· Falta: Clareza de função</span></label>
-        <label class="check"><input type="checkbox" data-gate checked> Versão da norma e do instrumento anotadas no documento</label>
-        <p class="small muted" id="gateMsg">Faltam 2 itens para liberar a assinatura.</p><a class="small" href="interno-inventario.html#jornadas">Ver no inventário</a></article>
-      <div class="note"><i data-i="sig"></i><span>Assinatura eletrônica avançada pelo RT. O documento só é publicado ao cliente depois de assinado.</span></div>
-      <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvido para ajustes (exemplo)">Pedir ajustes</button><button class="btn btn-primary" id="gateBtn" disabled data-so="rt" data-toast="Assinado e publicado ao cliente (exemplo)">Aprovar e assinar</button></div></section>
-
-    <section class="card stack" data-so="psicologo"><div class="card-head" style="padding:0"><div><h2>Relatório psicossocial v1</h2><span class="muted-s">Clínica Vida Plena · instrumento v1.2 · 20 respostas de 28 (71%)</span></div><span class="chip warn">Pronto para assinar</span></div>
-      <div class="docview" aria-label="Pré-visualização (ilustração)"><i class="h"></i><i class="s"></i><i></i><i class="m"></i><i></i><i class="m"></i><i class="s"></i><i></i></div>
-      <div class="note"><i data-i="sig"></i><span>Você assina com o seu CRP. O relatório traz só dados agregados e vai ao cliente depois da assinatura.</span></div>
-      <div class="form-actions"><a class="btn btn-secondary" href="interno-relatorio.html">Voltar ao texto</a><button class="btn btn-primary" data-toast="Relatório assinado e publicado ao cliente (exemplo)">Assinar relatório</button></div></section>
-
-    <section class="card stack" data-so="advogado"><div class="card-head" style="padding:0"><div><h2>Termo de tratamento de dados v1</h2><span class="muted-s">Mercadinho Bom Preço · modelo v1.1</span></div><span class="chip warn">Em revisão</span></div>
-      <div class="docview" aria-label="Pré-visualização (ilustração)"><i class="h"></i><i class="s"></i><i></i><i class="m"></i><i></i><i class="m"></i></div>
-      <div class="note"><i data-i="sig"></i><span>Revisado pelo advogado, segue para a assinatura eletrônica das partes. O cliente vê "revisado pelo jurídico da Lastra".</span></div>
-      <div class="form-actions"><a class="btn btn-secondary" href="interno-juridico.html">Abrir no Jurídico</a><button class="btn btn-primary" data-toast="Liberado para assinatura (exemplo)">Liberar para assinatura</button></div></section>
+    <section class="card flat" id="fila" aria-label="Documentos na fila"></section>
+    <section class="card stack" id="det" aria-live="polite"></section>
   </div>
 </main></div></div>
+<div class="scrim" data-close></div>
+<aside class="drawer" id="das" aria-label="Assinar"><div class="drawer-h"><div><span class="label muted">Assinatura eletrônica</span><h2 class="h4" style="margin-top:4px" id="dasT"></h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="fas" style="display:contents"><div class="drawer-b stack"><dl class="kv" style="grid-template-columns:1fr 1fr;margin:0"><div><span>Quem assina</span><b id="dasQ"></b></div><div><span>Cliente</span><b id="dasC"></b></div></dl>
+    <div class="note"><i data-i="info"></i><span>Depois de assinar, esta versão fica travada e o cliente recebe o documento no portal. Para corrigir, é preciso gerar uma nova versão.</span></div>
+    <label class="check"><input type="checkbox" required> Li o documento inteiro e respondo tecnicamente por ele</label>
+    <label class="field">Código de 6 dígitos<input type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required><span class="hint">Enviado para o seu e-mail cadastrado.</span></label></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit"><i data-i="sig"></i> Assinar</button></div></form></aside>
+<aside class="drawer" id="daj" aria-label="Pedir ajustes"><div class="drawer-h"><div><span class="label muted">Pedir ajustes</span><h2 class="h4" style="margin-top:4px" id="dajT"></h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="faj" style="display:contents"><div class="drawer-b stack"><label class="field">Para quem<select><option>Operação · Ana Ribeiro</option><option>Responsável técnico</option><option>Psicólogo</option></select></label><label class="field">O que precisa mudar<textarea rows="4" required></textarea></label><p class="small muted">O documento sai da fila de assinatura e volta quando o ajuste for feito.</p></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Devolver</button></div></form></aside>
+<aside class="drawer" id="dtr" aria-label="Trocar responsável"><div class="drawer-h"><div><span class="label muted">Clínica Vida Plena</span><h2 class="h4" style="margin-top:4px">Trocar responsável</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <form id="ftr" style="display:contents"><div class="drawer-b stack"><div class="grid2"><label class="field">Quem sai<select id="trS"><option>RT 2</option></select></label><label class="field">Quem entra<select id="trE"><option>RT 1 · 8 de 10 clientes</option></select></label></div>
+    <div class="grid2"><label class="field">A partir de<input type="text" value="17/11/2026" required></label><label class="field">Motivo<select required><option value="">Selecione</option><option>Saiu da banca</option><option>Afastamento</option><option>Sem vaga na agenda</option><option>Registro, seguro ou contrato vencido</option><option>Pedido do cliente</option></select></label></div>
+    <div><h3 style="font-size:15px;margin-bottom:4px">Quem entra está apto</h3><div class="gaveta"><div class="check"><input type="checkbox" checked disabled aria-label="Registro profissional"> Registro profissional em dia <span class="chip ok">ok</span></div><div class="check"><input type="checkbox" checked disabled aria-label="Contrato e sigilo"> Contrato e termo de sigilo assinados <span class="chip ok">ok</span></div><div class="check"><input type="checkbox" checked disabled aria-label="Vaga"> Tem vaga na agenda <span class="chip ok">ok</span></div></div></div>
+    <div><h3 style="font-size:15px;margin-bottom:8px">O que acontece</h3><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Documentos já assinados não mudam</b><span>Continuam com a assinatura de quem assinou.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Rascunhos passam para quem entra</b><span>A pessoa precisa revisar antes de assinar.</span></div></div><div class="tl-i"><span class="p dark"></span><div><b>Quem sai perde o acesso a este cliente</b><span>Na data escolhida. O histórico fica na auditoria.</span></div></div><div class="tl-i"><span class="p"></span><div><b>A empresa recebe um aviso no portal</b><span>Diz que o responsável mudou, sem o motivo.</span></div></div></div></div></div>
+  <div class="drawer-f"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Confirmar troca</button></div></form></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
 <script>
-  /* a assinatura do inventário só libera com os quatro itens marcados (exemplo) */
-  (function () {
-    const boxes = [...document.querySelectorAll('[data-gate]')], btn = document.getElementById('gateBtn'), msg = document.getElementById('gateMsg');
-    function sync() {
-      const falta = boxes.filter(b => !b.checked).length;
-      btn.disabled = falta > 0;
-      msg.textContent = falta ? `${falta === 1 ? 'Falta 1 item' : 'Faltam ' + falta + ' itens'} para liberar a assinatura.` : 'Tudo certo: a assinatura está liberada.';
-    }
-    boxes.forEach(b => b.addEventListener('change', sync)); sync();
-  })();
+  /* só visual: a fila abre cada documento; os itens "antes de assinar" vêm dos dados e não são marcáveis à mão */
+  const eu = document.body.dataset.perfil, $ = id => document.getElementById(id);
+  const D = {
+    enq: { so: 'admin operacao rt', t: 'Enquadramento', v: 'v1', c: 'Mercadinho Bom Preço', quem: 'RT 1', ass: 'rt', prazo: 'hoje', sub: 'norma 2026-10-29',
+      corpo: [['Caminho', 'AEP, com a declaração digital (DIR). ME de grau de risco 2, com 17 empregados.'], ['Por que não é PGR completo', 'ME ou EPP de grau 1 ou 2, sem exposição a agentes físicos, químicos e biológicos (NR-1, item 1.8.4).'], ['Quando refazer', 'Se mudar a atividade, o porte ou se surgir exposição a agentes.']],
+      ck: [[1, 'Caminho conferido antes da proposta', '30/10'], [1, 'Atividade e grau conferidos no cartão do CNPJ', 'ok'], [1, 'Ausência de agentes conferida no local', '12/11'], [1, 'Versão da norma anotada', 'ok']] },
+    rel: { so: 'admin operacao psicologo', t: 'Relatório psicossocial', v: 'v1', c: 'Clínica Vida Plena', quem: 'Psicólogo 2', ass: 'psicologo', prazo: 'hoje', sub: 'instrumento v1.2 · 20 respostas de 28 (71%)',
+      corpo: [['Método', 'Pesquisa anônima e voluntária, entrevistas e observação. Resultados só de grupos com 5 respostas ou mais.'], ['Leitura', 'Demandas do trabalho pede mais atenção, concentrada nos dias de agenda cheia.'], ['O que este relatório não é', 'Não é laudo e não avalia pessoas. É insumo técnico para o inventário.']],
+      ck: [[1, 'Coleta encerrada', '71%'], [1, 'Nenhum grupo com menos de 5 respostas', 'ok'], [1, 'Respostas abertas resumidas por tema', 'ok'], [1, 'Limitações escritas', 'ok']], volta: ['interno-relatorio.html?c=clinica', 'Voltar ao texto'] },
+    pgr: { so: 'admin operacao', t: 'PGR', v: 'v1', c: 'Clínica Vida Plena', quem: 'RT 2', ass: 'rt', prazo: 'hoje', sub: 'modelo v1.2 · norma 2026-10-29', troca: 1,
+      corpo: [['Inventário de riscos', 'Inclui os fatores psicossociais, com severidade, probabilidade e origem de cada risco.'], ['Plano de ação', 'Medidas com responsável, prazo e prova esperada.'], ['Ordem', 'O relatório psicossocial é assinado antes, porque o PGR usa as conclusões dele.']],
+      ck: [[0, 'Relatório psicossocial assinado', 'falta Psicólogo 2', '?doc=rel'], [1, 'Inventário revisado', 'RT 2 · 13/11'], [1, 'Toda medida com responsável e prazo', 'ok'], [1, 'Versão da norma anotada', 'ok']] },
+    dpa: { so: 'admin operacao advogado', t: 'Termo de tratamento de dados', v: 'v1', c: 'Mercadinho Bom Preço', quem: 'Advogado da Lastra', ass: 'advogado', libera: 1, prazo: 'hoje', sub: 'modelo v1.1',
+      corpo: [['Papéis', 'A empresa é controladora e a Lastra é operadora.'], ['Pedido do cliente', 'Guardar o dossiê só no portal. A obrigação de entregar cópia ao encerrar foi mantida.'], ['Depois da revisão', 'Segue para a assinatura das duas partes. A pesquisa só abre com o termo assinado.']],
+      ck: [[1, 'Papéis, finalidade e base legal', 'ok'], [1, 'Anonimato e sigilo da banca', 'ok'], [0, 'Prazo para avisar sobre incidente', 'a revisar', 'interno-juridico.html'], [0, 'Guarda e devolução dos dados', 'a revisar', 'interno-juridico.html']], volta: ['interno-juridico.html', 'Abrir no Jurídico'] },
+    inv: { so: 'admin operacao rt psicologo', t: 'Inventário de riscos', v: 'v0.3', c: 'Padaria Sol Nascente', quem: 'RT 1', ass: 'rt', prazo: '04/12', sub: 'modelo v1.4 · norma 2026-10-29',
+      corpo: [['Riscos identificados até agora', 'Sobrecarga de trabalho (Produção), jornada prolongada (Produção e Entrega), relações com a chefia e clareza de função (Atendimento), mudanças sem aviso (todos).'], ['De onde vieram', 'Entrevista com a direção, consulta aos trabalhadores, observação da Produção e escalas enviadas pela empresa.'], ['O que falta', 'O resultado da pesquisa entra depois do encerramento, em 30/11.']],
+      ck: [[0, 'Jornadas, metas e escalas de todos os setores', 'falta Administrativo', 'interno-inventario.html#jornadas'], [1, 'Escuta registrada', '4 registros'], [0, 'Pesquisa encerrada e lida pelo psicólogo', 'encerra em 30/11', 'interno-pesquisa.html'], [1, 'Versão da norma anotada', 'ok']],
+      com: ['Psicólogo 2 · ontem', 'No fator "Relações", descrever a situação de trabalho, sem apontar uma pessoa.'] },
+    nota: { so: 'advogado', t: 'Nota jurídica interna', v: 'rascunho', c: 'Clínica Vida Plena', quem: 'Advogado da Lastra', interna: 1, prazo: '10/12', sub: 'só para a Lastra',
+      corpo: [['Para que serve', 'Apontar lacunas do dossiê à operação, antes do fim do ciclo.'], ['Onde fica', 'No painel interno. Não aparece no portal nem no pacote do cliente até a confirmação com a OAB.']], ck: [], volta: ['interno-juridico.html#notas', 'Voltar ao Jurídico'] }
+  };
+  const ids = Object.keys(D).filter(k => D[k].so.split(' ').includes(eu) || (k === 'nota' && eu === 'admin' && location.search.includes('doc=nota')));
+  let cur = new URLSearchParams(location.search).get('doc'); if (!ids.includes(cur)) cur = ids[0];
+  const falta = d => d.ck.filter(c => !c[0]).length;
+  const chip = d => d.st === 'ass' ? `<span class="chip ok">${d.libera ? 'Liberado' : 'Assinado'}</span>` : d.st === 'dev' ? '<span class="chip">Devolvido</span>' : `<span class="chip ${d.prazo === 'hoje' ? 'warn' : ''}">${d.prazo}</span>`;
+  function fila() { $('fila').innerHTML = ids.map(k => `<button class="item" type="button" data-d="${k}" aria-pressed="${k === cur}">${chip(D[k])}<div><b>${D[k].t} ${D[k].v}</b><span class="s">${D[k].c} · ${D[k].quem}</span></div>${ic('arrow')}</button>`).join(''); $('fila').querySelectorAll('button').forEach(b => b.onclick = () => abrir(b.dataset.d, true)); }
+  function abrir(k, foco) {
+    cur = k; const d = D[k], n = falta(d), meu = d.ass === eu, done = d.st === 'ass', verbo = d.libera ? 'Liberar para assinatura' : 'Assinar';
+    const sit = done ? chip(d) : d.st === 'dev' ? chip(d) : d.interna ? '<span class="chip">Em redação</span>' : n ? `<span class="chip warn">${n === 1 ? 'Falta 1 item' : 'Faltam ' + n + ' itens'}</span>` : `<span class="chip ok">${d.libera ? 'Pronto para liberar' : 'Pronto para assinar'}</span>`;
+    $('det').innerHTML = `<div class="between"><div><h2 style="margin:0" tabindex="-1">${d.t} ${d.v}</h2><span class="muted-s">${d.c} · ${d.sub}</span></div>${sit}</div>
+      <div class="folha"><div class="cab"><span>Lastra</span><span>${d.v} · ${done ? 'versão travada' : 'prévia'}</span></div><h3>${d.t}</h3><p>${d.c}</p>${d.corpo.map(([h, p]) => `<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+      ${d.ck.length ? `<div><h3 style="margin-bottom:4px">Antes de ${d.libera ? 'liberar' : 'assinar'}</h3><p class="small muted">Conferido pelo sistema. Não dá para marcar à mão.</p><div class="gaveta" style="margin-top:8px">${d.ck.map(([ok, t, s, h]) => `<div class="check"><input type="checkbox" ${ok ? 'checked' : ''} disabled aria-label="${t}"><span>${t}${!ok && h ? ` · <a href="${h}">${h[0] === '?' ? 'Abrir documento' : 'Resolver'}</a>` : ''}</span><span class="chip ${ok ? 'ok' : 'warn'}">${s}</span></div>`).join('')}</div></div>` : ''}
+      ${d.com ? `<div><span class="label muted">Comentários</span><div class="thread" style="margin-top:8px"><div class="them"><p class="who">${d.com[0]}</p><p class="bubble">${d.com[1]}</p></div></div><label class="field" style="margin-top:12px">Novo comentário<textarea rows="2"></textarea></label><button class="btn btn-secondary btn-sm" style="margin-top:8px" data-toast="Comentário enviado (exemplo)">Comentar</button></div>` : ''}
+      ${done ? `<div class="sigline">${ic('sig')}<div><b>${d.quem}</b><span class="muted-s" style="display:block">${d.libera ? 'Liberou em 15/11/2026 10:30 · segue para as duas partes' : 'Assinou em 15/11/2026 10:30 · publicado no portal do cliente'}</span></div><span class="chip ok spacer-auto">Registrado</span></div>`
+      : d.st === 'dev' ? `<div class="note">${ic('info')}<span>Devolvido para ajustes. Volta para a fila quando a correção for feita.</span></div>`
+      : `${!meu && !d.interna ? `<div class="note">${ic('lock')}<span><b>Só ${d.quem} ${d.libera ? 'libera' : 'assina'}.</b> Você pode ler e cobrar.</span></div>` : ''}
+      <div class="form-actions">${d.volta && (meu || d.interna) ? `<a class="btn btn-secondary" href="${d.volta[0]}">${d.volta[1]}</a>` : ''}${meu ? `<button class="btn btn-secondary" data-open="daj">Pedir ajustes</button><button class="btn btn-primary" id="go" ${n ? 'disabled' : ''}>${verbo}</button>` : ''}${!meu && !d.interna && (eu === 'admin' || eu === 'operacao') ? `<button class="btn btn-secondary" data-toast="Lembrete enviado a ${d.quem} (exemplo)">Lembrar ${d.quem}</button>${d.troca ? '<button class="btn btn-secondary" data-open="dtr">Trocar responsável</button>' : ''}` : ''}</div>
+      ${meu && n ? '<div class="proto-bar"><span class="state-cap">Só no protótipo</span><button class="btn btn-ghost btn-sm" id="pronto">Ver com tudo resolvido</button></div>' : ''}`}`;
+    fila(); $('dasT').textContent = $('dajT').textContent = `${d.t} ${d.v}`; $('dasQ').textContent = d.quem; $('dasC').textContent = d.c;
+    const go = $('go'); if (go) { if (d.libera) go.onclick = () => { d.st = 'ass'; abrir(k, true); toast('Liberado para assinatura (exemplo)'); }; else go.dataset.open = 'das'; }
+    const pr = $('pronto'); if (pr) pr.onclick = () => { d.ck.forEach(c => { if (!c[0]) { c[0] = 1; c[2] = 'ok'; } }); abrir(k); };
+    if (foco) { $('det').scrollIntoView({ block: innerWidth < 1100 ? 'start' : 'nearest' }); $('det').querySelector('h2').focus({ preventScroll: true }); }
+  }
+  $('fas').onsubmit = e => { e.preventDefault(); e.target.reset(); portalCloseAll(false); D[cur].st = 'ass'; abrir(cur, true); toast('Assinado e publicado ao cliente (exemplo)'); };
+  $('faj').onsubmit = e => { e.preventDefault(); e.target.reset(); portalCloseAll(false); D[cur].st = 'dev'; abrir(cur, true); toast('Devolvido para ajustes (exemplo)'); };
+  $('ftr').onsubmit = e => { e.preventDefault(); portalCloseAll(false); D.pgr.quem = 'RT 1'; abrir('pgr', true); toast('Responsável trocado; RT 1 foi avisado (exemplo)'); };
+  if (cur) abrir(cur);
 </script>
 </body>
 </html>

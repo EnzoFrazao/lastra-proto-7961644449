@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastra — Pesquisa anônima (F01–F08) · protótipo</title>
+<title>Lastra — Pesquisa anônima (F01–F09) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/ui.css">
 <style>
@@ -46,6 +46,10 @@
   .sumrow { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-top:1px solid var(--line); font-size:14px; } .sumrow:first-of-type { border-top:0; } .sumrow b { font-variant-numeric:tabular-nums; }
   @media (max-width:1100px) { .one { grid-template-columns:390px; justify-content:center; } .steps-l, .notes { position:static; } .steps-l { grid-auto-flow:column; grid-auto-columns:max-content; overflow-x:auto; } .notes { order:3; } }
   @media (max-width:520px) { .top { padding:16px; } .wrap { padding:0; } .one { grid-template-columns:1fr; gap:0; } .steps-l, .notes, .cap { display:none; } .phone { width:100%; height:calc(100vh - 0px); min-height:640px; border-radius:0; border:0; box-shadow:none; } .all { gap:0; } .all > div + div { display:none; } }
+  .linkb { border:0; background:none; padding:0; font:inherit; font-weight:600; color:var(--fg); text-decoration:underline; text-underline-offset:3px; }
+  .codein { width:100%; font:inherit; font-size:26px; font-weight:600; letter-spacing:.14em; text-align:center; text-transform:uppercase; padding:16px; border:1.5px solid var(--fg-2); border-radius:var(--r-md); background:var(--bg-page); color:var(--fg); margin-top:8px; }
+  .canal { display:grid; gap:10px; margin-top:20px; } .canal > div { border:1px solid var(--line); border-radius:var(--r-md); padding:14px 16px; font-size:14px; line-height:1.45; } .canal > div:first-child { border-color:var(--fg); background:var(--bg-surface); } .canal b { display:block; font-size:15px; } .canal span { color:var(--fg-2); }
+  .screen .bar { height:auto; overflow:visible; background:none; border-radius:0; } .screen .bar .org i { display:grid; width:28px; height:28px; border-radius:50%; background:var(--bg-surface-strong); animation:none; }
 </style>
 </head>
 <body>
@@ -63,21 +67,27 @@
   const ANON = `<p class="anon">${ic('shield')} Sua resposta é anônima</p>`;
   const bar = (right) => `<div class="bar"><span class="org"><i>SN</i>Padaria Sol Nascente</span>${right || ''}</div>`;
   const chrome = (inner, o = {}) => `<div class="screen">${inner}</div>`;
-  const ans = {};
+  const ans = {}; let setor = '', coment = '';   // só para o resumo da tela F06; nada é enviado
   const S = {
     f01: { t: 'Convite', h: () => `${bar('<span class="chip warn">exemplo</span>')}${ILL}<h1 class="t">A Padaria Sol Nascente quer ouvir como está o trabalho aqui.</h1><p class="sub">São cerca de 3 minutos e ninguém saberá quem respondeu.</p>
       <ul class="trust"><li><i>${ic('lock')}</i><div><b>Sua resposta é anônima</b>Não guardamos quem respondeu. Não há login nem nome.</div></li><li><i>${ic('group')}</i><div><b>Só aparecem grupos grandes</b>Resultados de grupos com menos de 5 pessoas nunca são mostrados.</div></li><li><i>${ic('pause')}</i><div><b>Você decide</b>Pode parar quando quiser. Responder é voluntário.</div></li></ul>
-      <div class="spacer"></div><button class="btn btn-primary full" data-go="f02">Começar ${ic('arrow')}</button><p class="fine">Esta pesquisa não é um canal de denúncia. Para isso, use o canal da empresa.<br>Conduzida pela Lastra · seus dados seguem a LGPD.</p>` },
+      <div class="spacer"></div><button class="btn btn-primary full" data-go="f01b">Começar ${ic('arrow')}</button><p class="fine">Esta pesquisa não é um canal de denúncia. <button class="linkb" type="button" data-go="f09">Ver onde denunciar</button><br>Conduzida pela Lastra · seus dados seguem a LGPD.</p>` },
+    f01b: { t: 'Código do papel', h: () => `${bar()}<h2 class="t">Digite o código do seu papel</h2><p class="sub">É o papel dobrado que você pegou na caixa. Ele serve só para cada pessoa responder uma vez.</p>
+      <label style="display:block;margin-top:22px;font-size:14px;font-weight:600">Código<input class="codein" id="cod" type="text" value="K7P-4QX" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <ul class="trust"><li><i>${ic('group')}</i><div><b>Os papéis foram misturados</b>Ninguém anotou quem pegou qual. O código não tem o seu nome.</div></li><li><i>${ic('lock')}</i><div><b>O código não fica junto da resposta</b>Guardamos só que ele já foi usado.</div></li></ul>
+      <div class="help"><b>Ficou sem papel?</b>Pegue outro na caixa enquanto a pesquisa estiver aberta. Não precisa dizer o motivo.</div>
+      <div class="spacer"></div><button class="btn btn-primary full" id="bc" data-go="f02">Continuar ${ic('arrow')}</button>${ANON}`,
+      w: el => { const c = el.querySelector('#cod'), b = el.querySelector('#bc'); c.oninput = () => b.disabled = c.value.trim().length < 6; } },
     f02: { t: 'Ciência e consentimento', h: () => `${bar()}<p class="label muted">Antes de começar</p><h2 class="t" style="margin-top:8px">O que acontece com as suas respostas</h2>
-      <ul class="trust"><li><i>${ic('check')}</i><div><b>O que guardamos</b>Só as respostas, sem nome, sem telefone e sem identificação do aparelho.</div></li><li><i>${ic('x')}</i><div><b>O que não guardamos</b>Quem você é. Nem a empresa nem a Lastra conseguem descobrir.</div></li><li><i>${ic('chart')}</i><div><b>Para que serve</b>Entender onde o trabalho pesa e o que melhorar. Só viram números de grupos com 5 pessoas ou mais.</div></li></ul>
-      <label class="ck2"><input type="checkbox" id="c2"> <span>Entendi e quero participar. Sei que é voluntário e que posso parar quando quiser.</span></label>
+      <ul class="trust"><li><i>${ic('check')}</i><div><b>O que guardamos</b>Só as respostas, sem nome, sem telefone, sem o código do papel e sem identificação do aparelho.</div></li><li><i>${ic('x')}</i><div><b>O que não guardamos</b>Quem você é. Nem a empresa nem a Lastra conseguem descobrir.</div></li><li><i>${ic('chart')}</i><div><b>Para que serve</b>Entender onde o trabalho pesa e o que melhorar. Só viram números de grupos com 5 pessoas ou mais.</div></li></ul>
+      <label class="ck2"><input type="checkbox" id="c2"> <span>Entendi e quero participar. Sei que é voluntário e que posso parar quando quiser: o código só é gasto quando eu envio.</span></label>
       <div class="spacer"></div><button class="btn btn-primary full" data-go="f03" id="b2" disabled>Continuar ${ic('arrow')}</button>${ANON}`,
       w: el => { const c = el.querySelector('#c2'), b = el.querySelector('#b2'); c.onchange = () => b.disabled = !c.checked; } },
     f03: { t: 'Perfil coletivo (opcional)', h: () => `${bar('<span class="count">Opcional</span>')}<h2 class="t">Em que setor você trabalha?</h2><p class="sub">Usamos só para agrupar os resultados por setor. Se o seu setor tiver menos de 5 pessoas, as respostas entram agrupadas com outro setor.</p>
       <div class="scale" id="sets">${SETORES.map(s => `<button class="opt sm" type="button">${s}</button>`).join('')}</div>
       <div class="warnbox">${ic('info')}<span>Quanto mais detalhes você der, mais fácil seria alguém deduzir quem respondeu. Por isso pedimos só o setor, e você pode pular.</span></div>
-      <div class="spacer"></div><div class="nav2"><button class="btn btn-secondary" data-go="f04">Pular</button><button class="btn btn-primary" data-go="f04">Continuar ${ic('arrow')}</button></div>${ANON}`,
-      w: el => el.querySelectorAll('#sets .opt').forEach(b => b.onclick = () => el.querySelectorAll('#sets .opt').forEach(x => x.classList.toggle('on', x === b))) },
+      <div class="spacer"></div><div class="nav2"><button class="btn btn-secondary" id="pula" data-go="f04">Pular</button><button class="btn btn-primary" data-go="f04">Continuar ${ic('arrow')}</button></div>${ANON}`,
+      w: el => { el.querySelectorAll('#sets .opt').forEach(b => b.onclick = () => { setor = b.textContent; el.querySelectorAll('#sets .opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }); el.querySelector('#pula').addEventListener('click', () => setor = ''); } },
     f04: { t: 'Pergunta (escala 1–5)', h: () => `${bar(`<span class="count" id="cnt"></span>`)}<div class="pslab" aria-hidden="true"><i id="hf"></i></div>
       <div class="block"><p class="label muted" id="bl"></p><h2 class="q" id="q"></h2><div class="scale" role="radiogroup" aria-labelledby="q" id="sc"></div></div>
       <div class="nav2"><button class="btn btn-secondary" id="bk" type="button">Voltar</button><button class="btn btn-primary" id="nx" type="button" disabled>Próxima ${ic('arrow')}</button></div><div class="spacer"></div>${ANON}`,
@@ -89,33 +99,39 @@
         $('#nx').onclick = () => { if (i < QS.length - 1) { i++; r(); } else go('f05'); }; $('#bk').onclick = () => { if (i > 0) { i--; r(); } }; r(); } },
     f05: { t: 'Pergunta aberta (opcional)', h: () => `${bar('<span class="count">Opcional</span>')}<div class="pslab" aria-hidden="true"><i style="--p:100%"></i></div><h2 class="t" style="margin-top:22px">Quer acrescentar alguma coisa?</h2><p class="sub">O que mais pesa no seu trabalho hoje, ou o que ajudaria? Pode deixar em branco.</p>
       <textarea class="ta" placeholder="Escreva com suas palavras…" aria-label="Comentário opcional"></textarea>
-      <div class="warnbox">${ic('warn')}<span><b>Não cite nomes de pessoas.</b> Isto não é um canal de denúncia. Para denunciar algo grave, use o canal da empresa (indicado no cartaz).</span></div>
-      <div class="spacer"></div><div class="nav2"><button class="btn btn-secondary" data-go="f06">Pular</button><button class="btn btn-primary" data-go="f06">Continuar ${ic('arrow')}</button></div>${ANON}` },
+      <div class="warnbox">${ic('warn')}<span><b>Não cite nomes de pessoas.</b> Isto não é um canal de denúncia. <button class="linkb" type="button" data-go="f09">Ver onde denunciar</button></span></div>
+      <div class="spacer"></div><div class="nav2"><button class="btn btn-secondary" id="pulc" data-go="f06">Pular</button><button class="btn btn-primary" data-go="f06">Continuar ${ic('arrow')}</button></div>${ANON}`,
+      w: el => { const a = el.querySelector('.ta'); a.value = coment; a.oninput = () => coment = a.value.trim(); el.querySelector('#pulc').addEventListener('click', () => coment = ''); } },
     f06: { t: 'Revisar e enviar', h: () => `${bar()}<h2 class="t">Tudo certo para enviar?</h2><p class="sub">Depois de enviar, não dá para alterar — e ninguém consegue ver que foi você.</p>
-      <div style="margin-top:20px"><div class="sumrow"><span>Perguntas respondidas</span><b>4 de 4</b></div><div class="sumrow"><span>Setor</span><b>Informado</b></div><div class="sumrow"><span>Comentário</span><b>Sem comentário</b></div></div>
+      <div style="margin-top:20px"><div class="sumrow"><span>Perguntas respondidas</span><b>${Object.keys(ans).length} de ${QS.length}</b></div><div class="sumrow"><span>Setor</span><b>${!setor || setor === 'Prefiro não dizer' ? 'Não informado' : setor}</b></div><div class="sumrow"><span>Comentário</span><b>${coment ? 'Com comentário' : 'Sem comentário'}</b></div></div>
       <div class="spacer"></div><div class="nav2"><button class="btn btn-secondary" data-go="f04">Revisar</button><button class="btn btn-primary" data-go="f07">Enviar ${ic('send')}</button></div>${ANON}` },
     f07: { t: 'Obrigado', h: () => `<div class="center"><div class="asm"><span class="logo" data-logo="simbolo" style="height:84px;display:block;margin:0 auto 18px"></span></div><h2 class="t">Obrigado por responder.</h2><p class="sub">Sua resposta foi registrada sem nome e sem identificação. Os resultados chegam à empresa só por grupos de 5 pessoas ou mais.</p>
       <div class="help"><b>Se o trabalho está pesando em você</b>Conversar ajuda. O CVV atende 24 horas, de graça, pelo 188. Procure também um serviço de saúde. <span class="caption muted">(Texto a validar com o psicólogo parceiro.)</span></div>
-      <p class="fine" style="margin-top:20px">Você já pode fechar esta página.</p></div><div class="spacer"></div>${ANON}`, w: el => { const l = el.querySelector('.asm .logo'); const mark = () => l.querySelectorAll('path').forEach(p => { p.style.animation = 'none'; p.getBoundingClientRect(); p.style.animation = ''; }); mark(); l.querySelectorAll('path').forEach(p => p.setAttribute('class', p.getAttribute('class'))); } },
+      <p class="fine" style="margin-top:20px">Você já pode fechar esta página e jogar o papel fora.<br><button class="linkb" type="button" data-go="f09">Ver onde denunciar algo grave</button></p></div><div class="spacer"></div>${ANON}`, w: el => { const l = el.querySelector('.asm .logo'); const mark = () => l.querySelectorAll('path').forEach(p => { p.style.animation = 'none'; p.getBoundingClientRect(); p.style.animation = ''; }); mark(); l.querySelectorAll('path').forEach(p => p.setAttribute('class', p.getAttribute('class'))); } },
     f08a: { t: 'Estado: link inválido', h: () => `${bar()}<div class="center"><div class="big">${ic('link')}</div><h2 class="t">Este link não funciona.</h2><p class="sub">Ele pode ter sido digitado errado ou já não existe. Peça à empresa para enviar o link de novo.</p></div><div class="spacer"></div>${ANON}` },
     f08b: { t: 'Estado: coleta encerrada', h: () => `${bar()}<div class="center"><div class="big">${ic('clock')}</div><h2 class="t">A pesquisa foi encerrada.</h2><p class="sub">O prazo para responder terminou em 30/11/2026. Obrigado a quem participou. Se ainda quiser contribuir, fale com a empresa.</p></div><div class="spacer"></div>${ANON}` },
-    f08c: { t: 'Estado: já respondeu (mecânica em aberto)', h: () => `${bar()}<div class="center"><div class="big">${ic('check')}</div><h2 class="t">Esta pesquisa já foi respondida neste aparelho.</h2><p class="sub">Para manter o anonimato, só aceitamos uma resposta por aparelho. Obrigado por participar!</p><p class="fine" style="margin-top:16px">Como impedir resposta duplicada sem identificar a pessoa é uma decisão em aberto (nº 6).</p></div><div class="spacer"></div>${ANON}` }
+    f08c: { t: 'Estado: código já usado', h: () => `${bar()}<div class="center"><div class="big">${ic('check')}</div><h2 class="t">Este código já foi usado.</h2><p class="sub">Cada papel vale para uma resposta. Se foi você, está tudo certo: obrigado por participar!</p><div class="help"><b>Ainda não respondeu?</b>Pegue outro papel na caixa. Várias pessoas podem responder no mesmo celular, cada uma com o seu código.</div></div><div class="spacer"></div><button class="btn btn-secondary full" data-go="f01b">Digitar outro código</button>${ANON}` },
+    f08d: { t: 'Estado: código não encontrado', h: () => `${bar()}<div class="center"><div class="big">${ic('warn')}</div><h2 class="t">Não encontramos este código.</h2><p class="sub">Confira as letras e os números do papel. O código tem 6 caracteres.</p></div><div class="spacer"></div><button class="btn btn-primary full" data-go="f01b">Tentar de novo</button>${ANON}` },
+    f09: { t: 'Onde denunciar', h: () => `${bar()}<h2 class="t">Onde denunciar algo grave</h2><p class="sub">A pesquisa não recebe denúncias e ninguém consegue responder a você por ela. Use um destes canais. Nada do que você respondeu vai junto.</p>
+      <div class="canal"><div><b>Canal da Padaria Sol Nascente</b>denuncia@padariasolnascente.example<br><span>Aceita denúncia sem nome. Canal da empresa, não da Lastra.</span></div><div><b>Ministério Público do Trabalho</b><span>Pelo site do MPT. Dá para pedir sigilo.</span></div><div><b>Ligue 180</b><span>Violência contra a mulher.</span></div><div><b>Disque 100</b><span>Violação de direitos humanos.</span></div><div><b>190</b><span>Se houver perigo agora.</span></div></div>
+      <p class="fine">Contatos públicos a conferir pelo jurídico antes do uso real.</p><div class="spacer"></div><button class="btn btn-secondary full" data-go="volta">Voltar para a pesquisa</button>` }
   };
-  const ORDER = ['f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'f07', 'f08a', 'f08b', 'f08c'];
+  const ORDER = ['f01', 'f01b', 'f02', 'f03', 'f04', 'f05', 'f06', 'f07', 'f08a', 'f08b', 'f08c', 'f08d', 'f09'];
   const root = document.getElementById('root');
   function mount(el, id, go) { el.innerHTML = `<div class="screen">${S[id].h()}</div>`; if (S[id].w) S[id].w(el, go); el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
     expandIcons(el); el.querySelectorAll('[data-logo]').forEach(x => x.innerHTML = window.LASTRA_LOGO && (() => { const L = LASTRA_LOGO; return `<svg viewBox="0 0 175 200" fill="currentColor" role="img" aria-label="Lastra"><path class="p1" d="${L.p1}"/><path class="p2" d="${L.p2}"/><path class="p3" d="${L.p3}"/></svg>`; })()); }
   function one(start) {
     let cur = start || 'f01';
-    root.innerHTML = `<div class="one"><nav class="steps-l" aria-label="Telas do fluxo">${ORDER.map(k => `<button data-k="${k}"><span>${k.toUpperCase().replace('F08', 'F08 ')}</span><small>${S[k].t}</small></button>`).join('')}</nav><div><p class="cap"><b id="cid"></b></p><div class="phone" id="ph"></div></div>
-      <aside class="notes"><div class="card"><h3>Princípios desta pesquisa</h3><p class="small muted">Anônima por desenho · só grupos com 5+ pessoas · voluntária · não é canal de denúncia · texto simples · botões grandes para o polegar.</p></div><div class="card"><h3>Decisões em aberto</h3><p class="small muted">Como evitar resposta duplicada (nº 6) · texto de apoio ao final, a validar com o psicólogo · tempo de resposta (3 minutos é estimativa).</p></div></aside></div>`;
+    root.innerHTML = `<div class="one"><nav class="steps-l" aria-label="Telas do fluxo">${ORDER.map(k => `<button data-k="${k}"><span>${k.toUpperCase().replace(/^(F\d\d)(.)/, '$1 $2')}</span><small>${S[k].t}</small></button>`).join('')}</nav><div><p class="cap"><b id="cid"></b></p><div class="phone" id="ph"></div></div>
+      <aside class="notes"><div class="card"><h3>Princípios desta pesquisa</h3><p class="small muted">Anônima por desenho · código de papel, sorteado e de uso único · só grupos com 5+ pessoas · voluntária · não é canal de denúncia · texto simples · botões grandes para o polegar.</p></div><div class="card"><h3>Decisões em aberto</h3><p class="small muted">Contatos públicos de denúncia, a conferir pelo jurídico · texto de apoio ao final, a validar com o psicólogo · tempo de resposta (3 minutos é estimativa).</p></div></aside></div>`;
     const ph = root.querySelector('#ph');
-    function go(k) { cur = k; mount(ph, k, go); root.querySelectorAll('.steps-l button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); root.querySelector('#cid').textContent = k.toUpperCase().replace('F08', 'F08 ') + ' · ' + S[k].t; ph.scrollTop = 0; }
+    let antes = 'f01';
+    function go(k) { if (k === 'volta') k = antes; if (k === 'f09' && cur !== 'f09') antes = cur; cur = k; mount(ph, k, go); root.querySelectorAll('.steps-l button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); root.querySelector('#cid').textContent = k.toUpperCase().replace(/^(F\d\d)(.)/, '$1 $2') + ' · ' + S[k].t; ph.scrollTop = 0; }
     root.querySelectorAll('.steps-l button').forEach(b => b.onclick = () => go(b.dataset.k)); go(cur);
   }
   function all() {
-    root.innerHTML = `<div class="all">${ORDER.map(k => `<div><p class="cap"><b>${k.toUpperCase().replace('F08', 'F08 ')}</b> · ${S[k].t}</p><div class="phone" data-k="${k}"></div></div>`).join('')}</div>`;
-    root.querySelectorAll('.phone').forEach(p => mount(p, p.dataset.k, k => { window.scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('#modo button[data-v=um]').click(); setTimeout(() => one(k), 0); }));
+    root.innerHTML = `<div class="all">${ORDER.map(k => `<div><p class="cap"><b>${k.toUpperCase().replace(/^(F\d\d)(.)/, '$1 $2')}</b> · ${S[k].t}</p><div class="phone" data-k="${k}"></div></div>`).join('')}</div>`;
+    root.querySelectorAll('.phone').forEach(p => mount(p, p.dataset.k, k => { if (k === 'volta') k = 'f01'; window.scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('#modo button[data-v=um]').click(); setTimeout(() => one(k), 0); }));
   }
   const btns = [...document.querySelectorAll('#modo button')];
   btns.forEach(b => b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); b.dataset.v === 'um' ? one() : all(); });

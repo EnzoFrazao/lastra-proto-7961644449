@@ -6,7 +6,8 @@
 <title>Lastra — Painel interno · Provas, pendências e pedidos (A20) · protótipo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/ui.css">
-<style> .rv { display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start; } @media (max-width:1100px) { .rv { grid-template-columns:1fr; } } </style>
+<style> .rv { display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start; } @media (max-width:1100px) { .rv { grid-template-columns:minmax(0,1fr); } }
+  .rv button.item { width:100%; border:0; border-top:1px solid var(--line); background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; } .rv button.item:first-child { border-top:0; } .rv button.item[aria-pressed=true] { background:var(--bg-surface); box-shadow:inset 3px 0 0 var(--fg); } </style>
 </head>
 <body data-shell="interno" data-page="acompanhamento" data-crumb="Provas, pendências e pedidos" data-perfis="admin operacao rt">
 <div class="app"><div class="app-main"><main>
@@ -18,20 +19,8 @@
     <!-- PROVAS -->
     <section role="tabpanel">
       <div class="rv">
-        <section class="card flat">
-          <div class="item sel"><span class="chip warn">3 dias</span><div><b>Pausas programadas no turno da tarde</b><span class="s">Oficina Rota 135 · foto da escala + comunicado</span></div><i data-i="arrow"></i></div>
-          <div class="item"><span class="chip">2 dias</span><div><b>Treinar chefias em comunicação respeitosa</b><span class="s">Oficina Rota 135 · lista de presença + material</span></div><i data-i="arrow"></i></div>
-          <div class="item"><span class="chip">hoje</span><div><b>Nova disposição da sala dos professores</b><span class="s">Escola Pequeno Mundo · fotos de antes e depois · <em>prova técnica: RT</em></span></div><i data-i="arrow"></i></div></section>
-        <section class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Oficina Rota 135 · mês 4 · medida 2 de 5</span><h2 style="margin-top:4px">Pausas programadas no turno da tarde</h2></div><span class="chip warn">Aguardando validação</span></div>
-          <dl class="kv" style="grid-template-columns:repeat(3,1fr)"><div><span>Risco que reduz</span><b>Ritmo intenso · Oficina</b></div><div><span>Responsável no cliente</span><b>Sócio-administrador</b></div><div><span>Prazo combinado</span><b>30/11 · no prazo</b></div></dl>
-          <div><span class="label muted">Prova enviada em 14/11</span><div class="inline" style="margin-top:8px;flex-wrap:wrap"><span class="tag"><i data-i="clip" class="s"></i> escala-tarde.jpg</span><span class="tag"><i data-i="clip" class="s"></i> comunicado-pausas.pdf</span></div><p class="small" style="margin-top:8px">"Pausas de 10 minutos às 15h e às 17h, afixado no mural e enviado no grupo da equipe."</p></div>
-          <div class="stack-s"><span class="label muted">Conferência</span>
-            <label class="check"><input type="checkbox" checked> A prova mostra a medida feita, não só a intenção</label>
-            <label class="check"><input type="checkbox" checked> A data cabe no prazo combinado</label>
-            <label class="check"><input type="checkbox"> Nenhum dado pessoal de quem respondeu à pesquisa</label></div>
-          <label class="field">Motivo, se devolver<textarea rows="2" placeholder="Ex.: a foto não mostra o horário das pausas"></textarea></label>
-          <div class="note"><i data-i="info"></i><span>A operação valida provas de rotina; mudanças de posto, de layout ou de equipamento vão para o responsável técnico. Validada, a prova entra no dossiê do cliente com data e código.</span></div>
-          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvida ao cliente com o motivo (exemplo)">Devolver ao cliente</button><button class="btn btn-primary" data-toast="Prova validada e guardada no dossiê (exemplo)">Validar e guardar no dossiê</button></div></section>
+        <section class="card flat" id="pf" aria-label="Provas para validar"></section>
+        <section class="card stack" id="pd" aria-live="polite"></section>
       </div>
     </section>
 
@@ -53,10 +42,10 @@
       <div class="note"><i data-i="info"></i><span>Sem chat: o que o cliente pede pelos botões do portal chega aqui, com o prazo de resposta combinado. A resposta volta ao cliente como notificação.</span></div>
       <div class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Recebido</th><th>Cliente</th><th>Pedido</th><th>De onde veio</th><th>Responder até</th><th></th></tr></thead><tbody>
         <tr><td>hoje 10:02</td><td><b>Pousada Beira-Mar</b></td><td>Mais 7 dias de coleta (adesão 36%)</td><td>Pesquisa e resultados</td><td><span class="chip warn">hoje</span></td><td><button class="btn btn-sm btn-primary" data-toast="Coleta prorrogada até 29/11; cliente avisado (exemplo)">Aprovar</button></td></tr>
-        <tr><td>ontem 16:20</td><td><b>Padaria Sol Nascente</b></td><td>Alterar dados: novo setor "Confeitaria"</td><td>Minha empresa</td><td>amanhã</td><td><button class="btn btn-sm btn-secondary" data-toast="Setor criado; o RT foi avisado para conferir o enquadramento (exemplo)">Aplicar</button></td></tr>
+        <tr><td>ontem 16:20</td><td><b>Padaria Sol Nascente</b></td><td>Alterar dados: novo setor "Confeitaria"</td><td>Minha empresa</td><td>amanhã</td><td><button class="btn btn-sm btn-secondary" data-toast="Guardado para 01/12; cliente avisado (exemplo)">Aplicar após 30/11</button><span class="muted-s" style="display:block;margin-top:4px">Com a pesquisa aberta, a lista de setores não muda.</span></td></tr>
         <tr><td>04/11</td><td><b>Escola Pequeno Mundo</b></td><td>Cópia dos dados da empresa (LGPD)</td><td>Conta e privacidade</td><td>19/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Pacote gerado e enviado à sócia (exemplo)">Gerar pacote</button></td></tr>
-        <tr><td>03/11</td><td><b>Studio Aurora</b></td><td>Conversar antes de renovar</td><td>Aviso de renovação</td><td>10/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Pedido passado ao comercial (exemplo)">Passar ao comercial</button></td></tr>
-        <tr><td>02/11</td><td><b>Oficina Rota 135</b></td><td>Novo convite (o anterior expirou)</td><td>Login</td><td>03/11</td><td><button class="btn btn-sm btn-secondary" data-toast="Convite reenviado (exemplo)">Reenviar</button></td></tr></tbody></table></div></div>
+        <tr><td>03/11</td><td><b>Studio Aurora</b></td><td>Conversar antes de renovar</td><td>Proposta de renovação</td><td><span class="chip warn">venceu em 10/11</span></td><td><button class="btn btn-sm btn-secondary" data-toast="Comercial lembrado de responder (exemplo)">Cobrar o comercial</button></td></tr>
+        <tr><td>02/11</td><td><b>Oficina Rota 135</b></td><td>Novo convite (o anterior expirou)</td><td>Login</td><td><span class="chip warn">venceu em 03/11</span></td><td><button class="btn btn-sm btn-secondary" data-toast="Convite reenviado (exemplo)">Reenviar</button></td></tr></tbody></table></div></div>
     </section>
   </div>
 </main></div></div>
@@ -67,8 +56,37 @@
     <label class="field">Explicação (o porquê, em linguagem simples)<textarea rows="3"></textarea></label>
     <div class="grid2"><label class="field">Quem age<select><option>Sócia-administradora</option><option>Gestor / RH</option><option>Qualquer usuário da empresa</option></select></label><label class="field">Prazo<input type="date"></label></div>
     <label class="field">Resposta esperada<select><option>Só marcar como feita</option><option>Anexar arquivo</option><option>Preencher campos</option><option>Escolher data e horário</option></select></label>
-    <div class="setting"><div><b>Lembrete 3 dias antes</b><span class="muted-s" style="display:block">Pelo canal que o cliente escolheu</span></div><label class="sw"><input type="checkbox" checked><i></i></label></div></div>
+    <div class="setting"><div><b>Lembrete 3 dias antes</b><span class="muted-s" style="display:block">Pelo canal que o cliente escolheu</span></div><label class="sw"><input type="checkbox" checked aria-label="Lembrete 3 dias antes"><i></i></label></div></div>
   <div class="drawer-f"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-toast="Pendência criada; o cliente foi avisado (exemplo)" data-close>Criar pendência</button></div></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* só visual: cada prova da lista abre ao lado; validar ou devolver muda a tela, nada é guardado */
+  (function () {
+    const $ = id => document.getElementById(id); if (!$('pf')) return;
+    const eu = document.body.dataset.perfil;
+    const P = [
+      { q: '3 dias', w: 1, t: 'Pausas programadas no turno da tarde', c: 'Oficina Rota 135', l: 'foto da escala + comunicado', k: 'mês 4 · medida 2 de 5', risco: 'Ritmo intenso · Oficina', resp: 'Sócio-administrador', pz: '30/11 · no prazo', em: '14/11', f: ['escala-tarde.jpg', 'comunicado-pausas.pdf'], txt: 'Pausas de 10 minutos às 15h e às 17h, afixado no mural e enviado no grupo da equipe.' },
+      { q: '2 dias', t: 'Treinar chefias em comunicação respeitosa', c: 'Oficina Rota 135', l: 'lista de presença + material', k: 'mês 4 · medida 4 de 5', risco: 'Relações com a chefia · Oficina', resp: 'Sócio-administrador', pz: '22/11 · no prazo', em: '13/11', f: ['lista-presenca.pdf', 'material-treinamento.pdf'], txt: 'Treinamento de 2 horas com as três chefias da oficina.' },
+      { q: 'hoje', w: 1, rt: 1, t: 'Nova disposição da sala dos professores', c: 'Escola Pequeno Mundo', l: 'fotos de antes e depois', k: 'mês 5 · medida 3 de 4', risco: 'Espaço de trabalho · Professores', resp: 'Coordenação', pz: '30/11 · no prazo', em: '15/11', f: ['sala-antes.jpg', 'sala-depois.jpg'], txt: 'Mesas separadas da área de passagem e um canto silencioso para corrigir provas.' }
+    ];
+    let cur = eu === 'rt' ? 2 : 0;
+    const st = p => p.st === 'ok' ? '<span class="chip ok">Validada</span>' : p.st === 'dev' ? '<span class="chip">Devolvida</span>' : '';
+    function lista() { $('pf').innerHTML = P.map((p, i) => `<button class="item" type="button" data-i="${i}" aria-pressed="${i === cur}">${st(p) || `<span class="chip ${p.w ? 'warn' : ''}">${p.q}</span>`}<div><b>${p.t}</b><span class="s">${p.c} · ${p.l}${p.rt ? ' · <em>prova técnica: RT</em>' : ''}</span></div>${ic('arrow')}</button>`).join(''); $('pf').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.i; tudo(); if (innerWidth <= 1100) $('pd').scrollIntoView({ behavior: 'smooth' }); }); }
+    function det() { const p = P[cur], meu = p.rt ? eu === 'rt' : eu !== 'rt';
+      $('pd').innerHTML = `<div class="between"><div><span class="label muted">${p.c} · ${p.k}</span><h2 style="margin-top:4px">${p.t}</h2></div>${st(p) || '<span class="chip warn">Aguardando validação</span>'}</div>
+        <dl class="kv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><span>Risco que reduz</span><b>${p.risco}</b></div><div><span>Responsável no cliente</span><b>${p.resp}</b></div><div><span>Prazo combinado</span><b>${p.pz}</b></div></dl>
+        <div><span class="label muted">Prova enviada em ${p.em}</span><div class="inline" style="margin-top:8px;flex-wrap:wrap">${p.f.map(f => `<span class="tag">${ic('clip', 's')} ${f}</span>`).join('')}</div><p class="small" style="margin-top:8px">"${p.txt}"</p></div>
+        ${p.st ? '' : meu ? `<div class="stack-s"><span class="label muted">Conferência: marque os três para validar</span>${['A prova mostra a medida feita, não só a intenção', 'A data cabe no prazo combinado', 'Não há nome nem dado pessoal de trabalhador além do necessário'].map(t => `<label class="check"><input type="checkbox" class="pc"> ${t}</label>`).join('')}</div>
+        <label class="field">Motivo, se devolver<textarea rows="2" id="pm" placeholder="Ex.: a foto não mostra o horário das pausas"></textarea></label>
+        <div class="note">${ic('info')}<span>A operação valida provas de rotina; mudanças de posto, de layout ou de equipamento vão para o responsável técnico.</span></div>
+        <div class="form-actions"><button class="btn btn-secondary" id="pv">Devolver ao cliente</button><button class="btn btn-primary" id="po" disabled>Validar e guardar no dossiê</button></div>` : `<div class="note">${ic('lock')}<span><b>${p.rt ? 'Só o responsável técnico valida esta prova.' : 'Quem valida esta prova é a operação.'}</b> Você pode ler.</span></div>`}`;
+      const cs = [...$('pd').querySelectorAll('.pc')];
+      cs.forEach(c => c.onchange = () => $('po').disabled = !cs.every(x => x.checked));
+      if ($('po')) $('po').onclick = () => { p.st = 'ok'; tudo(); toast('Prova validada e guardada no dossiê (exemplo)'); };
+      if ($('pv')) $('pv').onclick = () => { if (!$('pm').value.trim()) { $('pm').focus(); toast('Escreva o motivo para devolver'); return; } p.st = 'dev'; tudo(); toast('Devolvida ao cliente com o motivo (exemplo)'); };
+    }
+    function tudo() { lista(); det(); } tudo();
+  })();
+</script>
 </body>
 </html>

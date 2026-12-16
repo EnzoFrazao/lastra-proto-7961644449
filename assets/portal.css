@@ -222,6 +222,7 @@ body[data-shell=portal] details.q summary { min-height:44px; }
 }
 
 /* painel interno: chave "Ver como" (perfil por papel, só no protótipo) — 2026-12-07 */
+main.troca > *:not(.emp-on):not(.sample):not(.foot) { display:none !important; } .emp-on { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; min-width:0; }
 .perfil-sw { display:grid; gap:4px; margin:0 12px 8px; padding:10px 12px; border:1.5px dashed var(--line); border-radius:var(--r-md); font-size:12px; color:var(--fg-2); }
 .perfil-sw span { font-weight:600; color:var(--fg); } .perfil-sw em { font-style:normal; font-weight:500; color:var(--fg-2); margin-left:4px; }
 .perfil-sw select { width:100%; font:inherit; font-size:13px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong, var(--line)); background:var(--bg-card); color:var(--fg); }
@@ -237,3 +238,14 @@ a.item { color:inherit; text-decoration:none; } a.item:hover b { text-decoration
 /* chave "Ver como" sobre o menu verde do painel interno */
 body.interno .perfil-sw { color:#B7D3CB; border-color:rgba(183,211,203,.45); }
 body.interno .perfil-sw span { color:#FFFFFF; } body.interno .perfil-sw em { color:#B7D3CB; }
+/* etiqueta não estica quando a tabela vira cartão no celular */
+.t-cards td > .chip { justify-self:start; }
+
+/* etapa 6 (2026-12-16): topo em uma linha no celular, busca do painel, linhas e cartões que também abrem pelo teclado */
+.top > .inline { min-width:0; flex:1 1 auto; flex-wrap:nowrap; } .top .menubtn, .top-r { flex:none; } .top .crumb { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.search input { border:0; background:transparent; color:inherit; font:inherit; width:100%; min-width:0; padding:0; outline:0; } .search:focus-within { border-color:var(--fg); }
+.rows a.lk { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; } .rows a.lk:hover { text-decoration-color:currentColor; }
+button.kb-card { width:100%; color:inherit; font-family:inherit; text-align:left; cursor:pointer; } button.kb-card:hover { border-color:var(--fg-2); }
+label.check > .chip { flex:none; }
+.ck.feito { background:var(--fg); border-color:var(--fg); position:relative; } .ck.feito::after { content:""; position:absolute; left:2px; top:2px; width:12px; height:12px; background:var(--bg-page); -webkit-mask:var(--check) center/contain no-repeat; mask:var(--check) center/contain no-repeat; }
+@media (max-width:720px) { .top .crumb > span { display:none; } .lista .item { grid-template-columns:auto minmax(0,1fr); } .lista .item > :last-child { grid-column:2; justify-self:start; } }

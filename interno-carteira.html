@@ -26,20 +26,23 @@
   </section>
 
   <section class="card"><h2>Clientes por etapa do ciclo <a href="interno-ciclo.html">Gestão do ciclo</a></h2>
-    <div class="pipe"><a href="interno-clientes.html"><b>2</b><span>1 · Levantamento</span><small>1 atrasado</small></a><a href="interno-clientes.html"><b>3</b><span>2 · Avaliação</span><small>coleta aberta</small></a><a href="interno-clientes.html"><b>2</b><span>3 · Entrega</span><small>2 em revisão</small></a><a href="interno-clientes.html"><b>3</b><span>4 · Acompanhamento</span><small>—</small></a><a href="interno-clientes.html"><b>1</b><span>5 · Ajustes</span><small>—</small></a><a href="interno-clientes.html"><b>1</b><span>6 · Revisão</span><small>renovação em 20 dias</small></a></div></section>
+    <div class="pipe"><a href="interno-clientes.html?etapa=1"><b>2</b><span>1 · Levantamento</span><small>1 atrasado</small></a><a href="interno-clientes.html?etapa=2"><b>3</b><span>2 · Avaliação</span><small>coleta aberta</small></a><a href="interno-clientes.html?etapa=3"><b>2</b><span>3 · Entrega</span><small>2 em revisão</small></a><a href="interno-clientes.html?etapa=4"><b>3</b><span>4 · Acompanhamento</span><small>—</small></a><a href="interno-clientes.html?etapa=5"><b>1</b><span>5 · Ajustes</span><small>—</small></a><a href="interno-clientes.html?etapa=6"><b>1</b><span>6 · Revisão</span><small>renovação em 20 dias</small></a></div></section>
+
+  <section class="card flat"><div class="card-head"><h2>Chegou do comercial</h2><span class="muted-s">Contratos assinados nos últimos 30 dias</span></div>
+    <div class="item"><span class="chip ok">Recebido</span><div><b>Mercadinho Bom Preço</b><span class="s">Contrato de 03/11 · AEP conferida pelo RT · falta o termo de dados, com o jurídico</span></div><button class="btn btn-sm btn-secondary" data-open="dpas">Ver passagem</button></div></section>
 
   <div class="cols">
     <section class="card flat"><div class="card-head"><h2>Prazos que vencem</h2><a class="small" href="interno-ciclo.html">Ver todos</a></div>
       <div class="scroll-x"><table class="t pad rows"><thead><tr><th>Quando</th><th>Cliente</th><th>O que</th><th>Quem</th></tr></thead><tbody>
         <tr><td><span class="chip warn">Hoje</span></td><td><b>Clínica Vida Plena</b></td><td>Entrega do PGR</td><td>RT</td></tr>
         <tr><td><span class="chip warn">1 dia de atraso</span></td><td><b>Mercadinho Bom Preço</b></td><td>Responder levantamento</td><td>Cliente</td></tr>
-        <tr><td>18/11</td><td><b>Padaria Sol Nascente</b></td><td>Revisão do inventário</td><td>RT</td></tr>
+        <tr><td>18/11</td><td><b>Oficina Rota 135</b></td><td>Observação da atividade, 9h</td><td>RT</td></tr>
         <tr><td>20/11</td><td><b>Padaria Sol Nascente</b></td><td>Lembrete final da pesquisa</td><td>Cliente</td></tr>
         <tr><td>22/11</td><td><b>Oficina Rota 135</b></td><td><a href="interno-acompanhamento.html">Validar 3 provas</a></td><td>Lastra</td></tr></tbody></table></div></section>
     <section class="card"><h2>Alertas</h2>
       <div class="al"><i data-i="todo"></i><div><b>3 provas aguardando validação</b><span class="s">Oficina Rota 135 e Escola Pequeno Mundo</span></div><a class="btn btn-ghost btn-sm" href="interno-acompanhamento.html">Ver</a></div>
       <div class="al"><i data-i="mail"></i><div><b>Pedido do cliente vence hoje</b><span class="s">Pousada Beira-Mar · mais 7 dias de coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-acompanhamento.html#pedidos">Ver</a></div>
-      <div class="al"><i data-i="warn" style="color:var(--alert)"></i><div><b>Adesão baixa: Pousada Beira-Mar</b><span class="s">36% a 7 dias do fim da coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-pesquisa.html">Ver</a></div>
+      <div class="al"><i data-i="warn" style="color:var(--alert)"></i><div><b>Adesão baixa: Pousada Beira-Mar</b><span class="s">36% a 7 dias do fim da coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-pesquisa.html?c=pousada">Ver</a></div>
       <div class="al"><i data-i="clock"></i><div><b>Contrato com seguro RC do RT vencendo</b><span class="s">Parceiro RT 2 · 12 dias</span></div><a class="btn btn-ghost btn-sm" href="interno-parceiros.html">Ver</a></div>
       <div class="al"><i data-i="gear"></i><div><b>Revisar regra do STF em 23/12</b><span class="s">Suspensão da eficácia sancionatória termina nessa data (a verificar) 🔎</span></div><a class="btn btn-ghost btn-sm" href="interno-config.html#regras">Ver</a></div>
       <div class="al" data-so="admin"><i data-i="card"></i><div><b>2 parcelas em atraso</b><span class="s">Total de exemplo · 2 clientes</span></div><a class="btn btn-ghost btn-sm" href="interno-cobranca.html">Ver</a></div></section>
@@ -47,14 +50,22 @@
 
   <div class="cols even">
     <section class="card"><h2>Carga por parceiro</h2>
-      <div class="hb"><span>RT 1</span><div class="bar dark" style="--v:80%"><i></i></div><b>8/10</b></div><div class="hb"><span>RT 2</span><div class="bar dark" style="--v:50%"><i></i></div><b>4/8</b></div><div class="hb"><span>Psicólogo 1</span><div class="bar warn" style="--v:100%"><i></i></div><b>10/10</b></div><div class="hb"><span>Psicólogo 2</span><div class="bar dark" style="--v:30%"><i></i></div><b>3/10</b></div>
+      <div class="hb"><span>RT 1</span><div class="bar dark" style="--v:80%"><i></i></div><b>8/10</b></div><div class="hb"><span>RT 2</span><div class="bar dark" style="--v:50%"><i></i></div><b>4/8</b></div><div class="hb"><span>Psicólogo 1</span><div class="bar warn" style="--v:100%"><i></i></div><b>7/7</b></div><div class="hb"><span>Psicólogo 2</span><div class="bar dark" style="--v:30%"><i></i></div><b>3/10</b></div>
       <p class="caption muted" style="margin-top:8px">Clientes por parceiro em relação à capacidade combinada. Psicólogo 1 está no limite.</p></section>
     <section class="card"><h2>Atividade recente</h2><div class="tl">
-      <div class="tl-i"><span class="p dark"></span><div><b>Ana enviou o enquadramento para o RT assinar — Mercadinho Bom Preço</b><span>há 20 min</span></div></div>
+      <div class="tl-i"><span class="p dark"></span><div><b>Ana enviou o documento de enquadramento para o RT assinar — Mercadinho Bom Preço</b><span>há 20 min</span></div></div>
       <div class="tl-i"><span class="p"></span><div><b>Novo lead pelo enquadramento: Ateliê Maré Alta</b><span>há 1 h</span></div></div>
       <div class="tl-i"><span class="p"></span><div><b>Pesquisa atingiu 62% — Padaria Sol Nascente</b><span>ontem</span></div></div></div></section>
   </div>
 </main></div></div>
+<aside class="drawer" id="dpas" aria-label="Passagem para a operação"><div class="drawer-h"><div><span class="label muted">Passagem do comercial para a operação</span><h2 class="h4" style="margin-top:4px">Mercadinho Bom Preço</h2></div><button class="iconbtn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+  <div class="drawer-b stack"><div class="inline"><span class="chip ok">Recebida por Ana Ribeiro em 04/11</span><span class="chip warn">1 item aberto</span></div>
+    <dl class="kv" style="grid-template-columns:1fr 1fr;margin:0"><div><span>Contato</span><b>Paulo Mendes · sócio-administrador</b></div><div><span>Porte</span><b>ME · 17 empregados</b></div><div><span>Caminho</span><b>AEP · conferido pelo RT em 30/10</b></div><div><span>Contrato</span><b>03/11/2026 a 02/11/2027</b></div><div><span>Pagamento</span><b>12× no boleto · 1ª paga</b></div><div><span>Opcionais</span><b>Nenhum</b></div></dl>
+    <div><span class="label muted">Equipe definida</span><p class="small" style="margin-top:6px">Ana Ribeiro · RT 1 · psicólogo a definir até a pesquisa</p></div>
+    <div><span class="label muted">O que foi combinado na venda</span><p class="small" style="margin-top:6px">Reuniões só à tarde. O cliente quer começar a pesquisa em dezembro.</p></div>
+    <div class="gaveta"><label class="check"><input type="checkbox" checked disabled aria-label="Contrato assinado"> Contrato assinado <span class="chip ok">03/11</span></label><label class="check"><input type="checkbox" disabled aria-label="Termo de dados assinado"> Termo de dados assinado <span class="chip warn">com o jurídico</span></label><label class="check"><input type="checkbox" checked disabled aria-label="Convite do portal enviado"> Convite do portal enviado <span class="chip ok">04/11</span></label></div>
+    <div class="note"><i data-i="info"></i><span>O cliente pediu mudança em uma cláusula do termo de dados, por isso ele ficou para depois do contrato. A pesquisa só abre com o termo assinado.</span></div></div>
+  <div class="drawer-f" style="flex-wrap:wrap"><button class="btn btn-ghost" data-close>Fechar</button><a class="btn btn-primary" href="interno-cliente.html?c=mercadinho">Abrir ficha</a></div></aside>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
 </body>
 </html>

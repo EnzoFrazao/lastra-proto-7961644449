@@ -9,10 +9,10 @@
 </head>
 <body data-shell="interno" data-page="juridico" data-crumb="Jurídico" data-perfis="admin advogado">
 <div class="app"><div class="app-main"><main>
-  <section class="head"><div><h1 class="h2">Jurídico</h1><p>O advogado da Lastra revisa o contrato e o termo de tratamento de dados de cada cliente, confere se o dossiê se sustenta como prova e escreve o parecer de risco do ciclo.</p></div></section>
+  <section class="head"><div><h1 class="h2">Jurídico</h1><p>O advogado da Lastra revisa o contrato e o termo de tratamento de dados de cada cliente, confere se o dossiê se sustenta como prova e aponta riscos em uma nota interna.</p></div></section>
 
   <div data-tabs class="tabs-wrap">
-    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="contratos">Contratos e DPA · 1</button><button role="tab" data-tab="dossie">Dossiê como prova · 1</button><button role="tab" data-tab="pareceres">Pareceres · 1</button><button role="tab" data-tab="modelos">Modelos jurídicos</button></div>
+    <div class="tabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="contratos">Contratos e DPA · 1</button><button role="tab" data-tab="dossie">Dossiê como prova · 1</button><button role="tab" data-tab="notas">Notas internas · 1</button><button role="tab" data-tab="modelos">Modelos jurídicos</button></div>
 
     <section role="tabpanel">
       <div class="cols">
@@ -30,28 +30,34 @@
             <label class="check"><input type="checkbox"> Incidente: prazo para a Lastra avisar a empresa</label>
             <label class="check"><input type="checkbox"> Guarda e devolução dos dados ao fim do contrato</label></div>
           <label class="field">Observação<textarea rows="2">Cliente pediu para guardar o dossiê só no portal; manter a obrigação de exportar ao encerrar.</textarea></label>
-          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvido à operação com ajustes (exemplo)">Pedir ajuste</button><button class="btn btn-primary" data-toast="Liberado para assinatura do cliente (exemplo)">Liberar para assinatura</button></div></article>
+          <div class="form-actions"><button class="btn btn-secondary" data-toast="Devolvido à operação com ajustes (exemplo)">Pedir ajuste</button><button class="btn btn-primary" id="lib" title="Confira todos os itens antes" disabled data-toast="Liberado para assinatura do cliente (exemplo)">Liberar para assinatura</button></div></article>
       </div>
     </section>
 
     <section role="tabpanel" hidden>
-      <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Escola Pequeno Mundo · fim do ciclo 1</span><h2 style="margin-top:4px">O dossiê se sustenta como prova?</h2></div><span class="chip warn">2 lacunas</span></div>
+      <article class="card stack"><div class="card-head" style="padding:0"><div><span class="label muted">Escola Pequeno Mundo · fim do ciclo 1</span><h2 style="margin-top:4px">O dossiê se sustenta como prova?</h2><span class="muted-s">A mesma lista que a ficha e o portal mostram.</span></div><span class="chip warn">2 lacunas</span></div>
         <div class="gaveta">
-          <div class="check"><input type="checkbox" checked> Inventário com os fatores psicossociais, assinado, com data e versão da norma <span class="chip ok">ok</span></div>
-          <div class="check"><input type="checkbox" checked> Instrumento, período e taxa de resposta registrados <span class="chip ok">ok</span></div>
-          <div class="check"><input type="checkbox" checked> Escuta além do questionário (ata sem nomes) <span class="chip ok">ok</span></div>
-          <div class="check"><input type="checkbox"> Plano de ação com responsável, prazo e prova de cada medida <span class="chip warn">2 medidas sem prova</span></div>
-          <div class="check"><input type="checkbox" checked> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">ok</span></div>
-          <div class="check"><input type="checkbox"> Ciência da empresa nos documentos entregues <span class="chip warn">falta no relatório v2</span></div>
-          <div class="check"><input type="checkbox" checked> Integridade: códigos conferidos, nenhuma versão revogada em uso <span class="chip ok">ok</span></div></div>
+          <label class="check"><input type="checkbox" checked> Enquadramento assinado <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> Registro de que os trabalhadores foram ouvidos <span class="chip ok">ata sem nomes</span></label>
+          <label class="check"><input type="checkbox" checked> Comunicado aos trabalhadores assinado pela empresa <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> Instrumento, período e taxa de resposta da pesquisa <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> AEP com o inventário incluindo os fatores psicossociais <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> Critérios usados para classificar os riscos <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox"> Plano de ação com responsável, prazo e avaliação de eficácia <span class="chip warn">2 medidas sem prova</span></label>
+          <label class="check"><input type="checkbox" checked> CIPA: regras de conduta sobre assédio divulgadas <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> CIPA: canal de denúncia com anonimato <span class="chip ok">ok</span></label>
+          <label class="check"><input type="checkbox" checked> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip ok">ok</span></label></div>
+        <div><span class="label muted">Conferência do advogado</span><div class="gaveta" style="margin-top:6px">
+          <label class="check"><input type="checkbox"> Ciência da empresa nos documentos entregues <span class="chip warn">falta no relatório</span></label>
+          <label class="check"><input type="checkbox" checked> Códigos conferidos, nenhuma versão revogada em uso <span class="chip ok">ok</span></label></div></div>
         <div class="form-actions"><button class="btn btn-secondary" data-toast="Lacunas enviadas à operação como pendências (exemplo)">Apontar lacunas à operação</button><button class="btn btn-primary" disabled title="Faltam 2 itens">Marcar dossiê revisado</button></div></article>
     </section>
 
     <section role="tabpanel" hidden>
-      <div class="note"><i data-i="info"></i><span>O parecer de risco trabalhista é do advogado e sai assinado com a OAB. Não afirma conformidade nem garante resultado em fiscalização ou ação.</span></div>
+      <div class="note warn"><i data-i="lock"></i><span><b>Uso interno da Lastra.</b> A nota não aparece no portal, no pacote do dossiê nem na proposta. Entregar um parecer ao cliente depende de confirmar as regras da OAB (decisão nº 45).</span></div>
       <article class="card flat"><div class="scroll-x"><table class="t pad rows"><thead><tr><th>Cliente</th><th>Ciclo</th><th>Situação</th><th>Prazo</th><th></th></tr></thead><tbody>
-        <tr><td><b>Clínica Vida Plena</b></td><td>1</td><td><span class="chip">Em redação</span></td><td>10/12 · com a entrega</td><td><button class="btn btn-sm btn-secondary" data-toast="Editor do parecer aberto (exemplo)">Abrir</button></td></tr>
-        <tr><td><b>Studio Aurora</b></td><td>2</td><td><span class="chip ok">Emitido</span></td><td>05/11</td><td><a class="btn btn-sm btn-ghost" href="interno-documentos.html">Ver</a></td></tr>
+        <tr><td><b>Clínica Vida Plena</b></td><td>1</td><td><span class="chip">Em redação</span></td><td>10/12</td><td><a class="btn btn-sm btn-secondary" href="interno-revisao.html?doc=nota">Abrir</a></td></tr>
+        <tr><td><b>Studio Aurora</b></td><td>2</td><td><span class="chip ok">Concluída</span></td><td>05/11</td><td><a class="btn btn-sm btn-ghost" href="interno-documentos.html">Ver</a></td></tr>
         <tr><td><b>Escola Pequeno Mundo</b></td><td>1</td><td><span class="chip">Aguarda dossiê</span></td><td>dez/2026</td><td></td></tr></tbody></table></div></article>
     </section>
 
@@ -66,5 +72,9 @@
   </div>
 </main></div></div>
 <script src="assets/icons.js"></script><script src="assets/portal.js"></script><script src="assets/logo.js"></script>
+<script>
+  /* o advogado confere item a item; libera quando todos estiverem conferidos */
+  (function () { const b = document.getElementById('lib'); if (!b) return; const c = [...b.closest('[role=tabpanel]').querySelectorAll('input[type=checkbox]')]; const s = () => b.disabled = c.some(x => !x.checked); c.forEach(x => x.addEventListener('change', s)); s(); })();
+</script>
 </body>
 </html>
