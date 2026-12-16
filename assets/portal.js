@@ -61,6 +61,7 @@
   if (shell === 'interno') {
     try { const q = new URLSearchParams(location.search).get('perfil'); if (q && PERFIS[q]) localStorage.setItem('lastra-perfil', q); const s = localStorage.getItem('lastra-perfil'); if (s && PERFIS[s]) perfil = s; } catch (e) {}
     B.dataset.perfil = perfil;
+    IT.revisao[4] = ({ rt: '2', psicologo: '1', advogado: '2' })[perfil] || '5';   // cada perfil vê o tamanho da própria fila
     /* trechos por perfil e página sem acesso */
     document.querySelectorAll('[data-so]').forEach(el => { if (!el.dataset.so.split(/\s+/).includes(perfil)) { el.hidden = true; el.setAttribute('data-off', ''); } });
     const allow = B.dataset.perfis;
@@ -74,11 +75,11 @@
     groups: P0.groups, home: P0.home, prefix: 'Painel interno · ' + P0.nome, chip: 'Dados de exemplo — clientes fictícios',
     user: P0.user, search: 'Buscar cliente, documento ou CNPJ',
     notes: ({
-      rt: [['Inventário v0.3 com comentário do psicólogo', 'Padaria Sol Nascente · hoje, 09:12'], ['Enquadramento aguardando sua assinatura', 'Mercadinho Bom Preço · hoje'], ['Visita de observação amanhã, 9h', 'Oficina Rota 135', 1]],
-      psicologo: [['Coleta encerra em 7 dias', 'Padaria Sol Nascente · 30/11'], ['12 respostas abertas para revisar', 'Padaria Sol Nascente'], ['Devolutiva marcada', 'Clínica Vida Plena · 10/12', 1]],
-      advogado: [['DPA aguardando revisão', 'Mercadinho Bom Preço · hoje'], ['Dossiê pronto para revisão como prova', 'Escola Pequeno Mundo · ontem'], ['Modelo de contrato v1.3 publicado', '01/12', 1]],
-      comercial: [['Proposta visualizada pelo cliente', 'Ótica Central · hoje'], ['Lead pediu retorno', 'Studio Aurora · hoje'], ['Renovação em 20 dias', 'Studio Aurora', 1]]
-    })[perfil] || [['3 provas aguardando validação', 'Plano de ação · 2 clientes'], ['Pedido do cliente: mais 7 dias de coleta', 'Mercadinho Bom Preço · hoje'], ['Inventário aguardando revisão do RT', 'Padaria Sol Nascente · hoje, 09:12', 1]],
+      rt: [['Inventário v0.3 com comentário do psicólogo', 'Padaria Sol Nascente · hoje, 09:12'], ['Enquadramento aguardando sua assinatura', 'Mercadinho Bom Preço · hoje'], ['Visita de observação em 18/11, 9h', 'Oficina Rota 135', 1]],
+      psicologo: [['Coleta encerra em 15 dias', 'Padaria Sol Nascente · 30/11'], ['12 respostas abertas para revisar', 'Padaria Sol Nascente'], ['Devolutiva marcada', 'Clínica Vida Plena · 10/12', 1]],
+      advogado: [['DPA aguardando revisão', 'Mercadinho Bom Preço · hoje'], ['Dossiê pronto para revisão como prova', 'Escola Pequeno Mundo · ontem'], ['Modelo de contrato v1.3 publicado', '01/11', 1]],
+      comercial: [['Proposta visualizada pelo cliente', 'Ótica Central · hoje'], ['Lead pediu retorno', 'Ateliê Maré Alta · hoje'], ['Renovação em 20 dias', 'Studio Aurora', 1]]
+    })[perfil] || [['3 provas aguardando validação', 'Plano de ação · 2 clientes'], ['Pedido do cliente: mais 7 dias de coleta', 'Pousada Beira-Mar · hoje'], ['Inventário aguardando revisão do RT', 'Padaria Sol Nascente · hoje, 09:12', 1]],
     menu: [['users', 'Meu perfil', perfil === 'admin' ? 'interno-usuarios.html' : '#'], ['help', 'Ajuda interna', '#'], ['out', 'Sair', 'interno-login.html']]
   } : {
     groups: PORTAL, home: 'portal-dashboard.html', prefix: 'Portal', chip: 'Dados de exemplo — empresa fictícia',
@@ -95,7 +96,6 @@
     `<div class="nav-g">${items.map(([id, t, icon, href, b, k]) => `<a href="${href}" ${id === active ? 'class="on" aria-current="page"' : ''}>${I(icon)}${t}${b ? `<span class="badge ${k || ''}">${b}</span>` : ''}</a>`).join('')}</div>`).join('');
   const side = `<aside class="side" id="side" aria-label="Navegação">
     <a class="brand logo" data-logo="horizontal" style="height:32px" href="${C.home}" aria-label="Lastra — início"></a>
-    ${shell === 'interno' ? '<span class="env">Painel interno</span>' : ''}
     <nav class="nav">${nav}</nav>
     <div class="side-bottom">
       ${shell === 'interno' ? `<label class="perfil-sw"><span>Ver como <em>só no protótipo</em></span><select id="perfilsel">${Object.entries(PERFIS).map(([k, v]) => `<option value="${k}" ${k === perfil ? 'selected' : ''}>${v.nome}</option>`).join('')}</select></label>` : ''}

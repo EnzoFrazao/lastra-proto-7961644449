@@ -26,7 +26,7 @@
     <div class="ft-cta"><h2 class="ft-h">Uma empresa firme começa com uma conversa.</h2><a class="btn btn-light" href="contato.html">Contato</a></div>
     <nav class="ft-cols" aria-label="Rodapé">
       <div><h4>Navegação</h4><ul><li><a href="home.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="conteudos.html">Conteúdos</a></li><li><a href="sobre.html">Sobre</a></li></ul></div>
-      <div><h4>Comece</h4><ul><li><a href="enquadramento.html">Enquadramento</a></li><li><a href="portal-login.html">Área do cliente</a></li><li><a href="planos.html">Planos</a></li><li><a href="faq.html">Dúvidas</a></li></ul></div>
+      <div><h4>Comece</h4><ul><li><a href="enquadramento.html">Enquadramento</a></li><li><a href="portal-login.html">Área do cliente</a></li><li><a href="planos.html">Planos</a></li><li><a href="faq.html">Dúvidas</a></li><li><a href="contadores.html">Para contadores</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="mailto:lastraagencia@gmail.com">lastraagencia@gmail.com</a></li></ul><div class="ft-soc"><a href="contato.html" aria-label="Facebook"><img src="assets/figma/s1.svg" alt=""></a><a href="contato.html" aria-label="Instagram"><img src="assets/figma/s2.svg" alt=""></a><a href="contato.html" aria-label="X"><img src="assets/figma/s3.svg" alt=""></a><a href="contato.html" aria-label="LinkedIn"><img src="assets/figma/s4.svg" alt=""></a></div></div>
     </nav>
   </div>

@@ -10,6 +10,7 @@
   .pipe { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; } .pipe > a { text-decoration:none; background:var(--bg-surface); border-radius:var(--r-md); padding:16px; display:grid; gap:4px; } .pipe > a:hover { background:var(--bg-surface-strong); } .pipe b { font-size:28px; line-height:1; font-variant-numeric:tabular-nums; } .pipe span { font-size:12px; color:var(--fg-2); font-weight:600; } .pipe small { font-size:11px; color:var(--fg-2); }
   .al { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:start; padding:14px 0; border-top:1px solid var(--line); } .al:first-child { border-top:0; padding-top:0; } .al b { font-size:14px; display:block; } .al .s { font-size:12px; color:var(--fg-2); }
   @media (max-width:1100px) { .pipe { grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:600px) { .pipe { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>
 </head>
 <body data-shell="interno" data-perfis="admin operacao" data-page="carteira" data-crumb="Visão geral da carteira">
@@ -31,14 +32,14 @@
     <section class="card flat"><div class="card-head"><h2>Prazos que vencem</h2><a class="small" href="interno-ciclo.html">Ver todos</a></div>
       <div class="scroll-x"><table class="t pad rows"><thead><tr><th>Quando</th><th>Cliente</th><th>O que</th><th>Quem</th></tr></thead><tbody>
         <tr><td><span class="chip warn">Hoje</span></td><td><b>Clínica Vida Plena</b></td><td>Entrega do PGR</td><td>RT</td></tr>
-        <tr><td><span class="chip warn">Amanhã</span></td><td><b>Mercadinho Bom Preço</b></td><td>Responder levantamento</td><td>Cliente</td></tr>
+        <tr><td><span class="chip warn">1 dia de atraso</span></td><td><b>Mercadinho Bom Preço</b></td><td>Responder levantamento</td><td>Cliente</td></tr>
         <tr><td>18/11</td><td><b>Padaria Sol Nascente</b></td><td>Revisão do inventário</td><td>RT</td></tr>
         <tr><td>20/11</td><td><b>Padaria Sol Nascente</b></td><td>Lembrete final da pesquisa</td><td>Cliente</td></tr>
         <tr><td>22/11</td><td><b>Oficina Rota 135</b></td><td><a href="interno-acompanhamento.html">Validar 3 provas</a></td><td>Lastra</td></tr></tbody></table></div></section>
     <section class="card"><h2>Alertas</h2>
       <div class="al"><i data-i="todo"></i><div><b>3 provas aguardando validação</b><span class="s">Oficina Rota 135 e Escola Pequeno Mundo</span></div><a class="btn btn-ghost btn-sm" href="interno-acompanhamento.html">Ver</a></div>
-      <div class="al"><i data-i="mail"></i><div><b>Pedido do cliente vence hoje</b><span class="s">Mercadinho Bom Preço · mais 7 dias de coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-acompanhamento.html#pedidos">Ver</a></div>
-      <div class="al"><i data-i="warn" style="color:var(--alert)"></i><div><b>Adesão baixa: Mercadinho Bom Preço</b><span class="s">36% a 5 dias do fim da coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-pesquisa.html">Ver</a></div>
+      <div class="al"><i data-i="mail"></i><div><b>Pedido do cliente vence hoje</b><span class="s">Pousada Beira-Mar · mais 7 dias de coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-acompanhamento.html#pedidos">Ver</a></div>
+      <div class="al"><i data-i="warn" style="color:var(--alert)"></i><div><b>Adesão baixa: Pousada Beira-Mar</b><span class="s">36% a 7 dias do fim da coleta</span></div><a class="btn btn-ghost btn-sm" href="interno-pesquisa.html">Ver</a></div>
       <div class="al"><i data-i="clock"></i><div><b>Contrato com seguro RC do RT vencendo</b><span class="s">Parceiro RT 2 · 12 dias</span></div><a class="btn btn-ghost btn-sm" href="interno-parceiros.html">Ver</a></div>
       <div class="al"><i data-i="gear"></i><div><b>Revisar regra do STF em 23/12</b><span class="s">Suspensão da eficácia sancionatória termina nessa data (a verificar) 🔎</span></div><a class="btn btn-ghost btn-sm" href="interno-config.html#regras">Ver</a></div>
       <div class="al" data-so="admin"><i data-i="card"></i><div><b>2 parcelas em atraso</b><span class="s">Total de exemplo · 2 clientes</span></div><a class="btn btn-ghost btn-sm" href="interno-cobranca.html">Ver</a></div></section>
@@ -49,8 +50,8 @@
       <div class="hb"><span>RT 1</span><div class="bar dark" style="--v:80%"><i></i></div><b>8/10</b></div><div class="hb"><span>RT 2</span><div class="bar dark" style="--v:50%"><i></i></div><b>4/8</b></div><div class="hb"><span>Psicólogo 1</span><div class="bar warn" style="--v:100%"><i></i></div><b>10/10</b></div><div class="hb"><span>Psicólogo 2</span><div class="bar dark" style="--v:30%"><i></i></div><b>3/10</b></div>
       <p class="caption muted" style="margin-top:8px">Clientes por parceiro em relação à capacidade combinada. Psicólogo 1 está no limite.</p></section>
     <section class="card"><h2>Atividade recente</h2><div class="tl">
-      <div class="tl-i"><span class="p dark"></span><div><b>Ana assinou o enquadramento — Mercadinho Bom Preço</b><span>há 20 min</span></div></div>
-      <div class="tl-i"><span class="p"></span><div><b>Novo lead pelo enquadramento: Studio Aurora</b><span>há 1 h</span></div></div>
+      <div class="tl-i"><span class="p dark"></span><div><b>Ana enviou o enquadramento para o RT assinar — Mercadinho Bom Preço</b><span>há 20 min</span></div></div>
+      <div class="tl-i"><span class="p"></span><div><b>Novo lead pelo enquadramento: Ateliê Maré Alta</b><span>há 1 h</span></div></div>
       <div class="tl-i"><span class="p"></span><div><b>Pesquisa atingiu 62% — Padaria Sol Nascente</b><span>ontem</span></div></div></div></section>
   </div>
 </main></div></div>

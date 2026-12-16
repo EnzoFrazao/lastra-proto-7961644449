@@ -42,8 +42,8 @@ main { padding:32px 40px 48px; display:grid; gap:24px; max-width:1400px; margin-
 .cols { display:grid; grid-template-columns:1.15fr 1fr; gap:24px; }
 .cols.even { grid-template-columns:1fr 1fr; }
 /* abas */
-.tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); overflow-x:auto; }
-.tabs [role=tab] { background:none; border:0; padding:12px 18px; font-size:14px; font-weight:500; color:var(--fg-2); border-bottom:3px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+.tabs { display:flex; gap:4px; box-shadow:inset 0 -1px 0 var(--line); overflow-x:auto; }
+.tabs [role=tab] { background:none; border:0; padding:12px 18px; font-size:14px; font-weight:500; color:var(--fg-2); border-bottom:3px solid transparent; white-space:nowrap; }
 .tabs [role=tab]:hover { color:var(--fg); }
 .tabs [role=tab][aria-selected=true] { color:var(--fg); font-weight:600; border-bottom-color:var(--fg); }
 [role=tabpanel] { padding-top:24px; display:grid; gap:24px; }
@@ -98,7 +98,14 @@ table.t td b { font-weight:600; }
 body.interno { background:var(--bg-surface); }
 body.interno .side { background:var(--bg-deep); border-right:0; color:var(--fg-on-deep); }
 body.interno .side .logo { color:var(--fg-on-deep); }
-body.interno .env { align-self:flex-start; margin:-12px 12px 0; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 8px; border-radius:3px; background:var(--neon); color:var(--green); }
+/* rolagem da lateral discreta: some em repouso e aparece fraca ao passar o mouse; sem rolagem lateral (2026-12-15) */
+body.interno .side { overflow-x:hidden; scrollbar-width:thin; scrollbar-color:transparent transparent; }
+body.interno .side:hover { scrollbar-color:rgba(255,255,255,.22) transparent; }
+body.interno .side::-webkit-scrollbar { width:6px; height:0; }
+body.interno .side::-webkit-scrollbar-track { background:transparent; }
+body.interno .side::-webkit-scrollbar-thumb { background:transparent; border-radius:3px; }
+body.interno .side:hover::-webkit-scrollbar-thumb { background:rgba(255,255,255,.22); }
+body.interno .nav a { white-space:normal; line-height:1.3; }
 body.interno .nav-label { color:var(--fg-on-deep-2); }
 body.interno .nav a { color:var(--fg-on-deep-2); } body.interno .nav a:hover { background:rgba(255,255,255,.08); color:var(--fg-on-deep); }
 body.interno .nav a.on { background:rgba(255,255,255,.14); color:var(--fg-on-deep); } body.interno .nav a.on::before { background:var(--neon); }

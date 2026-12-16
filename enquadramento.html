@@ -45,6 +45,7 @@
     { q: 'A empresa é ME ou EPP (pequeno porte)?', o: [['Sim'], ['Não, é média ou grande'], ['Outros']] }
   ];
   const kindOf = () => ans[0] === 1 ? 'mei' : (ans[3] === 1 || ans[2] === 1) ? 'pgr' : (ans[3] === 0 && ans[2] === 0) ? 'aep' : 'estima';
+  const copiar = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } };
   const box = document.getElementById('box'); let step = 0; const ans = [];
   const prog = n => `<div class="draft" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
   function ask() {
@@ -56,30 +57,32 @@
   function line(pct) { return `<div class="lin" aria-hidden="true" style="--v:${pct - 14}%;--lim:${pct}%"><i></i><b></b></div>`; }
   function result(kind) {
     const mei = kind === 'mei', pgr = kind === 'pgr', est = kind === 'estima';
-    const via = pgr ? 'PGR completo (grau de risco estimado 3–4)' : est ? 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa' : 'AEP e DIR (grau de risco estimado 1–2)';
-    const share = `<div class="share"><span class="small muted">Compartilhar com o contador:</span><button class="btn btn-secondary btn-sm" id="cp">${ic('copy')} Copiar link</button><a class="btn btn-secondary btn-sm" href="#" onclick="event.preventDefault();window.toast&&0">${ic('wa')} WhatsApp</a><a class="btn btn-secondary btn-sm" href="#">${ic('mail')} E-mail</a></div>`;
+    const via = pgr ? 'PGR completo' : est ? 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa' : 'AEP e DIR (grau de risco estimado 1–2)';
+    const url = new URL('enquadramento.html?resultado=' + kind, location.href).href;
+    const msg = `Fiz o enquadramento grátis da NR-1 no site da Lastra. ${mei ? 'Resultado: sem empregado CLT, a NR-1 não se aplica diretamente.' : est ? 'Caminho a confirmar: PGR ou AEP.' : 'Caminho provável: ' + via + '.'} É uma estimativa. Veja o resultado: ${url}`;
+    const share = `<div class="share"><span class="small muted">Compartilhar com o contador:</span><button class="btn btn-secondary btn-sm" id="cp">${ic('copy')} Copiar link</button><a class="btn btn-secondary btn-sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa')} WhatsApp</a><a class="btn btn-secondary btn-sm" href="mailto:?subject=${encodeURIComponent('Enquadramento da NR-1')}&body=${encodeURIComponent(msg)}">${ic('mail')} E-mail</a></div>`;
     box.innerHTML = mei ? `${prog(3)}<p class="qn">Resultado</p><h2 class="qq">Sem empregado CLT, a NR-1 não se aplica diretamente.</h2><p style="font-size:17px;line-height:1.6;color:var(--fg-2)">Quando a empresa contratar o primeiro empregado, a regra passa a valer. Se há trabalho sem registro, vale conversar com um contador ou advogado.</p>
-      <div class="blocks"><div class="blk"><h3>MEI sem empregados</h3><p>A NR-1 trata de empregadores com empregados regidos pela CLT.</p><p class="src">Fonte: NR-1 (MTE) · conferir redação 🔎</p></div><div class="blk"><h3>Se for contratar</h3><p>Antes do primeiro contrato, o enquadramento estimado já mostra o caminho. A Lastra explica sem compromisso.</p></div></div>${share}
+      <div class="blocks"><div class="blk"><h3>MEI sem empregados</h3><p>A NR-1 trata de empregadores com empregados regidos pela CLT.</p><p class="src">Fonte: NR-1 (MTE)</p></div><div class="blk"><h3>Se for contratar</h3><p>Antes do primeiro contrato, o enquadramento estimado já mostra o caminho. A Lastra explica sem compromisso.</p></div></div>${share}
       <div class="cta-row" style="margin-top:24px"><button class="btn btn-secondary" id="re">Refazer</button><a class="btn btn-primary" href="contato.html">Falar com a Lastra</a></div>`
     : `${prog(3)}<p class="qn">Resultado — <span class="chip warn sm">enquadramento estimado</span></p><h2 class="qq">A NR-1 vale para a sua empresa desde 26/05/2026.</h2>
       <span class="chip ok" style="font-size:14px;padding:8px 14px">Caminho provável: ${via}</span>${est ? '' : line(pgr ? 70 : 38)}
       ${est ? '' : '<p class="small muted" style="margin-top:-12px">A marca vermelha é um limite de atenção ilustrativo — não é um cálculo da sua empresa.</p>'}
       <div class="blocks">
-        <div class="blk"><h3>Riscos psicossociais</h3><p>Entram no gerenciamento de riscos: metas, jornada, autonomia, relações e clareza de função precisam ser identificados e tratados.</p><p class="src">Fonte: Portaria MTE 1.419/2024 · conferir 🔎</p></div>
-        <div class="blk"><h3>${pgr ? 'PGR completo' : est ? 'Caminho a confirmar' : 'AEP e DIR'}</h3><p>${pgr ? 'Pelo grau estimado, o caminho é o PGR com inventário e plano de ação assinados pelo responsável técnico.' : est ? 'Com a resposta "Outros", o caminho depende da atividade e do grau de risco. A Lastra estima e o responsável técnico confirma com os dados da empresa.' : 'Pelo grau estimado, o caminho é a AEP. Se ela não achar riscos relevantes, a empresa registra a DIR no site do governo.'}</p><p class="src">Fonte: NR-1 e NR-4 (MTE) · grau confirmado pelo responsável técnico</p></div>
-        <div class="blk"><h3>CIPA e prevenção ao assédio</h3><p>Se a empresa tem CIPA, ela passa a ter também ações de prevenção ao assédio (Lei 14.457/2022). Sem CIPA, indica-se um representante.</p><p class="src">Fonte: Lei 14.457/2022 · conferir aplicação por porte 🔎</p></div>
-        <div class="blk alert"><h3>Multas e o STF</h3><p>O STF suspendeu a eficácia sancionatória por enquanto. A <b>obrigação continua</b> e os registros podem ser usados em ação trabalhista.</p><p class="src">ADPF 1316 · atualizado em 15/11/2026 · prazo a verificar 🔎</p></div>
+        <div class="blk"><h3>Riscos psicossociais</h3><p>Entram no gerenciamento de riscos: metas, jornada, autonomia, relações e clareza de função precisam ser identificados e tratados.</p><p class="src">Fonte: Portaria MTE 1.419/2024</p></div>
+        <div class="blk"><h3>${pgr ? 'PGR completo' : est ? 'Caminho a confirmar' : 'AEP e DIR'}</h3><p>${pgr ? 'Pelo porte ou pela atividade informada, o caminho é o PGR, com inventário e plano de ação assinados pelo responsável técnico.' : est ? 'Com a resposta "Outros", o caminho depende da atividade e do grau de risco. A Lastra estima e o responsável técnico confirma com os dados da empresa.' : 'ME ou EPP de grau de risco 1 ou 2, sem exposição a agentes físicos, químicos e biológicos, fica dispensada de elaborar o PGR. Faz a AEP e a declaração digital que a Lastra chama de DIR. Os riscos psicossociais continuam valendo e entram na AEP.'}</p><p class="src">Fonte: NR-1 (item 1.8.4) e NR-4 (MTE) · grau confirmado pelo responsável técnico</p></div>
+        <div class="blk"><h3>CIPA e prevenção ao assédio</h3><p>Se a empresa tem CIPA, ela passa a ter também ações de prevenção ao assédio (Lei 14.457/2022). Sem CIPA, indica-se um representante.</p><p class="src">Fonte: Lei 14.457/2022, art. 23</p></div>
+        <div class="blk alert"><h3>Multas e o STF</h3><p>O STF suspendeu por enquanto as multas sobre riscos psicossociais. O prazo atual vai até por volta de 23/12/2026. A <b>obrigação continua</b> e os registros podem ser usados em ação trabalhista.</p><p class="src">ADPF 1316 · prorrogada em 24/09/2026 por 90 dias · atualizado em 15/12/2026</p></div>
       </div>
       <p class="small muted" style="margin-top:18px">Este resultado é um <b>enquadramento estimado</b>, a partir de quatro respostas. O enquadramento confirmado é feito pelo responsável técnico, com os dados da empresa.</p>${share}
       <div class="cta-row" style="margin-top:24px"><a class="btn btn-primary" href="solicitar.html">Pedir atendimento <i data-i="arrow" class="arrow"></i></a><button class="btn btn-secondary" id="re">Refazer</button></div>`;
     expandIcons(box);
     const re = box.querySelector('#re'); if (re) re.onclick = () => { step = 0; ans.length = 0; setEx(''); ask(); };
-    const cp = box.querySelector('#cp'); if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(location.href); } catch (e) {} cp.lastChild.textContent = ' Link copiado'; };
+    const cp = box.querySelector('#cp'); if (cp) cp.onclick = async () => { const ok = await copiar(url); cp.lastChild.textContent = ok ? ' Link copiado' : ' Não foi possível copiar'; };
   }
   const exb = [...document.querySelectorAll('#ex button')];
   function setEx(v) { exb.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
   exb.forEach(b => b.onclick = () => { setEx(b.dataset.v); if (b.dataset.v) result(b.dataset.v); else { step = 0; ans.length = 0; ask(); } });
-  const r = new URLSearchParams(location.search).get('resultado'); if (r) { setEx(r); result(r); } else ask();
+  const r = new URLSearchParams(location.search).get('resultado'); if (['aep', 'pgr', 'mei', 'estima'].includes(r)) { setEx(r); result(r); } else ask();
 </script>
 </body>
 </html>

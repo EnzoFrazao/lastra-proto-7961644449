@@ -188,10 +188,10 @@
       const me = ans[3], at = ans[2];
       const pgr = me === 1 || at === 1;   // média/grande ou com contato com agentes: PGR completo
       const aep = me === 0 && at === 0;   // ME/EPP sem exposição, atividade de baixo risco: AEP/DIR
-      const via = pgr ? 'PGR completo (grau de risco estimado 3–4)' : aep ? 'AEP / DIR (grau de risco estimado 1–2)' : 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa';
+      const via = pgr ? 'PGR completo' : aep ? 'AEP / DIR (grau de risco estimado 1–2)' : 'a Lastra estima o caminho (PGR ou AEP/DIR) com os dados da empresa';
       const cipa = ans[1] >= 2 ? '<p>Com 20 ou mais empregados, a CIPA e a Lei 14.457/2022 (regras de conduta, canal de denúncia) entram na conta.</p>' : '';
       dQ.textContent = 'A NR-1 vale para a sua empresa desde 26/05/2026.';
-      dOpts.innerHTML = `<div class="qz-res"><span class="qz-tag">Caminho provável: ${via}</span><p>O STF suspendeu as multas por enquanto; a obrigação continua. Atualizado em 15/11/2026.</p>${cipa}<p class="cap">Enquadramento estimado: o responsável técnico confirma. Regras reais vêm do motor versionado.</p><div class="qz-rbtns"><a class="qz-btn" href="contato.html">Falar com a Lastra</a><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
+      dOpts.innerHTML = `<div class="qz-res"><span class="qz-tag">Caminho provável: ${via}</span><p>O STF suspendeu as multas sobre riscos psicossociais por enquanto; a obrigação continua. Atualizado em 15/12/2026.</p>${cipa}<p class="cap">Enquadramento estimado: o responsável técnico confirma com os dados da empresa.</p><div class="qz-rbtns"><a class="qz-btn" href="contato.html">Falar com a Lastra</a><button class="qz-btn ghost" type="button" id="dRe">Refazer</button></div></div>`;
     }
     $('#dRe').onclick = () => { step = 0; ans.length = 0; renderQ(); };
   }

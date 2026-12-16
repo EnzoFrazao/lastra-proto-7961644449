@@ -19,15 +19,19 @@
 
   <div data-tabs class="tabs-wrap">
     <div class="tabs" role="tablist" aria-label="Seções da ficha">
-      <button role="tab" data-tab="dados">Dados</button><button role="tab" data-tab="enquadramento">Enquadramento</button><button role="tab" data-tab="contrato" data-so="admin operacao comercial advogado">Contrato</button><button role="tab" data-tab="ciclo">Ciclo</button><button role="tab" data-tab="documentos">Documentos</button><button role="tab" data-tab="guarda">Lista de guarda</button><button role="tab" data-tab="auditoria" data-so="admin">Auditoria</button>
+      <button role="tab" data-tab="dados">Dados</button><button role="tab" data-tab="enquadramento">Enquadramento</button><button role="tab" data-tab="contrato" data-so="admin operacao comercial advogado">Contrato</button><button role="tab" data-tab="documentos">Documentos</button><button role="tab" data-tab="guarda">Lista de guarda</button>
     </div>
 
     <section role="tabpanel">
+      <article class="card"><h2>Ciclo 1 · mês 2 de 6</h2>
+        <div class="steps"><div class="step done"><span class="node"></span><b>1 Levantamento</b></div><div class="step now"><span class="node"></span><b>2 Avaliação</b></div><div class="step"><span class="node"></span><b>3 Entrega</b></div><div class="step"><span class="node"></span><b>4 Acompanhamento</b></div><div class="step"><span class="node"></span><b>5 Ajustes</b></div><div class="step"><span class="node"></span><b>6 Revisão</b></div></div>
+        <p class="small muted" style="margin-top:12px">Pesquisa com 62% de adesão (31 de 50). Coleta termina em 30/11.</p></article>
       <div class="cols even">
         <article class="card"><h2>Empresa</h2><dl class="kv"><dt>Razão social</dt><dd>Padaria Sol Nascente Ltda.</dd><dt>CNPJ</dt><dd>00.000.000/0001-00</dd><dt>Endereço</dt><dd>São Luís — MA (dado de exemplo)</dd><dt>Setores</dt><dd>Produção, Atendimento, Entrega, Administrativo</dd><dt>Empregados CLT</dt><dd>50</dd></dl></article>
         <article class="card"><h2>Contato e usuários</h2><dl class="kv"><dt>Responsável</dt><dd>Marina Costa · sócia-administradora</dd><dt>E-mail</dt><dd>marina@solnascente.example</dd><dt>Gestor / RH</dt><dd>Carlos Sousa · convite aceito</dd><dt>Contador</dt><dd>Escritório Faro · leitura · convite pendente</dd></dl></article>
       </div>
       <article class="card"><h2>Equipe responsável</h2><div class="grid3"><div><span class="label muted">Lastra</span><p class="h5" style="margin-top:4px">Ana Ribeiro</p></div><div><span class="label muted">Responsável técnico</span><p class="h5" style="margin-top:4px">RT 1</p></div><div><span class="label muted">Psicólogo</span><p class="h5" style="margin-top:4px">Psicólogo 2</p></div><div><span class="label muted">Advogado</span><p class="h5" style="margin-top:4px">Advogado da Lastra</p></div></div><p class="small muted" style="margin-top:12px">A banca não fala com o cliente: tudo passa pela operação.</p></article>
+      <p class="small" data-so="admin"><a href="interno-auditoria.html?cliente=padaria">Ver quem mexeu nesta ficha, na Auditoria</a></p>
     </section>
 
     <section role="tabpanel" hidden>
@@ -42,12 +46,6 @@
         <article class="card"><h2>Contrato anual</h2><dl class="kv"><dt>Vigência</dt><dd>02/10/2026 a 01/10/2027</dd><dt>Ciclos</dt><dd>2 por ano (ciclo 1 em andamento)</dd><dt>Valor</dt><dd>Valor de exemplo — faixa a definir</dd><dt>Pagamento</dt><dd>Parcelado 12× no boleto (à vista também é opção)</dd><dt>Nota fiscal</dt><dd>Emitida a cada pagamento</dd><dt>Termo de dados (DPA)</dt><dd>Assinado em 02/10 · revisado pelo advogado</dd><dt>Renovação</dt><dd>Aviso 60 dias antes</dd></dl></article>
         <article class="card"><h2>Parcelas</h2><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>1/12 · paga em 25/10</b><span>Exemplo</span></div></div><div class="tl-i"><span class="p"></span><div><b>2/12 · vence 25/11</b><span>Em aberto</span></div></div><div class="tl-i"><span class="p"></span><div><b>3/12 · vence 25/12</b><span>Em aberto</span></div></div></div></article>
       </div>
-    </section>
-
-    <section role="tabpanel" hidden>
-      <article class="card"><h2>Ciclo 1 · mês 2 de 6</h2>
-        <div class="steps"><div class="step done"><span class="node"></span><b>1 Levantamento</b></div><div class="step now"><span class="node"></span><b>2 Avaliação</b></div><div class="step"><span class="node"></span><b>3 Entrega</b></div><div class="step"><span class="node"></span><b>4 Acompanhamento</b></div><div class="step"><span class="node"></span><b>5 Ajustes</b></div><div class="step"><span class="node"></span><b>6 Revisão</b></div></div>
-        <p class="small muted" style="margin-top:12px">Pesquisa com 62% de adesão (31 de 50). Coleta termina em 30/11.</p><a class="btn btn-secondary" data-so="admin operacao" href="interno-ciclo.html" style="margin-top:12px">Gerir ciclo</a></article>
     </section>
 
     <section role="tabpanel" hidden>
@@ -72,10 +70,6 @@
           <div class="check"><input type="checkbox" disabled> CIPA: capacitação sobre assédio a cada 12 meses <span class="chip warn">com a empresa</span></div></div>
         <div class="note"><i data-i="info"></i><span>Com 50 empregados e grau 3, a padaria passa do limiar de CIPA usado no protótipo (a confirmar pelo RT). Os três itens da Lei 14.457 não estão no contrato: dá para oferecer o opcional "apoio ao canal de denúncia".</span></div>
         <div class="inline"><button class="btn btn-secondary" data-toast="Pendência criada: enviar as regras de conduta e o canal (exemplo)">Pedir à empresa</button><a class="btn btn-ghost" data-so="admin comercial" href="interno-propostas.html">Oferecer opcional</a></div></article>
-    </section>
-
-    <section role="tabpanel" hidden data-so="admin">
-      <article class="card"><h2>Quem mexeu nesta ficha</h2><div class="tl"><div class="tl-i"><span class="p dark"></span><div><b>Ana Ribeiro editou o contato do cliente</b><span>12/11 · 09:41</span></div></div><div class="tl-i"><span class="p"></span><div><b>RT 1 abriu o inventário v0.3</b><span>13/11 · 14:05</span></div></div><div class="tl-i"><span class="p"></span><div><b>Psicólogo 2 abriu a análise agregada</b><span>14/11 · 08:20</span></div></div></div><a class="btn btn-ghost" href="interno-auditoria.html" style="margin-top:12px">Ver auditoria completa</a></article>
     </section>
   </div>
 </main></div></div>
